@@ -7,12 +7,19 @@ public class Player : MonoBehaviour
     [Header("Player Movement")]
     public float Player_Speed = 5f;
     public AudioClip Player_FootStep_Sound;
+    private bool isRight;
+
+    [Header("Dust control")]
+    public GameObject dustPrefab_Run;
+    public Transform dustPoint;
+    public GameObject dustPrefab_Jump;
 
     [Header("Player Jump")]
     private bool isGrounded;
     public float Player_Jump_Force = 6f;
-    private bool isRight;
-
+    public AudioClip Player_Landing_Sound;
+    public AudioClip Player_Jumping_Sound;
+    
     [Header("Khai Bao")]
     private Rigidbody2D rb;
     private Animator animator;
@@ -53,6 +60,16 @@ public class Player : MonoBehaviour
             FLipX();
         }
     }
+    public void SpawnDust()
+    {
+        GameObject dust = Instantiate(dustPrefab_Run, dustPoint.position, Quaternion.identity);
+        Destroy(dust, 0.6f);
+    }
+    public void SpawnLandingDust()
+    {
+        GameObject dust = Instantiate(dustPrefab_Jump, dustPoint.position, Quaternion.identity);
+        Destroy(dust, 0.9f);
+    }
     void FLipX()
     {
         Vector3 lo = transform.localScale;
@@ -65,6 +82,8 @@ public class Player : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
             rb.AddForce(Player_Jump_Force * Vector2.up, ForceMode2D.Impulse);
+            Play_Jump_Sound();
+            
         }
     }
     //set dieu kien Ground
@@ -74,7 +93,13 @@ public class Player : MonoBehaviour
         {
             isGrounded = true;
             animator.SetBool("isJump", false);
+            SpawnLandingDust();
+            Play_Landing_Sound();
         }
+    }
+    public void Play_Landing_Sound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_Landing_Sound, 0.5f);
     }
     private void OnCollisionExit2D(Collision2D collision)
     {
@@ -82,19 +107,24 @@ public class Player : MonoBehaviour
         {
             isGrounded = false;
             animator.SetBool("isJump", true);
+            SpawnLandingDust();
         }
     }
     //nguoi choi chet
     public void Player_Death()
     {
         GameOverUI.SetActive(true);
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound);
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound, 1);
         gameObject.SetActive(false);
+    }
+    public void Play_Jump_Sound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_Jumping_Sound, 1);
     }
     public void Play_PlayerFootStep_Sound()
     {
-        if (audioSource == null) Debug.LogError("audioSource NULL nè!");
-        if (Player_FootStep_Sound == null) Debug.LogError("Chýa gán FootStep Sound!");
-        audioSource.PlayOneShot(Player_FootStep_Sound);
+        //if (audioSource == null) Debug.LogError("audioSource NULL nè!");
+        //if (Player_FootStep_Sound == null) Debug.LogError("Chýa gán FootStep Sound!");
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_FootStep_Sound, 0.7f);
     }
 }

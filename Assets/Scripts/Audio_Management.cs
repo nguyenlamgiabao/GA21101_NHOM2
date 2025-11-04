@@ -4,12 +4,12 @@ using UnityEngine;
 
 public class Audio_Management : MonoBehaviour
 {
-    private AudioSource audioSource;
+    private AudioSource VFX_audio_Source;
     
     // Start is called before the first frame update
     void Start()
     {
-        audioSource = GetComponent<AudioSource>();
+        VFX_audio_Source = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -17,8 +17,9 @@ public class Audio_Management : MonoBehaviour
     {
         
     }
-    public void Play_VFX_Sound(AudioClip audioClip)
+    public void Play_VFX_Sound(AudioClip audioClip, float pitch)
     {
-        audioSource.PlayOneShot(audioClip);
+        VFX_audio_Source.pitch = pitch;
+        VFX_audio_Source.PlayOneShot(audioClip);
     }
 }
