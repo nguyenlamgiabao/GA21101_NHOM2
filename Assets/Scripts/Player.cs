@@ -13,10 +13,18 @@ public class Player : MonoBehaviour
     [Header("Khai Bao")]
     private Rigidbody2D rb;
     private Animator animator;
+    private AudioSource audioSource;
+
+    [Header("Player_Dead")]
+    public GameObject GameOverUI;
+    public AudioClip DeadSound;
+
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -39,6 +47,7 @@ public class Player : MonoBehaviour
             rb.AddForce(Player_Jump_Force * Vector2.up, ForceMode2D.Impulse);
         }
     }
+    //set dieu kien Ground
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground"))
@@ -52,5 +61,11 @@ public class Player : MonoBehaviour
         {
             isGrounded = false;
         }
+    }
+    //nguoi choi chet
+    public void Player_Death()
+    {
+        GameOverUI.SetActive(true);
+        gameObject.SetActive(false);
     }
 }
