@@ -4,7 +4,9 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    [Header("Player Movement")]
     public float Player_Speed = 5f;
+    public AudioClip Player_FootStep_Sound;
 
     [Header("Player Jump")]
     private bool isGrounded;
@@ -88,5 +90,11 @@ public class Player : MonoBehaviour
         GameOverUI.SetActive(true);
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound);
         gameObject.SetActive(false);
+    }
+    public void Play_PlayerFootStep_Sound()
+    {
+        if (audioSource == null) Debug.LogError("audioSource NULL nè!");
+        if (Player_FootStep_Sound == null) Debug.LogError("Chýa gán FootStep Sound!");
+        audioSource.PlayOneShot(Player_FootStep_Sound);
     }
 }
