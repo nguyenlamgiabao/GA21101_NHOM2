@@ -9,6 +9,7 @@ public class Player : MonoBehaviour
     [Header("Player Jump")]
     private bool isGrounded;
     public float Player_Jump_Force = 6f;
+    private bool isRight;
 
     [Header("Khai Bao")]
     private Rigidbody2D rb;
@@ -37,7 +38,24 @@ public class Player : MonoBehaviour
     void PlayerMovement()
     {
         float InputX = Input.GetAxisRaw("Horizontal");
+        animator.SetBool("isRun", InputX != 0 && isGrounded);
         rb.velocity = new Vector2(InputX * Player_Speed, rb.velocity.y);
+        if (InputX > 0 && isRight)
+        {
+            isRight = false;
+            FLipX();
+        }
+        else if (InputX < 0 && !isRight)
+        {
+            isRight = true;
+            FLipX();
+        }
+    }
+    void FLipX()
+    {
+        Vector3 lo = transform.localScale;
+        lo.x *= -1;
+        transform.localScale = lo;
     }
     //Dieu khien player nhay
     void PlayerJump()
@@ -53,6 +71,7 @@ public class Player : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = true;
+            animator.SetBool("isJump", false);
         }
     }
     private void OnCollisionExit2D(Collision2D collision)
@@ -60,12 +79,14 @@ public class Player : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = false;
+            animator.SetBool("isJump", true);
         }
     }
     //nguoi choi chet
     public void Player_Death()
     {
         GameOverUI.SetActive(true);
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound);
         gameObject.SetActive(false);
     }
 }
