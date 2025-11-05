@@ -514,7 +514,7 @@ Transform:
   m_GameObject: {fileID: 323382083}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.016, y: -0.328, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -553,6 +553,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a071ef871441b9245a64ff1d3005f9df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Health: 1000
+  maxHealth: 0
+  healingTime: 0
+  HealingCD: 4
+  currentHealingCD: 0
   Player_Speed: 5
   Player_FootStep_Sound: {fileID: 8300000, guid: f3a9f76cae7be3947b7085939af14ad3, type: 3}
   dustPrefab_Run: {fileID: 8419532418580950019, guid: 15f7330678ec9ad42994f5d8749208f0, type: 3}
@@ -563,10 +568,8 @@ MonoBehaviour:
   Player_Jumping_Sound: {fileID: 8300000, guid: 8685eb7cee62c7d4d9c377c96ffdb8cd, type: 3}
   GameOverUI: {fileID: 1770963130}
   DeadSound: {fileID: 0}
-  Damage: 0
-  Attack_cd: 1
-  current_Attack_cd: 0
-  OnePunchhhhh_sound: {fileID: 0}
+  Crouch_Attack_CD: 2
+  currentAttackCDTime: 0
 --- !u!95 &490892918
 Animator:
   serializedVersion: 5
@@ -715,7 +718,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.027618662, y: -0.092416435}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -726,7 +729,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.28, y: 0.64}
+  m_Size: {x: 0.19224766, y: 0.4551671}
   m_EdgeRadius: 0
 --- !u!1 &546681706
 GameObject:
@@ -971,6 +974,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a071ef871441b9245a64ff1d3005f9df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Health: 1000
+  maxHealth: 0
+  healingTime: 0
+  HealingCD: 4
+  currentHealingCD: 0
   Player_Speed: 5
   Player_FootStep_Sound: {fileID: 8300000, guid: f3a9f76cae7be3947b7085939af14ad3, type: 3}
   dustPrefab_Run: {fileID: 8419532418580950019, guid: 15f7330678ec9ad42994f5d8749208f0, type: 3}
@@ -981,10 +989,8 @@ MonoBehaviour:
   Player_Jumping_Sound: {fileID: 8300000, guid: 3124f6937b89a7349aa76f8fd7862645, type: 3}
   GameOverUI: {fileID: 1770963130}
   DeadSound: {fileID: 0}
-  Damage: 0
-  Attack_cd: 1
-  current_Attack_cd: 0
-  OnePunchhhhh_sound: {fileID: 8300000, guid: 5d58840cc23e07142b773288f93bfc42, type: 3}
+  Crouch_Attack_CD: 2
+  currentAttackCDTime: 0
 --- !u!50 &735823490
 Rigidbody2D:
   serializedVersion: 4

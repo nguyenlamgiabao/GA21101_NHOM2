@@ -5,14 +5,28 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    float pull_push_speed;
-    private bool isSpeedDownWhenPullOrPush;
-    private float InputX;
+    float oldspeed;
+    [Header("Health")]
+    [SerializeField]  private int Health = 1000;
+    [SerializeField] private int maxHealth;
+    [SerializeField] float healingTime = 0f;
+
+    [Header("Healing Bottle")]
+    private int HealAmount = 300;
+    [SerializeField] private float HealingCD = 60f;
+    [SerializeField] private float currentHealingCD;
+    private bool isHealing;
+
+    [Header("Crouch")]
+    private bool isCrouch;
+    private float crouch_Attack_Damage = 10f;
 
     [Header("Pull and Push")]
     private bool isPull_Push;
     private Rigidbody2D Object_Pull_Push_RB2D;
-
+    float pull_push_speed;
+    private bool isSpeedDownWhenPullOrPush;
+    private float InputX;
 
     [Header("Player Movement")]
     public float Player_Speed = 5f;
@@ -39,11 +53,12 @@ public class Player : MonoBehaviour
     public GameObject GameOverUI;
     public AudioClip DeadSound;
 
-    [Header("Attack")]
-    public int Damage;
-    public float Attack_cd = 1f;
-    public float current_Attack_cd;
-    public AudioClip OnePunchhhhh_sound;
+    //[Header("Attack")]
+    //public int Damage;
+    //public float Attack_cd = 1f;
+    public float Crouch_Attack_CD = 2f;
+    public float currentAttackCDTime;
+    //public AudioClip OnePunchhhhh_sound;
 
     // Start is called before the first frame update
     void Start()
@@ -52,6 +67,8 @@ public class Player : MonoBehaviour
         animator = GetComponent<Animator>();
         audioSource = GetComponent<AudioSource>();
         pull_push_speed = Player_Speed;
+        oldspeed = Player_Speed;
+        maxHealth = 100000;
     }
 
     // Update is called once per frame
@@ -59,7 +76,10 @@ public class Player : MonoBehaviour
     {
         PlayerMovement();
         PlayerJump();
-        PlayerAttack(); 
+        PlayerCrouch();
+        PlayerCrouchAttack();
+        PlayerUsingHealthBottle();
+        //PlayerAttack(); 
         //PlayerPull_Push();
     }
     //void PlayerPull_Push()
@@ -115,7 +135,7 @@ public class Player : MonoBehaviour
         //}
 
         //animator.SetBool("isRun", InputX != 0 && isGrounded && !isPull_Push && !Input.GetMouseButton(0));
-        animator.SetBool("isRun", InputX != 0 && isGrounded);
+        animator.SetBool("isRun", InputX != 0 && isGrounded && !isCrouch &&!isHealing);
     }
 
     void FLipX()
@@ -124,21 +144,78 @@ public class Player : MonoBehaviour
         lo.x *= -1;
         transform.localScale = lo;
     }
-
-    void PlayerAttack()
+    void PlayerCrouch()
     {
-        if (current_Attack_cd > 0)
+        
+        animator.SetBool("isCrouch", Input.GetKey(KeyCode.LeftShift));
+        if (Input.GetKeyDown(KeyCode.LeftShift))
         {
-            current_Attack_cd -= Time.deltaTime;
-            return;
+            isCrouch = true;
+            Player_Speed = 0f;
         }
-        if (Input.GetMouseButton(0) && current_Attack_cd <= 0 && Input.GetKey(KeyCode.LeftShift))
+        else if (!Input.GetKey(KeyCode.LeftShift))
         {
-            animator.SetTrigger("attack");
-            current_Attack_cd = Attack_cd;
-            PlayOnePunchhhhhhh();
+            isCrouch = false;
+            Player_Speed = oldspeed;
         }
     }
+    void PlayerCrouchAttack()
+    {
+        if(currentAttackCDTime > 0)
+        {
+            currentAttackCDTime -= Time.deltaTime;
+        }
+        if (isCrouch && Input.GetMouseButtonDown(0) && currentAttackCDTime <= 0)
+        {
+            animator.SetTrigger("crouchAttack");
+            currentAttackCDTime = Crouch_Attack_CD;
+        }
+    }
+    void PlayerUsingHealthBottle()
+    {
+        
+        animator.SetBool("isHealing", isHealing);
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            if (Health <= maxHealth && currentHealingCD <= 0)
+            {
+                Health += (maxHealth - Health < HealAmount) ? maxHealth - Health : HealAmount;
+                isHealing = true;
+                healingTime = 1f;
+                currentHealingCD = HealingCD;
+            }
+        }
+        
+        if (healingTime > 0f)
+        {
+            Player_Speed = 0f;
+            healingTime -= Time.deltaTime;
+        }
+        if (healingTime <= 0f)
+        {
+            Player_Speed = oldspeed;
+            isHealing = false;
+        }
+        if (currentHealingCD > 0f)
+        {
+            currentHealingCD -= Time.deltaTime;
+        }
+    }
+
+    //void PlayerAttack()
+    //{
+    //    if (current_Attack_cd > 0)
+    //    {
+    //        current_Attack_cd -= Time.deltaTime;
+    //        return;
+    //    }
+    //    if (Input.GetMouseButton(0) && current_Attack_cd <= 0 && Input.GetKey(KeyCode.LeftShift))
+    //    {
+    //        animator.SetTrigger("attack");
+    //        current_Attack_cd = Attack_cd;
+    //        PlayOnePunchhhhhhh();
+    //    }
+    //}
     //Dieu khien player di chuyen trai phai
     
     public void SpawnDust()
@@ -194,10 +271,10 @@ public class Player : MonoBehaviour
         gameObject.SetActive(false);
     }
     //am thanh danh cua player
-    public void PlayOnePunchhhhhhh()
-    {
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(OnePunchhhhh_sound, 1);
-    }
+    //public void PlayOnePunchhhhhhh()
+    //{
+    //    FindObjectOfType<Audio_Management>().Play_VFX_Sound(OnePunchhhhh_sound, 1);
+    //}
 
     //am thanh jump
     public void Play_Jump_Sound()
