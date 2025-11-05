@@ -7,7 +7,7 @@ public class Player : MonoBehaviour
 {
     float pull_push_speed;
     private bool isSpeedDownWhenPullOrPush;
-    public float InputX;
+    private float InputX;
 
     [Header("Pull and Push")]
     private bool isPull_Push;
@@ -60,47 +60,47 @@ public class Player : MonoBehaviour
         PlayerMovement();
         PlayerJump();
         PlayerAttack(); 
-        PlayerPull_Push();
+        //PlayerPull_Push();
     }
-    void PlayerPull_Push()
-    {
+    //void PlayerPull_Push()
+    //{
         
         
-        animator.SetBool("isPush", InputX != 0 && Input.GetMouseButton(0));
-        animator.SetBool("isPushingStay", InputX == 0 && Input.GetMouseButton(0));
-        if (!Input.GetMouseButton(0))
-        {
-            animator.SetBool("isPush", false);
-            animator.SetBool("isPushingStay", false);
-            Player_Speed = pull_push_speed;
-            isSpeedDownWhenPullOrPush = false;
-        }
-        if (isPull_Push)
-        {
-            if (!isSpeedDownWhenPullOrPush)
-            {
-                Player_Speed *= 0.5f;
-                isSpeedDownWhenPullOrPush = true;
-            }
-            Object_Pull_Push_RB2D.velocity = new Vector2(InputX * Player_Speed, Object_Pull_Push_RB2D.velocity.y);
-        }
-    }
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.gameObject.CompareTag("Pushable"))
-        {
-            Object_Pull_Push_RB2D = collision.attachedRigidbody;
-            isPull_Push = true;
-        }
-    }
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.gameObject.CompareTag("Pushable"))
-        {
-            Object_Pull_Push_RB2D = null;
-            isPull_Push = false;
-        }
-    }
+    //    animator.SetBool("isPush", InputX != 0 && Input.GetMouseButton(0));
+    //    animator.SetBool("isPushingStay", InputX == 0 && Input.GetMouseButton(0));
+    //    if (!Input.GetMouseButton(0))
+    //    {
+    //        animator.SetBool("isPush", false);
+    //        animator.SetBool("isPushingStay", false);
+    //        Player_Speed = pull_push_speed;
+    //        isSpeedDownWhenPullOrPush = false;
+    //    }
+    //    if (isPull_Push)
+    //    {
+    //        if (!isSpeedDownWhenPullOrPush)
+    //        {
+    //            Player_Speed *= 0.5f;
+    //            isSpeedDownWhenPullOrPush = true;
+    //        }
+    //        Object_Pull_Push_RB2D.velocity = new Vector2(InputX * Player_Speed, Object_Pull_Push_RB2D.velocity.y);
+    //    }
+    //}
+    //private void OnTriggerEnter2D(Collider2D collision)
+    //{
+    //    if (collision.gameObject.CompareTag("Pushable"))
+    //    {
+    //        Object_Pull_Push_RB2D = collision.attachedRigidbody;
+    //        isPull_Push = true;
+    //    }
+    //}
+    //private void OnTriggerExit2D(Collider2D collision)
+    //{
+    //    if (collision.gameObject.CompareTag("Pushable"))
+    //    {
+    //        Object_Pull_Push_RB2D = null;
+    //        isPull_Push = false;
+    //    }
+    //}
     void PlayerMovement()
     {
         
@@ -108,14 +108,14 @@ public class Player : MonoBehaviour
 
         rb.velocity = new Vector2(InputX * Player_Speed, rb.velocity.y);
 
-        if (!isPull_Push && !Input.GetMouseButton(0))
-        {
+        //if (!isPull_Push && !Input.GetMouseButton(0))
+        //{
             if (InputX > 0 && isRight && !isPull_Push) { FLipX(); isRight = false; }
             else if (InputX < 0 && !isRight && !isPull_Push) { FLipX(); isRight = true; }
-        }
+        //}
 
-        animator.SetBool("isRun", InputX != 0 && isGrounded && !isPull_Push && !Input.GetMouseButton(0));
-
+        //animator.SetBool("isRun", InputX != 0 && isGrounded && !isPull_Push && !Input.GetMouseButton(0));
+        animator.SetBool("isRun", InputX != 0 && isGrounded);
     }
 
     void FLipX()
