@@ -1,9 +1,17 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    [Header("Keo do vat")]
+    public Transform grabPoint;
+    private GameObject draggedObject;
+    private bool isHolding;
+    private Rigidbody2D draggedRB;
+    private bool handTouching;
+
+
     [Header("Player Movement")]
     public float Player_Speed = 5f;
     public AudioClip Player_FootStep_Sound;
@@ -29,6 +37,12 @@ public class Player : MonoBehaviour
     public GameObject GameOverUI;
     public AudioClip DeadSound;
 
+    [Header("Attack")]
+    public int Damage;
+    public float Attack_cd = 1f;
+    public float current_Attack_cd;
+    public AudioClip OnePunchhhhh_sound;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -42,24 +56,55 @@ public class Player : MonoBehaviour
     {
         PlayerMovement();
         PlayerJump();
+        PlayerAttack();
     }
-    //Dieu khien player di chuyen trai phai
     void PlayerMovement()
     {
+        bool isPushing = GetComponent<PlayerPush>().IsPushing();
         float InputX = Input.GetAxisRaw("Horizontal");
-        animator.SetBool("isRun", InputX != 0 && isGrounded);
+
         rb.velocity = new Vector2(InputX * Player_Speed, rb.velocity.y);
-        if (InputX > 0 && isRight)
+        animator.SetBool("isRun", InputX != 0 && isGrounded && !isPushing);
+
+        
+
+        if (!isPushing)
         {
-            isRight = false;
-            FLipX();
+            if (InputX > 0 && !isRight) Flip();
+            else if (InputX < 0 && isRight) Flip();
         }
-        else if (InputX < 0 && !isRight)
+
+    }
+
+    public float GetPlayerSpeed()
+    {
+        return Player_Speed;
+    }
+
+    void Flip()
+    {
+        isRight = !isRight;
+        Vector3 scale = transform.localScale;
+        scale.x *= -1;
+        transform.localScale = scale;
+    }
+
+    void PlayerAttack()
+    {
+        if (current_Attack_cd > 0)
         {
-            isRight = true;
-            FLipX();
+            current_Attack_cd -= Time.deltaTime;
+            return;
+        }
+        if (Input.GetMouseButton(0) && current_Attack_cd <= 0 && Input.GetKey(KeyCode.LeftShift))
+        {
+            animator.SetTrigger("attack");
+            current_Attack_cd = Attack_cd;
+            PlayOnePunchhhhhhh();
         }
     }
+    //Dieu khien player di chuyen trai phai
+    
     public void SpawnDust()
     {
         GameObject dust = Instantiate(dustPrefab_Run, dustPoint.position, Quaternion.identity);
@@ -99,7 +144,7 @@ public class Player : MonoBehaviour
     }
     public void Play_Landing_Sound()
     {
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_Landing_Sound, 0.5f);
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_Landing_Sound, 1f);
     }
     private void OnCollisionExit2D(Collision2D collision)
     {
@@ -117,14 +162,18 @@ public class Player : MonoBehaviour
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound, 1);
         gameObject.SetActive(false);
     }
+    public void PlayOnePunchhhhhhh()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(OnePunchhhhh_sound, 1);
+    }
     public void Play_Jump_Sound()
     {
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_Jumping_Sound, 1);
     }
     public void Play_PlayerFootStep_Sound()
     {
-        //if (audioSource == null) Debug.LogError("audioSource NULL nè!");
-        //if (Player_FootStep_Sound == null) Debug.LogError("Chýa gán FootStep Sound!");
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_FootStep_Sound, 0.7f);
+        //if (audioSource == null) Debug.LogError("audioSource NULL nÃ¨!");
+        //if (Player_FootStep_Sound == null) Debug.LogError("ChÆ°a gÃ¡n FootStep Sound!");
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_FootStep_Sound, 1f);
     }
 }
