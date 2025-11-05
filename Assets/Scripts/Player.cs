@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    float pull_push_speed;
+    private bool isSpeedDownWhenPullOrPush;
     public float InputX;
 
     [Header("Pull and Push")]
@@ -49,6 +51,7 @@ public class Player : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         audioSource = GetComponent<AudioSource>();
+        pull_push_speed = Player_Speed;
     }
 
     // Update is called once per frame
@@ -61,16 +64,24 @@ public class Player : MonoBehaviour
     }
     void PlayerPull_Push()
     {
-      
-            animator.SetBool("isPush", InputX != 0 && Input.GetMouseButton(0));
-            animator.SetBool("isPushingStay", InputX == 0 && Input.GetMouseButton(0));
+        
+        
+        animator.SetBool("isPush", InputX != 0 && Input.GetMouseButton(0));
+        animator.SetBool("isPushingStay", InputX == 0 && Input.GetMouseButton(0));
         if (!Input.GetMouseButton(0))
         {
             animator.SetBool("isPush", false);
             animator.SetBool("isPushingStay", false);
+            Player_Speed = pull_push_speed;
+            isSpeedDownWhenPullOrPush = false;
         }
         if (isPull_Push)
         {
+            if (!isSpeedDownWhenPullOrPush)
+            {
+                Player_Speed *= 0.5f;
+                isSpeedDownWhenPullOrPush = true;
+            }
             Object_Pull_Push_RB2D.velocity = new Vector2(InputX * Player_Speed, Object_Pull_Push_RB2D.velocity.y);
         }
     }
