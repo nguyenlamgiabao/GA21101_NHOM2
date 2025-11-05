@@ -1,15 +1,15 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Net;
 using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    [Header("Keo do vat")]
-    public Transform grabPoint;
-    private GameObject draggedObject;
-    private bool isHolding;
-    private Rigidbody2D draggedRB;
-    private bool handTouching;
+    public float InputX;
+
+    [Header("Pull and Push")]
+    private bool isPull_Push;
+    private Rigidbody2D Object_Pull_Push_RB2D;
 
 
     [Header("Player Movement")]
@@ -56,36 +56,62 @@ public class Player : MonoBehaviour
     {
         PlayerMovement();
         PlayerJump();
-        PlayerAttack();
+        PlayerAttack(); 
+        PlayerPull_Push();
+    }
+    void PlayerPull_Push()
+    {
+      
+            animator.SetBool("isPush", InputX != 0 && Input.GetMouseButton(0));
+            animator.SetBool("isPushingStay", InputX == 0 && Input.GetMouseButton(0));
+        if (!Input.GetMouseButton(0))
+        {
+            animator.SetBool("isPush", false);
+            animator.SetBool("isPushingStay", false);
+        }
+        if (isPull_Push)
+        {
+            Object_Pull_Push_RB2D.velocity = new Vector2(InputX * Player_Speed, Object_Pull_Push_RB2D.velocity.y);
+        }
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Pushable"))
+        {
+            Object_Pull_Push_RB2D = collision.attachedRigidbody;
+            isPull_Push = true;
+        }
+    }
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Pushable"))
+        {
+            Object_Pull_Push_RB2D = null;
+            isPull_Push = false;
+        }
     }
     void PlayerMovement()
     {
-        bool isPushing = GetComponent<PlayerPush>().IsPushing();
-        float InputX = Input.GetAxisRaw("Horizontal");
+        
+        InputX = Input.GetAxisRaw("Horizontal");
 
         rb.velocity = new Vector2(InputX * Player_Speed, rb.velocity.y);
-        animator.SetBool("isRun", InputX != 0 && isGrounded && !isPushing);
 
-
-
-        if (!isPushing)
+        if (!isPull_Push && !Input.GetMouseButton(0))
         {
-            if (InputX > 0 && isRight) { Flip(); isRight = false; }
-            else if (InputX < 0 && !isRight) { Flip(); isRight = true; }
+            if (InputX > 0 && isRight && !isPull_Push) { FLipX(); isRight = false; }
+            else if (InputX < 0 && !isRight && !isPull_Push) { FLipX(); isRight = true; }
         }
 
+        animator.SetBool("isRun", InputX != 0 && isGrounded && !isPull_Push && !Input.GetMouseButton(0));
+
     }
 
-    public float GetPlayerSpeed()
+    void FLipX()
     {
-        return Player_Speed;
-    }
-
-    void Flip()
-    {
-        Vector3 scale = transform.localScale;
-        scale.x *= -1;
-        transform.localScale = scale;
+        Vector3 lo = transform.localScale;
+        lo.x *= -1;
+        transform.localScale = lo;
     }
 
     void PlayerAttack()
@@ -114,12 +140,7 @@ public class Player : MonoBehaviour
         GameObject dust = Instantiate(dustPrefab_Jump, dustPoint.position, Quaternion.identity);
         Destroy(dust, 0.9f);
     }
-    void FLipX()
-    {
-        Vector3 lo = transform.localScale;
-        lo.x *= -1;
-        transform.localScale = lo;
-    }
+    
     //Dieu khien player nhay
     void PlayerJump()
     {
@@ -161,18 +182,21 @@ public class Player : MonoBehaviour
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound, 1);
         gameObject.SetActive(false);
     }
+    //am thanh danh cua player
     public void PlayOnePunchhhhhhh()
     {
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(OnePunchhhhh_sound, 1);
     }
+
+    //am thanh jump
     public void Play_Jump_Sound()
     {
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_Jumping_Sound, 1);
     }
+
+    //am thanh tieng buoc chan
     public void Play_PlayerFootStep_Sound()
     {
-        //if (audioSource == null) Debug.LogError("audioSource NULL nè!");
-        //if (Player_FootStep_Sound == null) Debug.LogError("Chưa gán FootStep Sound!");
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_FootStep_Sound, 1f);
-    }
+    }    
 }

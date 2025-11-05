@@ -262,7 +262,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 44489757}
-  m_BodyType: 2
+  m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -732,7 +732,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a071ef871441b9245a64ff1d3005f9df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  grabPoint: {fileID: 1596184050}
+  InputX: 0
   Player_Speed: 5
   Player_FootStep_Sound: {fileID: 8300000, guid: f3a9f76cae7be3947b7085939af14ad3, type: 3}
   dustPrefab_Run: {fileID: 8419532418580950019, guid: 15f7330678ec9ad42994f5d8749208f0, type: 3}
@@ -932,9 +932,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3c0c6261b86aca40a24c3278b6ddd23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pushSpeed: 0
-  handPoint: {fileID: 1596184050}
-  distanceToPush: 4
 --- !u!212 &735823497
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1406,7 +1403,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2053518115102101881, guid: 521aebf732701414da1c25c63cb8390b, type: 3}
       propertyPath: m_LocalScale.x
-      value: -1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2053518115102101881, guid: 521aebf732701414da1c25c63cb8390b, type: 3}
       propertyPath: m_LocalPosition.x
