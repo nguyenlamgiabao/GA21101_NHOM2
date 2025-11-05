@@ -66,12 +66,12 @@ public class Player : MonoBehaviour
         rb.velocity = new Vector2(InputX * Player_Speed, rb.velocity.y);
         animator.SetBool("isRun", InputX != 0 && isGrounded && !isPushing);
 
-        
+
 
         if (!isPushing)
         {
-            if (InputX > 0 && !isRight) Flip();
-            else if (InputX < 0 && isRight) Flip();
+            if (InputX > 0 && isRight) { Flip(); isRight = false; }
+            else if (InputX < 0 && !isRight) { Flip(); isRight = true; }
         }
 
     }
@@ -83,7 +83,6 @@ public class Player : MonoBehaviour
 
     void Flip()
     {
-        isRight = !isRight;
         Vector3 scale = transform.localScale;
         scale.x *= -1;
         transform.localScale = scale;

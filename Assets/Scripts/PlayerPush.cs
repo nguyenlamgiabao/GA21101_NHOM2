@@ -35,7 +35,6 @@ public class PlayerPush : MonoBehaviour
 
         if (isPressingE)
         {
-            isPushing = true;
             if (isMoving)
             {
                 animator.SetBool("isPush", true);
@@ -49,7 +48,7 @@ public class PlayerPush : MonoBehaviour
         }
         else
         {
-            isPushing = false;
+            StopPushing();
             animator.SetBool("isPush", false);
             animator.SetBool("isPushingStay", false);
         }
@@ -60,14 +59,14 @@ public class PlayerPush : MonoBehaviour
             if (currentObject != null)
             {
                 float distance = Vector2.Distance(handPoint.position, currentObject.transform.position);
-                if (distance <= distanceToPush)
+                if (distance <= distanceToPush && !isPushing)
                 {
-                    
+                    isPushing = true;
                     rb.velocity = new Vector2(InputX * pushSpeed, rb.velocity.y);
                     
                     Debug.Log("dang keo vat");
                 }
-                else
+                else if (distance > distanceToPush && isPushing) 
                 {
                     StopPushing();
                     Debug.Log("qua tam");
@@ -77,17 +76,19 @@ public class PlayerPush : MonoBehaviour
         else
         {
             StopPushing();
+
         }
     }
     void StopPushing()
     {
         if (currentObject != null)
         {
+            isPushing = false;
             rb.velocity = Vector2.zero;
             rb.bodyType = RigidbodyType2D.Static;
             currentObject = null;
             rb = null;
-            isPushing = false;
+            //isPushing = false;
         }
     }
     private void OnTriggerEnter2D(Collider2D collision)
