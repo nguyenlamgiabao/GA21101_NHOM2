@@ -187,6 +187,7 @@ public class Player : MonoBehaviour
         }
         if (isCrouch && Input.GetMouseButtonDown(0) && currentAttackCDTime <= 0 && !isClimbing)
         {
+            Attack_Damage = crouch_Attack_Damage;
             animator.SetTrigger("crouchAttack");
             currentAttackCDTime = Crouch_Attack_CD;
         }
@@ -290,7 +291,7 @@ public class Player : MonoBehaviour
     {
         
 
-        if (Input.GetMouseButtonDown(0) && !isClimbing && !isCrouch && !isHealing && !isPraying && !isRolling)
+        if (Input.GetMouseButtonDown(0) && !isClimbing && !isCrouch && !isHealing && !isPraying && !isRolling && !isJumpAttack)
         {
             if (currentAttackCDTime > 0f)
             {
@@ -306,24 +307,28 @@ public class Player : MonoBehaviour
             }
             if (count == 1 && currentAttackCDTime <= 0)
             {
+                Attack_Damage = Attack1_Damage;
                 currentAttackCDTime = 0.33f;
                 currentTimeBetweenAttack = timeBetweenAttack;
                 animator.SetTrigger("Attack1");
             }
             if (count == 2 && currentAttackCDTime <= 0)
             {
+                Attack_Damage = Attack2_Damage;
                 currentAttackCDTime = 0.24f;
                 currentTimeBetweenAttack = timeBetweenAttack;
                 animator.SetTrigger("Attack2");
             }
             if (count == 3 && currentAttackCDTime <= 0)
             {
+                Attack_Damage = Attack3_Damage;
                 currentAttackCDTime = 0.11f;
                 currentTimeBetweenAttack = timeBetweenAttack;
                 animator.SetTrigger("Attack3");
             }
             if (count == 4 && currentAttackCDTime <= 0)
             {
+                Attack_Damage = Attack4_Damage;
                 currentAttackCDTime = 0.35f;
                 currentTimeBetweenAttack = timeBetweenAttack;
                 animator.SetTrigger("Attack4");
@@ -343,6 +348,7 @@ public class Player : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.S) && isGrounded != true && Input.GetMouseButtonDown(0) && !isClimbing)
         {
+            Attack_Damage = JumpAttack_Damage;
             animator.SetTrigger("jumpAttack");
             isJumpAttack = true;
             rb.AddForce(new Vector2(0f, Vector2.down.y * JumpAttack_Force), ForceMode2D.Impulse);
