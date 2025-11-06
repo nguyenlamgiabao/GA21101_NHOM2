@@ -6,9 +6,49 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     float oldspeed;
+    [Header("Attack")]
+    public float Crouch_Attack_CD = 2f;
+    public float currentAttackCDTime;
+    public float Attack_Damage;
+    public float Attack1_Damage = 10f;
+    public float Attack2_Damage = 12f;
+    public float Attack3_Damage = 15f;
+    public float Attack4_Damage = 20f;
+    [SerializeField]int count = 0;
+    [SerializeField] float timeBetweenAttack = 0.1f;
+    [SerializeField] float currentTimeBetweenAttack;
+
+    [Header("Climbing")]
+    private bool isClimbing;
+    [SerializeField] private float ClimbSpeed = 3f;
+
+    [Header("Jump Attack")]
+    private bool isJumpAttack;
+    private float JumpAttack_Force = 10f;
+    private float JumpAttack_Damage = 45f;
+
+    [Header("Pray")]
+    private bool isPraying;
+    [SerializeField] float Damage_Blessing = 1.3f;
+    [SerializeField] float Damage_Blessing_Root;
+    [SerializeField] private float currentBlessingTime; 
+    [SerializeField] private float blessingTime;
+    [SerializeField] private float currentPrayCD; 
+    [SerializeField] private float PrayCD;
+    [SerializeField] private float PrayingTime;
+    [SerializeField] private float currentPrayingTime;
+
+    [Header("Roll")]
+    [SerializeField] private float currentRollCD;
+    [SerializeField] private float RollingTime = 0.25f;
+    [SerializeField] private float currentRollingTime;
+    [SerializeField] private float RollCD = 3f;
+    [SerializeField] private float RollForce = 8f;
+    private bool isRolling;
+
     [Header("Health")]
-    [SerializeField]  private int Health = 1000;
-    [SerializeField] private int maxHealth;
+    [SerializeField]  private float Health = 1000;
+    [SerializeField] private float maxHealth;
     [SerializeField] float healingTime = 0f;
 
     [Header("Healing Bottle")]
@@ -19,13 +59,13 @@ public class Player : MonoBehaviour
 
     [Header("Crouch")]
     private bool isCrouch;
-    private float crouch_Attack_Damage = 10f;
+    private float crouch_Attack_Damage = 30f;
 
-    [Header("Pull and Push")]
-    private bool isPull_Push;
-    private Rigidbody2D Object_Pull_Push_RB2D;
-    float pull_push_speed;
-    private bool isSpeedDownWhenPullOrPush;
+    //[Header("Pull and Push")]
+    //private bool isPull_Push;
+    //private Rigidbody2D Object_Pull_Push_RB2D;
+    //float pull_push_speed;
+    //private bool isSpeedDownWhenPullOrPush;
     private float InputX;
 
     [Header("Player Movement")]
@@ -53,22 +93,16 @@ public class Player : MonoBehaviour
     public GameObject GameOverUI;
     public AudioClip DeadSound;
 
-    //[Header("Attack")]
-    //public int Damage;
-    //public float Attack_cd = 1f;
-    public float Crouch_Attack_CD = 2f;
-    public float currentAttackCDTime;
-    //public AudioClip OnePunchhhhh_sound;
-
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         audioSource = GetComponent<AudioSource>();
-        pull_push_speed = Player_Speed;
+        //pull_push_speed = Player_Speed;
         oldspeed = Player_Speed;
         maxHealth = 100000;
+        Damage_Blessing_Root = 1f;
     }
 
     // Update is called once per frame
@@ -79,64 +113,50 @@ public class Player : MonoBehaviour
         PlayerCrouch();
         PlayerCrouchAttack();
         PlayerUsingHealthBottle();
-        //PlayerAttack(); 
+        PlayerRolling();
+        PlayerPray();
+        PlayerJumpAttack();
+        PlayerClimb();
+        PlayerAttack();
         //PlayerPull_Push();
     }
-    //void PlayerPull_Push()
-    //{
-        
-        
-    //    animator.SetBool("isPush", InputX != 0 && Input.GetMouseButton(0));
-    //    animator.SetBool("isPushingStay", InputX == 0 && Input.GetMouseButton(0));
-    //    if (!Input.GetMouseButton(0))
-    //    {
-    //        animator.SetBool("isPush", false);
-    //        animator.SetBool("isPushingStay", false);
-    //        Player_Speed = pull_push_speed;
-    //        isSpeedDownWhenPullOrPush = false;
-    //    }
-    //    if (isPull_Push)
-    //    {
-    //        if (!isSpeedDownWhenPullOrPush)
-    //        {
-    //            Player_Speed *= 0.5f;
-    //            isSpeedDownWhenPullOrPush = true;
-    //        }
-    //        Object_Pull_Push_RB2D.velocity = new Vector2(InputX * Player_Speed, Object_Pull_Push_RB2D.velocity.y);
-    //    }
-    //}
-    //private void OnTriggerEnter2D(Collider2D collision)
-    //{
-    //    if (collision.gameObject.CompareTag("Pushable"))
-    //    {
-    //        Object_Pull_Push_RB2D = collision.attachedRigidbody;
-    //        isPull_Push = true;
-    //    }
-    //}
-    //private void OnTriggerExit2D(Collider2D collision)
-    //{
-    //    if (collision.gameObject.CompareTag("Pushable"))
-    //    {
-    //        Object_Pull_Push_RB2D = null;
-    //        isPull_Push = false;
-    //    }
-    //}
+    
     void PlayerMovement()
     {
         
         InputX = Input.GetAxisRaw("Horizontal");
-
+        if (isRolling || isPraying || isJumpAttack || isClimbing) return;
         rb.velocity = new Vector2(InputX * Player_Speed, rb.velocity.y);
 
-        //if (!isPull_Push && !Input.GetMouseButton(0))
-        //{
-            if (InputX > 0 && isRight && !isPull_Push) { FLipX(); isRight = false; }
-            else if (InputX < 0 && !isRight && !isPull_Push) { FLipX(); isRight = true; }
-        //}
+        if (InputX > 0 && isRight) { FLipX(); isRight = false; }
+        else if (InputX < 0 && !isRight) { FLipX(); isRight = true; }
 
-        //animator.SetBool("isRun", InputX != 0 && isGrounded && !isPull_Push && !Input.GetMouseButton(0));
-        animator.SetBool("isRun", InputX != 0 && isGrounded && !isCrouch &&!isHealing);
+        animator.SetBool("isRun", InputX != 0 && isGrounded && !isCrouch && !isHealing && !isRolling && !isClimbing);
+
+        
+
     }
+    void PlayerClimb()
+    {
+        animator.SetBool("isClimb", isClimbing);
+        if (isClimbing)
+        {
+            Vector2 inputVector = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
+            rb.velocity = inputVector * ClimbSpeed;
+            animator.SetBool("isRun", false);
+            animator.SetBool("isJump", false);
+            if (inputVector == Vector2.zero)
+            {
+                animator.speed = 0f;
+            }
+            else
+            {
+                animator.speed = 1f;
+            }
+        }
+
+    }
+
 
     void FLipX()
     {
@@ -148,7 +168,7 @@ public class Player : MonoBehaviour
     {
         
         animator.SetBool("isCrouch", Input.GetKey(KeyCode.LeftShift));
-        if (Input.GetKeyDown(KeyCode.LeftShift))
+        if (Input.GetKeyDown(KeyCode.LeftShift) && !isClimbing)
         {
             isCrouch = true;
             Player_Speed = 0f;
@@ -165,7 +185,7 @@ public class Player : MonoBehaviour
         {
             currentAttackCDTime -= Time.deltaTime;
         }
-        if (isCrouch && Input.GetMouseButtonDown(0) && currentAttackCDTime <= 0)
+        if (isCrouch && Input.GetMouseButtonDown(0) && currentAttackCDTime <= 0 && !isClimbing)
         {
             animator.SetTrigger("crouchAttack");
             currentAttackCDTime = Crouch_Attack_CD;
@@ -175,13 +195,13 @@ public class Player : MonoBehaviour
     {
         
         animator.SetBool("isHealing", isHealing);
-        if (Input.GetKeyDown(KeyCode.F))
+        if (Input.GetKeyDown(KeyCode.F) && rb.velocity == Vector2.zero && !isClimbing)
         {
-            if (Health <= maxHealth && currentHealingCD <= 0)
+            if (Health <= maxHealth && currentHealingCD <= 0 && !isCrouch)
             {
                 Health += (maxHealth - Health < HealAmount) ? maxHealth - Health : HealAmount;
                 isHealing = true;
-                healingTime = 1f;
+                healingTime = 0.4f;
                 currentHealingCD = HealingCD;
             }
         }
@@ -191,7 +211,7 @@ public class Player : MonoBehaviour
             Player_Speed = 0f;
             healingTime -= Time.deltaTime;
         }
-        if (healingTime <= 0f)
+        if (healingTime <= 0f && !isCrouch)
         {
             Player_Speed = oldspeed;
             isHealing = false;
@@ -201,23 +221,147 @@ public class Player : MonoBehaviour
             currentHealingCD -= Time.deltaTime;
         }
     }
+    void PlayerPray()
+    {
+        
+        float dmgwithoutBlessing = 1f;
+        if (Input.GetKeyDown(KeyCode.P) && currentPrayCD <= 0 && !isClimbing)
+        {
+            animator.SetBool("isRun", false);
+            animator.SetTrigger("pray");
+            
+            isPraying = true;
+            Damage_Blessing_Root = Damage_Blessing;
+            currentBlessingTime = blessingTime;
+            currentPrayCD = PrayCD;
+            currentPrayingTime = PrayingTime;
+        }
+        if (currentPrayingTime > 0f)
+        {
+            currentPrayingTime -= Time.deltaTime;
+        }
+        if (currentPrayingTime <= 0f)
+        {
+            isPraying = false;
+        }
 
-    //void PlayerAttack()
-    //{
-    //    if (current_Attack_cd > 0)
-    //    {
-    //        current_Attack_cd -= Time.deltaTime;
-    //        return;
-    //    }
-    //    if (Input.GetMouseButton(0) && current_Attack_cd <= 0 && Input.GetKey(KeyCode.LeftShift))
-    //    {
-    //        animator.SetTrigger("attack");
-    //        current_Attack_cd = Attack_cd;
-    //        PlayOnePunchhhhhhh();
-    //    }
-    //}
+        if (currentPrayCD > 0f)
+        {
+            currentPrayCD -= Time.deltaTime;
+        }
+
+        if (currentBlessingTime > 0f)
+        {
+            currentBlessingTime -= Time.deltaTime;
+        }
+        if (currentBlessingTime <= 0f)
+        {
+            Damage_Blessing_Root = dmgwithoutBlessing;
+        }
+
+    }
+    void PlayerRolling()
+    {
+        if (Input.GetKeyDown(KeyCode.R) && currentRollCD <= 0f && !isClimbing)
+        {
+            animator.SetTrigger("Roll");
+            isRolling = true;
+            float rollDir = (transform.localScale.x > 0) ? 1f : -1f;
+            //rb.velocity = new Vector2(0f, rb.velocity.y);
+            rb.AddForce(new Vector2(RollForce * rollDir, 0f), ForceMode2D.Impulse);
+            currentRollingTime = RollingTime;
+            currentRollCD = RollCD;
+        }
+        
+        if (currentRollingTime > 0f)
+        {
+            currentRollingTime -= Time.deltaTime;
+        }
+        if (currentRollingTime <= 0f)
+        {
+            isRolling = false;
+        }
+        if (currentRollCD > 0f)
+        {
+            currentRollCD -= Time.deltaTime;
+        }
+    }
+    void PlayerAttack()
+    {
+        
+
+        if (Input.GetMouseButtonDown(0) && !isClimbing && !isCrouch && !isHealing && !isPraying && !isRolling)
+        {
+            if (currentAttackCDTime > 0f)
+            {
+                currentAttackCDTime -= Time.deltaTime;
+            }
+            if (currentAttackCDTime <= 0f)
+            {
+                count++;
+            }
+            if (count > 4)
+            {
+                count = 1;
+            }
+            if (count == 1 && currentAttackCDTime <= 0)
+            {
+                currentAttackCDTime = 0.33f;
+                currentTimeBetweenAttack = timeBetweenAttack;
+                animator.SetTrigger("Attack1");
+            }
+            if (count == 2 && currentAttackCDTime <= 0)
+            {
+                currentAttackCDTime = 0.24f;
+                currentTimeBetweenAttack = timeBetweenAttack;
+                animator.SetTrigger("Attack2");
+            }
+            if (count == 3 && currentAttackCDTime <= 0)
+            {
+                currentAttackCDTime = 0.11f;
+                currentTimeBetweenAttack = timeBetweenAttack;
+                animator.SetTrigger("Attack3");
+            }
+            if (count == 4 && currentAttackCDTime <= 0)
+            {
+                currentAttackCDTime = 0.35f;
+                currentTimeBetweenAttack = timeBetweenAttack;
+                animator.SetTrigger("Attack4");
+            }
+        }
+        if (currentTimeBetweenAttack > 0f && currentAttackCDTime <= 0f)
+        {
+            currentTimeBetweenAttack -= Time.deltaTime;
+        }
+        if (currentTimeBetweenAttack <= 0f)
+        {
+            animator.SetBool("isIdle", true);
+            count = 0;
+        }
+    }
+    void PlayerJumpAttack()
+    {
+        if (Input.GetKey(KeyCode.S) && isGrounded != true && Input.GetMouseButtonDown(0) && !isClimbing)
+        {
+            animator.SetTrigger("jumpAttack");
+            isJumpAttack = true;
+            rb.AddForce(new Vector2(0f, Vector2.down.y * JumpAttack_Force), ForceMode2D.Impulse);
+        }
+        else if (isGrounded)
+        {
+            isJumpAttack = false;
+        }
+    }
     //Dieu khien player di chuyen trai phai
-    
+    void PlayerTakeDamage(float EnemyDamage)
+    {
+        Health -= EnemyDamage;
+        animator.SetTrigger("Hurt");
+        if (Health <= 0)
+        {
+            Player_Death();
+        }
+    }
     public void SpawnDust()
     {
         GameObject dust = Instantiate(dustPrefab_Run, dustPoint.position, Quaternion.identity);
@@ -232,7 +376,7 @@ public class Player : MonoBehaviour
     //Dieu khien player nhay
     void PlayerJump()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded && !isClimbing)
         {
             rb.AddForce(Player_Jump_Force * Vector2.up, ForceMode2D.Impulse);
             Play_Jump_Sound();
@@ -263,18 +407,32 @@ public class Player : MonoBehaviour
             SpawnLandingDust();
         }
     }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ladder"))
+        {
+            isClimbing = true;
+            rb.gravityScale = 0f;
+            rb.velocity = Vector2.zero;
+        }
+    }
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ladder"))
+        {
+            isClimbing = false;
+            rb.gravityScale = 1f;
+        }
+    }
     //nguoi choi chet
     public void Player_Death()
     {
         GameOverUI.SetActive(true);
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound, 1);
-        gameObject.SetActive(false);
+        animator.SetBool("isDead", true);
+        
+        //gameObject.SetActive(false);
     }
-    //am thanh danh cua player
-    //public void PlayOnePunchhhhhhh()
-    //{
-    //    FindObjectOfType<Audio_Management>().Play_VFX_Sound(OnePunchhhhh_sound, 1);
-    //}
 
     //am thanh jump
     public void Play_Jump_Sound()
