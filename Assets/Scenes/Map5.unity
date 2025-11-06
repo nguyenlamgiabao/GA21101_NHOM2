@@ -563,6 +563,11 @@ MonoBehaviour:
   count: 0
   timeBetweenAttack: 2
   currentTimeBetweenAttack: 0
+  AttackComboSounds:
+  - {fileID: 8300000, guid: 69b97b6d0299aae428c79806938fb82f, type: 3}
+  - {fileID: 8300000, guid: 5cd7fe163041bd646ae7080ecf056df3, type: 3}
+  - {fileID: 8300000, guid: a5f8b78814d6c66489deadb47ea15dfa, type: 3}
+  - {fileID: 8300000, guid: 175ffca5ac67e924483df88eeadf5491, type: 3}
   ClimbSpeed: 3
   Damage_Blessing: 1.3
   Damage_Blessing_Root: 1
@@ -1006,6 +1011,7 @@ MonoBehaviour:
   count: 0
   timeBetweenAttack: 0.1
   currentTimeBetweenAttack: 0
+  AttackComboSounds: []
   ClimbSpeed: 3
   Damage_Blessing: 1
   Damage_Blessing_Root: 0

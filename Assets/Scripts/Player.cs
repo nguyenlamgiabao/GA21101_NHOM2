@@ -17,6 +17,7 @@ public class Player : MonoBehaviour
     [SerializeField]int count = 0;
     [SerializeField] float timeBetweenAttack = 0.1f;
     [SerializeField] float currentTimeBetweenAttack;
+    [SerializeField] private AudioClip[] AttackComboSounds;
 
     [Header("Climbing")]
     private bool isClimbing;
@@ -451,4 +452,8 @@ public class Player : MonoBehaviour
     {
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_FootStep_Sound, 1f);
     }    
+    public void PlayerAttackComboSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(AttackComboSounds[count - 1], 1f);
+    }
 }
