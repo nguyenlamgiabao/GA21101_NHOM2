@@ -50,6 +50,7 @@ public class Animation_Scene_1 : MonoBehaviour
     public GameObject landingDust;
     private bool isCrouch;
     private bool isRun;
+    public GameObject firePet;
     private void Start()
     {
         timer = 0f;
@@ -144,6 +145,7 @@ public class Animation_Scene_1 : MonoBehaviour
                     subtitleStep = 3;
                     subtitleTimer = 0f;
                 }
+                firePet.SetActive(true);
             }
             else if (subtitleStep == 3)
             {

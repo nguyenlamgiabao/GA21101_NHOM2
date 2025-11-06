@@ -6,6 +6,15 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     float oldspeed;
+    [Header("WallJump")]
+    [SerializeField] private Transform wallCheck;
+    public float checkRadius = 0.1f;
+    public LayerMask wallLayer;
+    public float wallJumpForce = 5f;
+    public float wallJumpHorizontal = 8f;
+    bool isOnWall;
+    bool isWallGrab;
+
     [Header("Attack")]
     public float Crouch_Attack_CD = 2f;
     public float currentAttackCDTime;
@@ -119,6 +128,7 @@ public class Player : MonoBehaviour
         PlayerJumpAttack();
         PlayerClimb();
         PlayerAttack();
+        PlayerWallJump();
         //PlayerPull_Push();
     }
     
@@ -126,7 +136,7 @@ public class Player : MonoBehaviour
     {
         
         InputX = Input.GetAxisRaw("Horizontal");
-        if (isRolling || isPraying || isJumpAttack || isClimbing) return;
+        if (isRolling || isPraying || isJumpAttack || isClimbing || isWallGrab) return;
         rb.velocity = new Vector2(InputX * Player_Speed, rb.velocity.y);
 
         if (InputX > 0 && isRight) { FLipX(); isRight = false; }
@@ -158,7 +168,35 @@ public class Player : MonoBehaviour
 
     }
 
-
+    void PlayerWallJump()
+    {
+        animator.SetBool("isHanging", isWallGrab);
+        
+        isOnWall = Physics2D.OverlapCircle(wallCheck.position, checkRadius, wallLayer);
+        if (isOnWall)
+        {
+            animator.SetBool("isJump", false);
+            if (rb.gravityScale > 0f)
+            {
+                rb.velocity = Vector2.zero;
+            }
+            rb.gravityScale = 0f;
+            isWallGrab = true;
+            
+            if (Input.GetKey(KeyCode.Space))
+            {
+                rb.gravityScale = 1f;
+                int JumpDir = isRight ? 1 : -1;
+                rb.velocity = new Vector2(JumpDir * wallJumpHorizontal, wallJumpForce);
+                
+            }
+        }
+        else
+        {
+            isWallGrab = false;
+            rb.gravityScale = 1f;
+        }
+    }
     void FLipX()
     {
         Vector3 lo = transform.localScale;
@@ -169,7 +207,7 @@ public class Player : MonoBehaviour
     {
         
         animator.SetBool("isCrouch", Input.GetKey(KeyCode.LeftShift));
-        if (Input.GetKeyDown(KeyCode.LeftShift) && !isClimbing)
+        if (Input.GetKeyDown(KeyCode.LeftShift) && !isClimbing && !isWallGrab)
         {
             isCrouch = true;
             Player_Speed = 0f;
@@ -227,7 +265,7 @@ public class Player : MonoBehaviour
     {
         
         float dmgwithoutBlessing = 1f;
-        if (Input.GetKeyDown(KeyCode.P) && currentPrayCD <= 0 && !isClimbing)
+        if (Input.GetKeyDown(KeyCode.P) && currentPrayCD <= 0 && !isClimbing && !isWallGrab)
         {
             animator.SetBool("isRun", false);
             animator.SetTrigger("pray");
@@ -264,7 +302,7 @@ public class Player : MonoBehaviour
     }
     void PlayerRolling()
     {
-        if (Input.GetKeyDown(KeyCode.R) && currentRollCD <= 0f && !isClimbing)
+        if (Input.GetKeyDown(KeyCode.R) && currentRollCD <= 0f && !isClimbing && !isWallGrab)
         {
             animator.SetTrigger("Roll");
             isRolling = true;
@@ -292,7 +330,7 @@ public class Player : MonoBehaviour
     {
         
 
-        if (Input.GetMouseButtonDown(0) && !isClimbing && !isCrouch && !isHealing && !isPraying && !isRolling && !isJumpAttack)
+        if (Input.GetMouseButtonDown(0) && !isClimbing && !isCrouch && !isHealing && !isPraying && !isRolling && !isJumpAttack && !isWallGrab)
         {
             if (currentAttackCDTime > 0f)
             {
@@ -383,7 +421,7 @@ public class Player : MonoBehaviour
     //Dieu khien player nhay
     void PlayerJump()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && isGrounded && !isClimbing)
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded && !isClimbing && !isWallGrab)
         {
             rb.AddForce(Player_Jump_Force * Vector2.up, ForceMode2D.Impulse);
             Play_Jump_Sound();
