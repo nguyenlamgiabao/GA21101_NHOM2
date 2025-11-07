@@ -494,4 +494,8 @@ public class Player : MonoBehaviour
     {
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(AttackComboSounds[count - 1], 1f);
     }
+    public void PlayerCrouchAttackSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(AttackComboSounds[3], 1f);
+    }
 }
