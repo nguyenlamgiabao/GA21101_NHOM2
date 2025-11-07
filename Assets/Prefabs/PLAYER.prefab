@@ -31,7 +31,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2061908548692506168}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2627951469957072500
+--- !u!1 &3259389548594254310
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -39,48 +39,48 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3838640478353453739}
-  - component: {fileID: 3670438191010252378}
+  - component: {fileID: 2482703451117157157}
+  - component: {fileID: 8529432804309026109}
   m_Layer: 0
-  m_Name: freelight
+  m_Name: FlameLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!4 &3838640478353453739
+--- !u!4 &2482703451117157157
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2627951469957072500}
+  m_GameObject: {fileID: 3259389548594254310}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.022360234, y: -0.07155314, z: 0}
+  m_LocalPosition: {x: 0.1386342, y: -0.02906847, z: 0}
   m_LocalScale: {x: 0.2236036, y: 0.2236036, z: 0.2236036}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2061908548692506168}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3670438191010252378
+--- !u!114 &8529432804309026109
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2627951469957072500}
+  m_GameObject: {fileID: 3259389548594254310}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_ComponentVersion: 1
-  m_LightType: 1
+  m_LightType: 3
   m_BlendStyleIndex: 0
-  m_FalloffIntensity: 0.658
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
-  m_Intensity: 7.62
+  m_FalloffIntensity: 0.773
+  m_Color: {r: 0.9924528, g: 0.080519676, b: 0.09184996, a: 1}
+  m_Intensity: 31.08
   m_LightVolumeIntensity: 1
   m_LightVolumeIntensityEnabled: 0
   m_ApplyToSortingLayers: 00000000d97b8433d1ae5a80496a67b71d86c6d80dcd9ac8
@@ -97,30 +97,22 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0.38654983, y: 0.45360005, z: 0}
-    m_Extent: {x: 3.8390498, y: 3.2301998, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 1
+  m_PointLightOuterRadius: 2.9
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
-  m_ShapeLightFalloffSize: 2.83
+  m_ShapeLightFalloffSize: 0.5
   m_ShapeLightFalloffOffset: {x: 0, y: 0}
   m_ShapePath:
-  - {x: -0.62407446, y: 0.648577, z: 0}
-  - {x: 0.18665028, y: 0.76773, z: 0}
-  - {x: 0.62521935, y: 0.76449704, z: 0}
-  - {x: 0.8925638, y: 0.6652434, z: 0}
-  - {x: 1.1638088, y: 0.39709306, z: 0}
-  - {x: 1.3961897, y: 0.053010225, z: 0}
-  - {x: 1.3924751, y: 0.27377486, z: 0}
-  - {x: 1.3496094, y: 0.43954825, z: 0}
-  - {x: 1.1230221, y: 0.72073007, z: 0}
-  - {x: 0.594779, y: 0.85449624, z: 0}
-  - {x: 0.026202202, y: 0.84870696, z: 0}
-  - {x: -0.6189861, y: 0.7246325, z: 0}
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
 --- !u!1 &5057984849086185353
 GameObject:
   m_ObjectHideFlags: 0
@@ -243,6 +235,8 @@ GameObject:
   - component: {fileID: 6242708453789152014}
   - component: {fileID: 4614346793865000230}
   - component: {fileID: 5502116895780556524}
+  - component: {fileID: 8793742665058332456}
+  - component: {fileID: 3842259345949049818}
   m_Layer: 0
   m_Name: PLAYER
   m_TagString: Player
@@ -268,7 +262,7 @@ Transform:
   - {fileID: 1032447344395176993}
   - {fileID: 1138410145683651938}
   - {fileID: 6540664991198649836}
-  - {fileID: 3838640478353453739}
+  - {fileID: 2482703451117157157}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2251420533797453252
@@ -373,11 +367,6 @@ MonoBehaviour:
   count: 0
   timeBetweenAttack: 2
   currentTimeBetweenAttack: 0
-  AttackComboSounds:
-  - {fileID: 8300000, guid: 69b97b6d0299aae428c79806938fb82f, type: 3}
-  - {fileID: 8300000, guid: 5cd7fe163041bd646ae7080ecf056df3, type: 3}
-  - {fileID: 8300000, guid: a5f8b78814d6c66489deadb47ea15dfa, type: 3}
-  - {fileID: 8300000, guid: 175ffca5ac67e924483df88eeadf5491, type: 3}
   ClimbSpeed: 3
   Damage_Blessing: 1.3
   Damage_Blessing_Root: 1
@@ -398,17 +387,9 @@ MonoBehaviour:
   HealingCD: 4
   currentHealingCD: 0
   Player_Speed: 5
-  Player_FootStep_Sound: {fileID: 8300000, guid: f3a9f76cae7be3947b7085939af14ad3, type: 3}
-  dustPrefab_Run: {fileID: 8419532418580950019, guid: 15f7330678ec9ad42994f5d8749208f0, type: 3}
-  dustPoint: {fileID: 1606403684117999656}
-  dustPrefab_Jump: {fileID: 8090146184994117142, guid: 35da473d21cbdae488ca3b59c3fb2d73, type: 3}
   Player_Jump_Force: 6
-  Player_Landing_Sound: {fileID: 8300000, guid: f33920b8140e34849916f224847ae0d1, type: 3}
-  Player_Jumping_Sound: {fileID: 8300000, guid: 8685eb7cee62c7d4d9c377c96ffdb8cd, type: 3}
   GameOverUI: {fileID: 0}
   DeadSound: {fileID: 0}
-  FlamePrefabs: {fileID: 869381869352037239, guid: f5b7c2c722a0f3142bebc092484affc9, type: 3}
-  FlamePoint: {fileID: 6540664991198649836}
 --- !u!61 &4614346793865000230
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -481,6 +462,45 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
+--- !u!114 &8793742665058332456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb85331b082d11445a6a8e2958b6f97c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  FlamePrefabs: {fileID: 869381869352037239, guid: f5b7c2c722a0f3142bebc092484affc9, type: 3}
+  FlamePoint: {fileID: 6540664991198649836}
+  dustPrefab_Run: {fileID: 8419532418580950019, guid: 15f7330678ec9ad42994f5d8749208f0, type: 3}
+  dustPoint: {fileID: 1606403684117999656}
+  dustPrefab_Jump: {fileID: 8090146184994117142, guid: 35da473d21cbdae488ca3b59c3fb2d73, type: 3}
+  skillChoice: 0
+  FlameLight: {fileID: 3259389548594254310}
+--- !u!114 &3842259345949049818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14aac0e94a2769440a2a5baaa0332b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Player_Landing_Sound: {fileID: 8300000, guid: f33920b8140e34849916f224847ae0d1, type: 3}
+  Player_Jumping_Sound: {fileID: 0}
+  Player_FootStep_Sound: {fileID: 8300000, guid: f3a9f76cae7be3947b7085939af14ad3, type: 3}
+  AttackComboSounds:
+  - {fileID: 8300000, guid: 69b97b6d0299aae428c79806938fb82f, type: 3}
+  - {fileID: 8300000, guid: 5cd7fe163041bd646ae7080ecf056df3, type: 3}
+  - {fileID: 8300000, guid: a5f8b78814d6c66489deadb47ea15dfa, type: 3}
+  - {fileID: 8300000, guid: 175ffca5ac67e924483df88eeadf5491, type: 3}
 --- !u!1 &8634305391281267909
 GameObject:
   m_ObjectHideFlags: 0
@@ -537,7 +557,7 @@ Transform:
   m_GameObject: {fileID: 8654254585427073348}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.24, y: -0.115, z: 0}
+  m_LocalPosition: {x: 0.338, y: -0.089, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

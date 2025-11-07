@@ -26,7 +26,6 @@ public class Player : MonoBehaviour
     [SerializeField]int count = 0;
     [SerializeField] float timeBetweenAttack = 0.1f;
     [SerializeField] float currentTimeBetweenAttack;
-    [SerializeField] private AudioClip[] AttackComboSounds;
 
     [Header("Climbing")]
     private bool isClimbing;
@@ -75,19 +74,13 @@ public class Player : MonoBehaviour
 
     [Header("Player Movement")]
     public float Player_Speed = 5f;
-    public AudioClip Player_FootStep_Sound;
     private bool isRight;
 
-    [Header("Dust control")]
-    public GameObject dustPrefab_Run;
-    public Transform dustPoint;
-    public GameObject dustPrefab_Jump;
+    
 
     [Header("Player Jump")]
     private bool isGrounded;
     public float Player_Jump_Force = 6f;
-    public AudioClip Player_Landing_Sound;
-    public AudioClip Player_Jumping_Sound;
     
     [Header("Khai Bao")]
     private Rigidbody2D rb;
@@ -98,9 +91,6 @@ public class Player : MonoBehaviour
     public GameObject GameOverUI;
     public AudioClip DeadSound;
 
-    [Header("FlameSkill")]
-    public GameObject FlamePrefabs;
-    public Transform FlamePoint;
     // Start is called before the first frame update
     void Start()
     {
@@ -405,21 +395,6 @@ public class Player : MonoBehaviour
             Player_Death();
         }
     }
-    public void SpawnFlame()
-    {
-        GameObject dust = Instantiate(FlamePrefabs, FlamePoint.position, Quaternion.identity);
-        Destroy(dust, 0.6f);
-    }
-    public void SpawnDust()
-    {
-        GameObject dust = Instantiate(dustPrefab_Run, dustPoint.position, Quaternion.identity);
-        Destroy(dust, 0.6f);
-    }
-    public void SpawnLandingDust()
-    {
-        GameObject dust = Instantiate(dustPrefab_Jump, dustPoint.position, Quaternion.identity);
-        Destroy(dust, 0.9f);
-    }
     
     //Dieu khien player nhay
     void PlayerJump()
@@ -427,8 +402,8 @@ public class Player : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded && !isClimbing && !isWallGrab)
         {
             rb.AddForce(Player_Jump_Force * Vector2.up, ForceMode2D.Impulse);
-            Play_Jump_Sound();
-            
+            FindObjectOfType<PlaySound>().Play_Jump_Sound();
+            FindObjectOfType<SpawnParticle>().SpawnLandingDust();
         }
     }
     //set dieu kien Ground
@@ -438,13 +413,9 @@ public class Player : MonoBehaviour
         {
             isGrounded = true;
             animator.SetBool("isJump", false);
-            SpawnLandingDust();
-            Play_Landing_Sound();
+            FindObjectOfType<PlaySound>().Play_Landing_Sound();
+            FindObjectOfType<SpawnParticle>().SpawnLandingDust();
         }
-    }
-    public void Play_Landing_Sound()
-    {
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_Landing_Sound, 1f);
     }
     private void OnCollisionExit2D(Collision2D collision)
     {
@@ -452,7 +423,6 @@ public class Player : MonoBehaviour
         {
             isGrounded = false;
             animator.SetBool("isJump", true);
-            SpawnLandingDust();
         }
     }
     private void OnTriggerEnter2D(Collider2D collision)
@@ -481,24 +451,8 @@ public class Player : MonoBehaviour
         
         //gameObject.SetActive(false);
     }
-
-    //am thanh jump
-    public void Play_Jump_Sound()
+    public int GetAttackCount()
     {
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_Jumping_Sound, 1);
-    }
-
-    //am thanh tieng buoc chan
-    public void Play_PlayerFootStep_Sound()
-    {
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_FootStep_Sound, 1f);
-    }    
-    public void PlayerAttackComboSound()
-    {
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(AttackComboSounds[count - 1], 1f);
-    }
-    public void PlayerCrouchAttackSound()
-    {
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(AttackComboSounds[3], 1f);
+        return count;
     }
 }
