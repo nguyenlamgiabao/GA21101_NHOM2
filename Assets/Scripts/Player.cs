@@ -71,11 +71,6 @@ public class Player : MonoBehaviour
     private bool isCrouch;
     private float crouch_Attack_Damage = 30f;
 
-    //[Header("Pull and Push")]
-    //private bool isPull_Push;
-    //private Rigidbody2D Object_Pull_Push_RB2D;
-    //float pull_push_speed;
-    //private bool isSpeedDownWhenPullOrPush;
     private float InputX;
 
     [Header("Player Movement")]
@@ -103,6 +98,9 @@ public class Player : MonoBehaviour
     public GameObject GameOverUI;
     public AudioClip DeadSound;
 
+    [Header("FlameSkill")]
+    public GameObject FlamePrefabs;
+    public Transform FlamePoint;
     // Start is called before the first frame update
     void Start()
     {
@@ -406,6 +404,11 @@ public class Player : MonoBehaviour
         {
             Player_Death();
         }
+    }
+    public void SpawnFlame()
+    {
+        GameObject dust = Instantiate(FlamePrefabs, FlamePoint.position, Quaternion.identity);
+        Destroy(dust, 0.6f);
     }
     public void SpawnDust()
     {
