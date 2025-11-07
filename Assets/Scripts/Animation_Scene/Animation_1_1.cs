@@ -40,7 +40,7 @@ public class Animation_1_1 : MonoBehaviour
     private void Update()
     {
         timer += Time.deltaTime;
-
+        
         // Fade in màn hình
         if (!fadedIn)
         {
@@ -51,15 +51,17 @@ public class Animation_1_1 : MonoBehaviour
         // Kỵ sĩ ngồi dậy
         if (timer >= sitUpTime && !satUp)
         {
-            playerAnim.SetTrigger("isCrouch");
+            playerAnim.SetBool("isCrouch", !stoodUp);
             satUp = true;
         }
 
         // Đứng dậy
         if (timer >= standTime && !stoodUp)
         {
-            playerAnim.SetBool("isCrouch", false);
             stoodUp = true;
+            playerAnim.SetBool("isCrouch", false);
+            playerAnim.SetTrigger("jump");
+            
         }
 
         // Elenor bắt đầu nói
@@ -72,7 +74,7 @@ public class Animation_1_1 : MonoBehaviour
         }
 
         // Sau khi nói 1 lúc thì hướng dẫn bắt đầu
-        if (step == 1 && timer >= 4f)
+        if (step == 1 && timer >= 5f)
         {
             voiceSource.PlayOneShot(voiceClips[1]);
             subtitleText.text = "Hãy nhớ lại cách chiến đấu...";
@@ -81,7 +83,7 @@ public class Animation_1_1 : MonoBehaviour
         }
 
         // Bắt đầu hướng dẫn
-        if (step == 2) TutorialStep();
+        if (timer > 2f && step == 2) TutorialStep();
     }
 
     private bool attackDone, crouchDone, crouchAttackDone, jumpDone, jumpAtkDone, healDone, rollDone, ended;
