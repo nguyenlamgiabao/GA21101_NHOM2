@@ -455,4 +455,8 @@ public class Player : MonoBehaviour
     {
         return count;
     }
+    public float GetDamage()
+    {
+        return Attack_Damage * Damage_Blessing_Root;
+    }
 }

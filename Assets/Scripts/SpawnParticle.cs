@@ -13,20 +13,6 @@ public class SpawnParticle : MonoBehaviour
     public GameObject dustPrefab_Jump;
 
     public int skillChoice;
-    public GameObject FlameLight;
-    public float timeLight;
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (timeLight > 0f) { timeLight -= Time.deltaTime;}
-        if (timeLight <= 0f) { FlameLight.SetActive(false); }
-    }
     public void SpawnFlame()
     {
         if (FindObjectOfType<Chouse>() != null)
@@ -37,14 +23,6 @@ public class SpawnParticle : MonoBehaviour
         {
             GameObject dust = Instantiate(FlamePrefabs, FlamePoint.position, Quaternion.identity);
             Destroy(dust, 0.6f);
-        }
-    }
-    public void TurnOnFlameLight()
-    {
-        if (skillChoice == 1)
-        {
-            FlameLight.SetActive(true);
-            timeLight = 0.1f;
         }
     }
     public void SpawnDust()
