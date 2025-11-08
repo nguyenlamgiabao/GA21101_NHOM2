@@ -5,7 +5,7 @@ using UnityEngine;
 public class Audio_Management : MonoBehaviour
 {
     private AudioSource VFX_audio_Source;
-
+    
     // Start is called before the first frame update
     void Start()
     {
@@ -15,7 +15,7 @@ public class Audio_Management : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        
     }
     public void Play_VFX_Sound(AudioClip audioClip, float pitch)
     {
