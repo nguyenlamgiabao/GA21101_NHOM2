@@ -5,9 +5,13 @@ using UnityEngine;
 public class dummy : MonoBehaviour
 {
     [SerializeField] private float Health = 1000f;
+    float damageTaken;
     void TakeDamage()
     {
-        float damageTaken = FindAnyObjectByType<Player>().GetDamage();
+        if (FindObjectOfType<Player>() != null)
+        {
+            damageTaken =  FindObjectOfType<Player>().GetDamage();
+        }
         if (Health > 0)
         {
             Health -= damageTaken;

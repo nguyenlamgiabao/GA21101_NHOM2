@@ -130,9 +130,10 @@ public class Player : MonoBehaviour
         else if (InputX < 0 && !isRight) { FLipX(); isRight = true; }
 
         animator.SetBool("isRun", InputX != 0 && isGrounded && !isCrouch && !isHealing && !isRolling && !isClimbing);
-
-        
-
+    }
+    public int GetPlayerFace()
+    {
+        return isRight ? -1 : 1;
     }
     void PlayerClimb()
     {
@@ -456,6 +457,7 @@ public class Player : MonoBehaviour
     }
     public float GetDamage()
     {
-        return Attack_Damage * Damage_Blessing_Root;
+        float currentDamageBuff = FindObjectOfType<Chouse>().GetDamageBuff();
+        return Attack_Damage * Damage_Blessing_Root * currentDamageBuff;
     }
 }
