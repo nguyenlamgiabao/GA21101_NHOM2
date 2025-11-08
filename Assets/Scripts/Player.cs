@@ -68,7 +68,7 @@ public class Player : MonoBehaviour
 
     [Header("Crouch")]
     private bool isCrouch;
-    private float crouch_Attack_Damage = 30f;
+    private float crouch_Attack_Damage = 15f;
 
     private float InputX;
 
@@ -97,7 +97,6 @@ public class Player : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         audioSource = GetComponent<AudioSource>();
-        //pull_push_speed = Player_Speed;
         oldspeed = Player_Speed;
         maxHealth = 100000;
         Damage_Blessing_Root = 1f;

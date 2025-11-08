@@ -11,6 +11,7 @@ public class dummy : MonoBehaviour
         if (Health > 0)
         {
             Health -= damageTaken;
+            Debug.Log("EnemyHealth -= " + damageTaken);
             Dead();
         }
        
