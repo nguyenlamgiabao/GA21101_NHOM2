@@ -23,10 +23,9 @@ public class Player : MonoBehaviour
     public float Attack2_Damage = 12f;
     public float Attack3_Damage = 15f;
     public float Attack4_Damage = 20f;
-    [SerializeField] int count = 0;
+    [SerializeField]int count = 0;
     [SerializeField] float timeBetweenAttack = 0.1f;
     [SerializeField] float currentTimeBetweenAttack;
-    [SerializeField] private AudioClip[] AttackComboSounds;
 
     [Header("Climbing")]
     private bool isClimbing;
@@ -41,9 +40,9 @@ public class Player : MonoBehaviour
     private bool isPraying;
     [SerializeField] float Damage_Blessing = 1.3f;
     [SerializeField] float Damage_Blessing_Root;
-    [SerializeField] private float currentBlessingTime;
+    [SerializeField] private float currentBlessingTime; 
     [SerializeField] private float blessingTime;
-    [SerializeField] private float currentPrayCD;
+    [SerializeField] private float currentPrayCD; 
     [SerializeField] private float PrayCD;
     [SerializeField] private float PrayingTime;
     [SerializeField] private float currentPrayingTime;
@@ -57,7 +56,7 @@ public class Player : MonoBehaviour
     private bool isRolling;
 
     [Header("Health")]
-    [SerializeField] private float Health = 1000;
+    [SerializeField]  private float Health = 1000;
     [SerializeField] private float maxHealth;
     [SerializeField] float healingTime = 0f;
 
@@ -69,26 +68,20 @@ public class Player : MonoBehaviour
 
     [Header("Crouch")]
     private bool isCrouch;
-    private float crouch_Attack_Damage = 30f;
+    private float crouch_Attack_Damage = 15f;
 
     private float InputX;
 
     [Header("Player Movement")]
     public float Player_Speed = 5f;
-    public AudioClip Player_FootStep_Sound;
     private bool isRight;
 
-    [Header("Dust control")]
-    public GameObject dustPrefab_Run;
-    public Transform dustPoint;
-    public GameObject dustPrefab_Jump;
+    
 
     [Header("Player Jump")]
     private bool isGrounded;
     public float Player_Jump_Force = 6f;
-    public AudioClip Player_Landing_Sound;
-    public AudioClip Player_Jumping_Sound;
-
+    
     [Header("Khai Bao")]
     private Rigidbody2D rb;
     private Animator animator;
@@ -98,16 +91,12 @@ public class Player : MonoBehaviour
     public GameObject GameOverUI;
     public AudioClip DeadSound;
 
-    [Header("FlameSkill")]
-    public GameObject FlamePrefabs;
-    public Transform FlamePoint;
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         audioSource = GetComponent<AudioSource>();
-        //pull_push_speed = Player_Speed;
         oldspeed = Player_Speed;
         maxHealth = 100000;
         Damage_Blessing_Root = 1f;
@@ -129,10 +118,10 @@ public class Player : MonoBehaviour
         PlayerWallJump();
         //PlayerPull_Push();
     }
-
+    
     void PlayerMovement()
     {
-
+        
         InputX = Input.GetAxisRaw("Horizontal");
         if (isRolling || isPraying || isJumpAttack || isClimbing || isWallGrab) return;
         rb.velocity = new Vector2(InputX * Player_Speed, rb.velocity.y);
@@ -142,7 +131,7 @@ public class Player : MonoBehaviour
 
         animator.SetBool("isRun", InputX != 0 && isGrounded && !isCrouch && !isHealing && !isRolling && !isClimbing);
 
-
+        
 
     }
     void PlayerClimb()
@@ -169,7 +158,7 @@ public class Player : MonoBehaviour
     void PlayerWallJump()
     {
         animator.SetBool("isHanging", isWallGrab);
-
+        
         isOnWall = Physics2D.OverlapCircle(wallCheck.position, checkRadius, wallLayer);
         if (isOnWall)
         {
@@ -180,13 +169,13 @@ public class Player : MonoBehaviour
             }
             rb.gravityScale = 0f;
             isWallGrab = true;
-
+            
             if (Input.GetKey(KeyCode.Space))
             {
                 rb.gravityScale = 1f;
                 int JumpDir = isRight ? 1 : -1;
                 rb.velocity = new Vector2(JumpDir * wallJumpHorizontal, wallJumpForce);
-
+                
             }
         }
         else
@@ -203,7 +192,7 @@ public class Player : MonoBehaviour
     }
     void PlayerCrouch()
     {
-
+        
         animator.SetBool("isCrouch", Input.GetKey(KeyCode.LeftShift));
         if (Input.GetKeyDown(KeyCode.LeftShift) && !isClimbing && !isWallGrab)
         {
@@ -218,7 +207,7 @@ public class Player : MonoBehaviour
     }
     void PlayerCrouchAttack()
     {
-        if (currentAttackCDTime > 0)
+        if(currentAttackCDTime > 0)
         {
             currentAttackCDTime -= Time.deltaTime;
         }
@@ -231,7 +220,7 @@ public class Player : MonoBehaviour
     }
     void PlayerUsingHealthBottle()
     {
-
+        
         animator.SetBool("isHealing", isHealing);
         if (Input.GetKeyDown(KeyCode.F) && rb.velocity == Vector2.zero && !isClimbing)
         {
@@ -243,7 +232,7 @@ public class Player : MonoBehaviour
                 currentHealingCD = HealingCD;
             }
         }
-
+        
         if (healingTime > 0f)
         {
             Player_Speed = 0f;
@@ -261,13 +250,13 @@ public class Player : MonoBehaviour
     }
     void PlayerPray()
     {
-
+        
         float dmgwithoutBlessing = 1f;
         if (Input.GetKeyDown(KeyCode.P) && currentPrayCD <= 0 && !isClimbing && !isWallGrab)
         {
             animator.SetBool("isRun", false);
             animator.SetTrigger("pray");
-
+            
             isPraying = true;
             Damage_Blessing_Root = Damage_Blessing;
             currentBlessingTime = blessingTime;
@@ -310,7 +299,7 @@ public class Player : MonoBehaviour
             currentRollingTime = RollingTime;
             currentRollCD = RollCD;
         }
-
+        
         if (currentRollingTime > 0f)
         {
             currentRollingTime -= Time.deltaTime;
@@ -326,7 +315,7 @@ public class Player : MonoBehaviour
     }
     void PlayerAttack()
     {
-
+        
 
         if (Input.GetMouseButtonDown(0) && !isClimbing && !isCrouch && !isHealing && !isPraying && !isRolling && !isJumpAttack && !isWallGrab)
         {
@@ -405,30 +394,15 @@ public class Player : MonoBehaviour
             Player_Death();
         }
     }
-    public void SpawnFlame()
-    {
-        GameObject dust = Instantiate(FlamePrefabs, FlamePoint.position, Quaternion.identity);
-        Destroy(dust, 0.6f);
-    }
-    public void SpawnDust()
-    {
-        GameObject dust = Instantiate(dustPrefab_Run, dustPoint.position, Quaternion.identity);
-        Destroy(dust, 0.6f);
-    }
-    public void SpawnLandingDust()
-    {
-        GameObject dust = Instantiate(dustPrefab_Jump, dustPoint.position, Quaternion.identity);
-        Destroy(dust, 0.9f);
-    }
-
+    
     //Dieu khien player nhay
     void PlayerJump()
     {
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded && !isClimbing && !isWallGrab)
         {
             rb.AddForce(Player_Jump_Force * Vector2.up, ForceMode2D.Impulse);
-            Play_Jump_Sound();
-
+            FindObjectOfType<PlaySound>().Play_Jump_Sound();
+            FindObjectOfType<SpawnParticle>().SpawnLandingDust();
         }
     }
     //set dieu kien Ground
@@ -438,13 +412,9 @@ public class Player : MonoBehaviour
         {
             isGrounded = true;
             animator.SetBool("isJump", false);
-            SpawnLandingDust();
-            Play_Landing_Sound();
+            FindObjectOfType<PlaySound>().Play_Landing_Sound();
+            FindObjectOfType<SpawnParticle>().SpawnLandingDust();
         }
-    }
-    public void Play_Landing_Sound()
-    {
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_Landing_Sound, 1f);
     }
     private void OnCollisionExit2D(Collision2D collision)
     {
@@ -452,7 +422,6 @@ public class Player : MonoBehaviour
         {
             isGrounded = false;
             animator.SetBool("isJump", true);
-            SpawnLandingDust();
         }
     }
     private void OnTriggerEnter2D(Collider2D collision)
@@ -478,27 +447,15 @@ public class Player : MonoBehaviour
         GameOverUI.SetActive(true);
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound, 1);
         animator.SetBool("isDead", true);
-
+        
         //gameObject.SetActive(false);
     }
-
-    //am thanh jump
-    public void Play_Jump_Sound()
+    public int GetAttackCount()
     {
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_Jumping_Sound, 1);
+        return count;
     }
-
-    //am thanh tieng buoc chan
-    public void Play_PlayerFootStep_Sound()
+    public float GetDamage()
     {
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_FootStep_Sound, 1f);
-    }
-    public void PlayerAttackComboSound()
-    {
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(AttackComboSounds[count - 1], 1f);
-    }
-    public void PlayerCrouchAttackSound()
-    {
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(AttackComboSounds[3], 1f);
+        return Attack_Damage * Damage_Blessing_Root;
     }
 }
