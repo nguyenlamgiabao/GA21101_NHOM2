@@ -7,6 +7,7 @@ public class fireBall : MonoBehaviour
     private Animator animator;
     public float LifeTime = 5f;
     Rigidbody2D rb;
+    public float Damage = 50f;
     private void Start()
     {
         animator = GetComponent<Animator>();
@@ -22,5 +23,9 @@ public class fireBall : MonoBehaviour
             LifeTime = 0.5f;
             Destroy(gameObject, LifeTime);
         }
+    }
+    public float GetDamage()
+    {
+        return Damage;
     }
 }

@@ -24,9 +24,7 @@ public class EnemyHealth : MonoBehaviour
     }
     void ChangeHealth()
     {
-        float damageTaken = FindAnyObjectByType<Player>().GetDamage();
-        Health -= damageTaken;
-        Animator.SetTrigger("takehit");
+        //Animator.SetTrigger("takehit");
         if (Health < 0)
         {
 
@@ -37,6 +35,14 @@ public class EnemyHealth : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("SwordBox"))
         {
+            float damageTaken = FindAnyObjectByType<Player>().GetDamage();
+            Health -= damageTaken;
+            ChangeHealth();
+        }
+        if (collision.gameObject.CompareTag("fireball"))
+        {
+            float damageTaken = FindAnyObjectByType<fireBall>().GetDamage();
+            Health -= damageTaken;
             ChangeHealth();
         }
     }
