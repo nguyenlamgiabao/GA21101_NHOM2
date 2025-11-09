@@ -161,7 +161,7 @@ public class Player : MonoBehaviour
         animator.SetBool("isHanging", isWallGrab);
         
         isOnWall = Physics2D.OverlapCircle(wallCheck.position, checkRadius, wallLayer);
-        if (isOnWall)
+        if (isOnWall && !isClimbing)
         {
             animator.SetBool("isJump", false);
             if (rb.gravityScale > 0f)
@@ -179,7 +179,7 @@ public class Player : MonoBehaviour
                 
             }
         }
-        else
+        else if (!isOnWall &&  !isClimbing) 
         {
             isWallGrab = false;
             rb.gravityScale = 1f;
