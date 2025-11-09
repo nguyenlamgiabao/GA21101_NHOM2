@@ -2582,24 +2582,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1560318446 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6930588428822796614, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
-  m_PrefabInstance: {fileID: 3012835102588081731}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1560318455
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1560318446}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6178d6d07f317ae4ebe3389f965287f6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skill: -1
 --- !u!1 &1596184049
 GameObject:
   m_ObjectHideFlags: 0
@@ -3062,6 +3044,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1893119741 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4553106667386100481, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+  m_PrefabInstance: {fileID: 3012835102588081731}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1983933316
 GameObject:
   m_ObjectHideFlags: 0
@@ -3246,9 +3233,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3259389548594254310, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
-      propertyPath: m_IsActive
-      value: 0
+    - target: {fileID: 4553106667386100481, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.31
+      objectReference: {fileID: 0}
+    - target: {fileID: 4553106667386100481, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.069
       objectReference: {fileID: 0}
     - target: {fileID: 6242708453789152014, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: HealingCD
@@ -3270,14 +3261,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: PLAYER
       objectReference: {fileID: 0}
+    - target: {fileID: 8466313863422179925, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: mapLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8466313863422179925, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: skill2CD
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8466313863422179925, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: firePoint
+      value: 
+      objectReference: {fileID: 1893119741}
+    - target: {fileID: 8466313863422179925, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: fireBallSpeed
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 3259389548594254310, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6930588428822796614, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1560318455}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

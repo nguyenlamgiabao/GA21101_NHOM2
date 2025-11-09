@@ -14,6 +14,8 @@ public class Chouse : MonoBehaviour
     public float fireBallSpeed;
     public float currentSkill2CD;
     public float skill2CD;
+
+    public int mapLevel;
     private void Update()
     {
         skillPlay();
@@ -28,8 +30,14 @@ public class Chouse : MonoBehaviour
     }
     void skillPlay()
     {
-        skill1();
-        skill2();
+        if (mapLevel == 0 || mapLevel >= 1)
+        {
+            skill1();
+        }
+        if (mapLevel == 0 || mapLevel >= 2)
+        {
+            skill2();
+        }
     }
     public void skill1()
     {

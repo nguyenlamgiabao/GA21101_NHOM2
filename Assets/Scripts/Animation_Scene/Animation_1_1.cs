@@ -86,85 +86,11 @@ public class Animation_1_1 : MonoBehaviour
         if (timer > 2f && step == 2) TutorialStep();
     }
 
-    private bool attackDone, crouchDone, crouchAttackDone, jumpDone, jumpAtkDone, healDone, rollDone, ended;
+    private bool ended;
 
     private void TutorialStep()
     {
-        // Cứ mỗi khi người chơi làm đúng thì chuyển câu subtitle tương ứng
-        if (!attackDone)
-        {
-            subtitleText.text = "Ấn chuột trái để tấn công.";
-            if (Input.GetMouseButtonDown(0))
-            {
-                playerAnim.SetTrigger("attack");
-                attackDone = true;
-            }
-        }
-        else if (!crouchDone)
-        {
-            subtitleText.text = "Giữ SHIFT để ngồi xuống.";
-            if (Input.GetKey(KeyCode.LeftShift))
-            {
-                playerAnim.SetTrigger("isCrouch");
-                crouchDone = true;
-            }
-        }
-        else if (!crouchAttackDone)
-        {
-            subtitleText.text = "Giờ hãy ấn chuột để đánh ngồi.";
-            if (Input.GetMouseButtonDown (0) && Input.GetKey(KeyCode.LeftShift))
-            {
-                playerAnim.SetTrigger("crouchattack");
-                crouchAttackDone = true;
-            }
-        }
-        else if (!jumpDone)
-        {
-            subtitleText.text = "Nhấn SPACE để nhảy.";
-            if (Input.GetKeyDown(KeyCode.Space))
-            {
-                playerAnim.SetBool("isCrouch", false);
-                playerAnim.SetTrigger("jump");
-                jumpDone = true;
-            }
-        }
-        else if (!jumpAtkDone)
-        {
-            subtitleText.text = "Nhấn S + click khi nhảy để đánh trên không.";
-            if (Input.GetKey(KeyCode.S) && Input.GetMouseButtonDown(0))
-            {
-                playerAnim.SetTrigger("jumpattack");
-                jumpAtkDone = true;
-            }
-        }
-        else if (!healDone)
-        {
-            subtitleText.text = "Nhấn F để hồi máu.";
-            if (Input.GetKeyDown(KeyCode.F))
-            {
-                playerAnim.SetTrigger("health");
-                healDone = true;
-            }
-        }
-        else if (!rollDone)
-        {
-            subtitleText.text = "Nhấn R để lăn tránh đòn.";
-            if (Input.GetKeyDown(KeyCode.R))
-            {
-                playerAnim.SetTrigger("roll");
-                rollDone = true;
-            }
-        }
-        else if(!allDone)
-        {
-            subtitleText.text = "Tốt lắm... giờ hãy đi tìm lại linh hồn của ngươi.";
-            if (!allDone)
-            {
-                allDone = true;
-                Invoke("EndScene", 3f);
-            }
-        }
-        else if (!ended)
+        if (!ended)
         {
             blackFade.alpha = Mathf.MoveTowards(blackFade.alpha, 1f, Time.deltaTime * 2f);
             if (blackFade.alpha >= 1f)
