@@ -24,6 +24,7 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private float distanceToAttack = 1f;
     [SerializeField] private float distanceToGoHome = 3f;
 
+    private float Damage = 10f;
     private void Awake()
     {
         animator = GetComponent<Animator>();
@@ -88,7 +89,7 @@ public class EnemyAI : MonoBehaviour
         {
             rb.velocity = Vector2.zero;
             animator.SetBool("IsWalk", false);
-            // animator.SetTrigger("Attack"); // nếu có animation đánh
+            animator.SetTrigger("Attack1");
         }
 
         // Cập nhật hướng
@@ -154,6 +155,10 @@ public class EnemyAI : MonoBehaviour
         {
             SeePlayer = false;
         }
+    }
+    public float GetDamage()
+    {
+        return Damage;
     }
 
     // private void OnDrawGizmos()

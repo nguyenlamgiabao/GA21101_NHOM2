@@ -386,7 +386,7 @@ public class Player : MonoBehaviour
         }
     }
     //Dieu khien player di chuyen trai phai
-    void PlayerTakeDamage(float EnemyDamage)
+    public void PlayerTakeDamage(float EnemyDamage)
     {
         Health -= EnemyDamage;
         animator.SetTrigger("Hurt");
