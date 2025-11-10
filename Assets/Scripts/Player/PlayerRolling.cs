@@ -32,6 +32,7 @@ public class PlayerRolling : MonoBehaviour
             isRolling = true;
             float rollDir = (transform.localScale.x > 0) ? 1f : -1f;
             //rb.velocity = new Vector2(0f, rb.velocity.y);
+
             rb.AddForce(new Vector2(RollForce * rollDir, 0f), ForceMode2D.Impulse);
             currentRollingTime = RollingTime;
             currentRollCD = RollCD;

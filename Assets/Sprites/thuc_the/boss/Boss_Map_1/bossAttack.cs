@@ -6,6 +6,7 @@ public class bossAttack : MonoBehaviour
 {
     private bossMapController bossController;
 
+    public float bossDamage;
     void Start()
     {
         // Tìm script BossController trong object cha
@@ -21,12 +22,12 @@ public class bossAttack : MonoBehaviour
             var player = collision.GetComponent<PlayerHealth>();
             if (player != null)
             {
-                player.PlayerTakeDamage(0f);
+                player.PlayerTakeDamage(bossDamage);
             }
         }
 
         // Nếu va vào sword box (kiếm của player)
-        if (collision.CompareTag("PlayerSword"))
+        if (collision.CompareTag("SwordBox"))
         {
             if (bossController != null)
             {

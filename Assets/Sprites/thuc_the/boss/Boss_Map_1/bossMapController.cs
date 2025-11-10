@@ -13,13 +13,19 @@ public class bossMapController : MonoBehaviour
     private Rigidbody2D rb;
     private Animator anim;
 
-    private float attackTimer = 0f;
-    private float stunTimer = 0f;
+    public float attackTimer = 0f;
+    public float stunTimer = 0f;
     private bool isStunned = false;
     private bool isAttacking = false;
+    private bool isRight;
+
+    //sound
+    public AudioSource AudioSource;
+    public AudioClip SwordSound;
 
     void Start()
     {
+        AudioSource = GetComponent<AudioSource>();
         player = GameObject.FindGameObjectWithTag("Player").transform;
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
@@ -28,15 +34,25 @@ public class bossMapController : MonoBehaviour
     void Update()
     {
         if (player == null) return;
-
+        Vector2 dir = (player.position - transform.position).normalized;
         // Nếu boss đang bị stun
         if (isStunned)
         {
+            
             stunTimer -= Time.deltaTime;
             if (stunTimer <= 0)
             {
                 isStunned = false;
-                anim.SetBool("isStunned", false);
+                if (dir.x > 0f && isRight)
+                {
+                    isRight = false;
+                    flip();
+                }
+                else if (dir.x < 0f && !isRight)
+                {
+                    isRight = true;
+                    flip();
+                }
             }
             return;
         }
@@ -55,7 +71,7 @@ public class bossMapController : MonoBehaviour
             else
             {
                 rb.velocity = Vector2.zero;
-                anim.SetBool("isMoving", false);
+                anim.SetBool("isRun", false);
             }
         }
         else
@@ -73,17 +89,31 @@ public class bossMapController : MonoBehaviour
         rb.velocity = new Vector2(dir.x * moveSpeed, rb.velocity.y);
 
         // Lật mặt boss theo hướng di chuyển
-        if (dir.x != 0)
-            transform.localScale = new Vector3(Mathf.Sign(dir.x), 1, 1);
+        if (dir.x > 0f && isRight)
+        {
+            isRight = false;
+            flip();
+        }
+        else if (dir.x < 0f && !isRight)
+        {
+            isRight = true;
+            flip();
+        }
 
-        anim.SetBool("isMoving", true);
+            anim.SetBool("isRun", true);
     }
 
+    void flip()
+    {
+        Vector3 lo = transform.localScale;
+        lo.x *= -1;
+        transform.localScale = lo;
+    }
     void Attack()
     {
         isAttacking = true;
         rb.velocity = Vector2.zero;
-        anim.SetTrigger("Attack");
+        anim.SetTrigger("bonk");
 
         // Reset thời gian giữa các đòn đánh
         attackTimer = attackCooldown;
@@ -91,7 +121,7 @@ public class bossMapController : MonoBehaviour
         // Sau khi đánh thì boss bị stun
         isStunned = true;
         stunTimer = stunDuration;
-        anim.SetBool("isStunned", true);
+        
         isAttacking = false;
     }
 
@@ -103,14 +133,18 @@ public class bossMapController : MonoBehaviour
             // Hủy stun liền để boss di chuyển tiếp
             isStunned = false;
             stunTimer = 0;
-            anim.SetBool("isStunned", false);
+            
         }
     }
     public void StunForSeconds(float time)
     {
         isStunned = true;
         stunTimer = time;
-        anim.SetBool("isStunned", true);
+        
         rb.velocity = Vector2.zero;
+    }
+    public void PlaySwordSound()
+    {
+        AudioSource.PlayOneShot(SwordSound);
     }
 }
