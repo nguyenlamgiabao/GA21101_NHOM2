@@ -3,7 +3,16 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Ground
+  - Pushable
+  - GameOverUI
+  - Ladder
+  - SwordBox
+  - Enemy
+  - Flame
+  - fireball
+  - EnemyAttack
   layers:
   - Default
   - TransparentFX
@@ -11,8 +20,8 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
+  - wall
+  - flameParticle
   - 
   - 
   - 
@@ -40,4 +49,46 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: BackGround Map
+    uniqueID: 864320473
+    locked: 0
+  - name: BackGround Behind
+    uniqueID: 1018201477
+    locked: 0
+  - name: BackGround Middle
+    uniqueID: 2795737677
+    locked: 0
+  - name: BackGround infront of
+    uniqueID: 1582260045
+    locked: 0
+  - name: ForeGround Behind
+    uniqueID: 1937335065
+    locked: 0
+  - name: ForeGround Middle
+    uniqueID: 1894245211
+    locked: 0
+  - name: ForeGround infront of
+    uniqueID: 1430569623
+    locked: 0
+  - name: Ladders
+    uniqueID: 3359592595
+    locked: 0
+  - name: Wall
+    uniqueID: 3365588237
+    locked: 0
+  - name: firepet
+    uniqueID: 2153426641
+    locked: 0
+  - name: Player
+    uniqueID: 3077007945
+    locked: 0
+  - name: Infront of player
+    uniqueID: 2107057703
+    locked: 0
+  - name: dust
+    uniqueID: 3636889117
+    locked: 0
+  - name: particle_Map
+    uniqueID: 3705434451
     locked: 0
