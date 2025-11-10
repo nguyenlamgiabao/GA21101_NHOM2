@@ -181,12 +181,21 @@ GameObject:
   - component: {fileID: 2061908548692506168}
   - component: {fileID: 2251420533797453252}
   - component: {fileID: 8329541566361126929}
-  - component: {fileID: 6242708453789152014}
   - component: {fileID: 4614346793865000230}
   - component: {fileID: 5502116895780556524}
-  - component: {fileID: 8793742665058332456}
-  - component: {fileID: 3842259345949049818}
-  - component: {fileID: 8466313863422179925}
+  - component: {fileID: 1485818777651392665}
+  - component: {fileID: 1744981523743176816}
+  - component: {fileID: 4010787747459678368}
+  - component: {fileID: 8042662274751247425}
+  - component: {fileID: 6979982545355074143}
+  - component: {fileID: 4611056245164945723}
+  - component: {fileID: 8339588242487850344}
+  - component: {fileID: 2249217655097382846}
+  - component: {fileID: 5253872297161704708}
+  - component: {fileID: 3933331322440908468}
+  - component: {fileID: 460684725618734460}
+  - component: {fileID: 3891283226357473616}
+  - component: {fileID: 1750798856463079464}
   m_Layer: 0
   m_Name: PLAYER
   m_TagString: Player
@@ -254,7 +263,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1217959351
-  m_SortingLayer: 3
+  m_SortingLayer: 11
   m_SortingOrder: 0
   m_Sprite: {fileID: 452995442, guid: d5af3ca3af9ce0948be121d750937927, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -288,58 +297,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &6242708453789152014
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6930588428822796614}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a071ef871441b9245a64ff1d3005f9df, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  wallCheck: {fileID: 1032447344395176993}
-  checkRadius: 0.1
-  wallLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  wallJumpForce: 5
-  wallJumpHorizontal: 20
-  Crouch_Attack_CD: 2
-  currentAttackCDTime: 0
-  Attack_Damage: 0
-  Attack1_Damage: 10
-  Attack2_Damage: 12
-  Attack3_Damage: 15
-  Attack4_Damage: 20
-  count: 0
-  timeBetweenAttack: 2
-  currentTimeBetweenAttack: 0
-  ClimbSpeed: 3
-  Damage_Blessing: 1.3
-  Damage_Blessing_Root: 1
-  currentBlessingTime: 0
-  blessingTime: 30
-  currentPrayCD: 0
-  PrayCD: 60
-  PrayingTime: 2.1
-  currentPrayingTime: 0
-  currentRollCD: 0
-  RollingTime: 0.25
-  currentRollingTime: 0
-  RollCD: 3
-  RollForce: 8
-  Health: 1000
-  maxHealth: 0
-  healingTime: 0
-  HealingCD: 10
-  currentHealingCD: 0
-  Player_Speed: 5
-  Player_Jump_Force: 6
-  GameOverUI: {fileID: 0}
-  DeadSound: {fileID: 0}
 --- !u!61 &4614346793865000230
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -412,7 +369,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!114 &8793742665058332456
+--- !u!114 &1485818777651392665
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -430,7 +387,7 @@ MonoBehaviour:
   dustPoint: {fileID: 1606403684117999656}
   dustPrefab_Jump: {fileID: 8090146184994117142, guid: 35da473d21cbdae488ca3b59c3fb2d73, type: 3}
   skillChoice: 0
---- !u!114 &3842259345949049818
+--- !u!114 &1744981523743176816
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -443,14 +400,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Player_Landing_Sound: {fileID: 8300000, guid: f33920b8140e34849916f224847ae0d1, type: 3}
-  Player_Jumping_Sound: {fileID: 0}
+  Player_Jumping_Sound: {fileID: 8300000, guid: f33920b8140e34849916f224847ae0d1, type: 3}
   Player_FootStep_Sound: {fileID: 8300000, guid: f3a9f76cae7be3947b7085939af14ad3, type: 3}
   AttackComboSounds:
   - {fileID: 8300000, guid: 69b97b6d0299aae428c79806938fb82f, type: 3}
   - {fileID: 8300000, guid: 5cd7fe163041bd646ae7080ecf056df3, type: 3}
   - {fileID: 8300000, guid: a5f8b78814d6c66489deadb47ea15dfa, type: 3}
   - {fileID: 8300000, guid: 175ffca5ac67e924483df88eeadf5491, type: 3}
---- !u!114 &8466313863422179925
+  - {fileID: 8300000, guid: f33920b8140e34849916f224847ae0d1, type: 3}
+--- !u!114 &4010787747459678368
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -462,12 +420,258 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6178d6d07f317ae4ebe3389f965287f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  skill: -1
+  skill: 0
   fireBallPrefab: {fileID: 7394638690229162767, guid: c48ff505460f92f44b39146c1f41d319, type: 3}
-  firePoint: {fileID: 0}
-  fireBallSpeed: 0.1
+  firePoint: {fileID: 4553106667386100481}
+  fireBallSpeed: 10
   currentSkill2CD: 0
-  skill2CD: 5
+  skill2CD: 15
+  mapLevel: 0
+--- !u!114 &8042662274751247425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a071ef871441b9245a64ff1d3005f9df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Player_Speed: 5
+--- !u!114 &6979982545355074143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be6e1bc6a8ed74a4ab6814e4c8fa12f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Crouch_Attack_CD: 2
+  currentAttackCDTime: 0
+  Attack_Damage: 0
+  Attack1_Damage: 10
+  Attack2_Damage: 12
+  Attack3_Damage: 15
+  Attack4_Damage: 20
+  count: 0
+  timeBetweenAttack: 0.5
+  currentTimeBetweenAttack: 0
+--- !u!114 &4611056245164945723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3490c3bd7337345ba41cc33176ee52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ClimbSpeed: 3
+--- !u!114 &8339588242487850344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0f31cd34b1205b4f9daca98b2b70058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2249217655097382846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b96c27b3116cd0d4b9333cdd3fb4d531, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Health: 1000
+  maxHealth: 0
+  healingTime: 0
+  HealingCD: 60
+  currentHealingCD: 0
+  GameOverUI: {fileID: 0}
+  DeadSound: {fileID: 0}
+  isDead: 0
+--- !u!114 &5253872297161704708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d382dabc0f39294db5316e08eb9a2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Player_Jump_Force: 6
+--- !u!114 &3933331322440908468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 733241728c1cbef49b05217617217a3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Damage_Blessing: 1.3
+  Damage_Blessing_Root: 1
+  currentBlessingTime: 0
+  blessingTime: 30
+  currentPrayCD: 0
+  PrayCD: 60
+  PrayingTime: 2
+  currentPrayingTime: 0
+--- !u!114 &460684725618734460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89249309d2cb9364b995e2088d81707f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentRollCD: 0
+  RollingTime: 0.25
+  currentRollingTime: 0
+  RollCD: 3
+  RollForce: 8
+--- !u!114 &3891283226357473616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89b4e2406bd9739478988a66f578c996, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  wallCheck: {fileID: 1032447344395176993}
+  checkRadius: 0.1
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  wallJumpForce: 5
+  wallJumpHorizontal: 8
+--- !u!82 &1750798856463079464
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &8634305391281267909
 GameObject:
   m_ObjectHideFlags: 0

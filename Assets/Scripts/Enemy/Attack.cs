@@ -28,7 +28,7 @@ public class Attack : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            collision.GetComponent<Player>().PlayerTakeDamage(FindAnyObjectByType<EnemyAI>().GetDamage());
+            collision.GetComponent<PlayerHealth>().PlayerTakeDamage(FindAnyObjectByType<EnemyAI>().GetDamage());
         }
     }
 }

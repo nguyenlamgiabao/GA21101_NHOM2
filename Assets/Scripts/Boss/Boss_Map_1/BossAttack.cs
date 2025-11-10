@@ -10,7 +10,7 @@ public class BossAttack : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            FindObjectOfType<Player>().PlayerTakeDamage(BossDamage);
+            FindObjectOfType<PlayerHealth>().PlayerTakeDamage(BossDamage);
         }
     }
 }

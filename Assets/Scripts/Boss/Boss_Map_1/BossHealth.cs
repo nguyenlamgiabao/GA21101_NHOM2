@@ -20,7 +20,7 @@ public class BossHealth : MonoBehaviour
     }
     void TakeDamage()
     {
-        Health -= FindObjectOfType<Player>().GetDamage();
+        Health -= FindObjectOfType<PlayerAttack>().GetDamage();
     }
     void TakeFireBallDamage()
     {

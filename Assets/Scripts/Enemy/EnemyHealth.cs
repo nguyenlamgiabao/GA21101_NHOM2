@@ -36,7 +36,7 @@ public class EnemyHealth : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("SwordBox"))
         {
-            float damageTaken = FindAnyObjectByType<Player>().GetDamage();
+            float damageTaken = FindAnyObjectByType<PlayerAttack>().GetDamage();
             Health -= damageTaken;
             ChangeHealth();
         }
