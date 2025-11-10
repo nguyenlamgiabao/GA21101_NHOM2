@@ -4,20 +4,25 @@ using UnityEngine;
 
 public class Attack : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    private Animator animator;
 
-    // Update is called once per frame
+    void Awake()
+    {
+        animator = GetComponent<Animator>();
+    }
     void Update()
     {
-        
+        GetRandomAttackNumber();
     }
+
     void GetRandomAttackNumber()
     {
-
+        // Sử dụng randomAttack để chọn animation tấn công ngẫu nhiên
+        if (!animator.GetCurrentAnimatorStateInfo(0).IsTag("Attack"))
+        {
+            int randomAttack = Random.Range(1, 4);
+            animator.SetTrigger("Attack" + randomAttack);
+        }
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {

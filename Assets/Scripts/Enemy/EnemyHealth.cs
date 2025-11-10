@@ -6,16 +6,14 @@ public class EnemyHealth : MonoBehaviour
 {
     public float Health;
     private Animator Animator;
-    // Start is called before the first frame update
     void Start()
     {
-        Animator = GetComponent<Animator>();   
+        Animator = GetComponent<Animator>();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+
     }
     void dead()
     {
@@ -24,10 +22,9 @@ public class EnemyHealth : MonoBehaviour
     }
     void ChangeHealth()
     {
-        //Animator.SetTrigger("takehit");
+        Animator.SetTrigger("takehit");
         if (Health < 0)
         {
-
             dead();
         }
     }

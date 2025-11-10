@@ -161,13 +161,13 @@ public class EnemyAI : MonoBehaviour
         return Damage;
     }
 
-    // private void OnDrawGizmos()
-    // {
-    //     Gizmos.color = Color.red;
-    //     Gizmos.DrawLine(new Vector2(PosStart, transform.position.y - 0.5f), new Vector2(PosStart, transform.position.y + 0.5f));
-    //     Gizmos.DrawLine(new Vector2(PosEnd, transform.position.y - 0.5f), new Vector2(PosEnd, transform.position.y + 0.5f));
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawLine(new Vector2(PosStart, transform.position.y - 0.5f), new Vector2(PosStart, transform.position.y + 0.5f));
+        Gizmos.DrawLine(new Vector2(PosEnd, transform.position.y - 0.5f), new Vector2(PosEnd, transform.position.y + 0.5f));
 
-    //     Gizmos.color = Color.cyan;
-    //     Gizmos.DrawWireSphere(startPosition == Vector2.zero ? transform.position : startPosition, distanceToGoHome);
-    // }
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(startPosition == Vector2.zero ? transform.position : startPosition, distanceToGoHome);
+    }
 }
