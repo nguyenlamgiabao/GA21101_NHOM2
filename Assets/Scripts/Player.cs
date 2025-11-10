@@ -90,6 +90,7 @@ public class Player : MonoBehaviour
     [Header("Player_Dead")]
     public GameObject GameOverUI;
     public AudioClip DeadSound;
+    public bool isDead;
 
     // Start is called before the first frame update
     void Start()
@@ -105,18 +106,21 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        PlayerMovement();
-        PlayerJump();
-        PlayerCrouch();
-        PlayerCrouchAttack();
-        PlayerUsingHealthBottle();
-        PlayerRolling();
-        PlayerPray();
-        PlayerJumpAttack();
-        PlayerClimb();
-        PlayerAttack();
-        PlayerWallJump();
-        //PlayerPull_Push();
+        if (!isDead)
+        {
+            PlayerMovement();
+            PlayerJump();
+            PlayerCrouch();
+            PlayerCrouchAttack();
+            PlayerUsingHealthBottle();
+            PlayerRolling();
+            PlayerPray();
+            PlayerJumpAttack();
+            PlayerClimb();
+            PlayerAttack();
+            PlayerWallJump();
+            //PlayerPull_Push();
+        }
     }
     
     void PlayerMovement()
@@ -448,8 +452,9 @@ public class Player : MonoBehaviour
         GameOverUI.SetActive(true);
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound, 1);
         animator.SetBool("isDead", true);
-        
+
         //gameObject.SetActive(false);
+        isDead = true;
     }
     public int GetAttackCount()
     {

@@ -12,18 +12,18 @@ public class Attack : MonoBehaviour
     }
     void Update()
     {
-        GetRandomAttackNumber();
+        //GetRandomAttackNumber();
     }
 
-    void GetRandomAttackNumber()
-    {
-        // Sử dụng randomAttack để chọn animation tấn công ngẫu nhiên
-        if (!animator.GetCurrentAnimatorStateInfo(0).IsTag("Attack"))
-        {
-            int randomAttack = Random.Range(1, 4);
-            animator.SetTrigger("Attack" + randomAttack);
-        }
-    }
+    //void GetRandomAttackNumber()
+    //{
+    //    // Sử dụng randomAttack để chọn animation tấn công ngẫu nhiên
+    //    if (!animator.GetCurrentAnimatorStateInfo(0).IsTag("Attack"))
+    //    {
+    //        int randomAttack = Random.Range(1, 4);
+    //        animator.SetTrigger("Attack" + randomAttack);
+    //    }
+    //}
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
