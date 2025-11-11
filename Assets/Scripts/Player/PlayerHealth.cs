@@ -1,0 +1,102 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerHealth : MonoBehaviour
+{
+    [Header("Health")]
+    [SerializeField] private float Health = 1000f;
+    [SerializeField] private float maxHealth;
+
+    [SerializeField] float healingTime = 0f;
+
+    [Header("Healing Bottle")]
+    private int HealAmount = 300;
+    [SerializeField] private float HealingCD = 60f;
+    [SerializeField] private float currentHealingCD;
+    private bool isHealing;
+
+
+    [Header("Player_Dead")]
+    public GameObject GameOverUI;
+    public AudioClip DeadSound;
+    public bool isDead;
+    //other
+    private Animator animator;
+    private Rigidbody2D rb;
+    // Start is called before the first frame update
+    void Start()
+    {
+        maxHealth = 1235f;
+        Health = maxHealth;
+        rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (isDead) { return; }
+        PlayerUsingHealthBottle();
+    }
+    public void PlayerTakeDamage(float EnemyDamage)
+    {
+        if (isDead) { return; }
+        Health -= EnemyDamage;
+        animator.SetTrigger("Hurt");
+        if (Health <= 0)
+        {
+            Player_Death();
+        }
+    }
+    void PlayerUsingHealthBottle()
+    {
+
+        animator.SetBool("isHealing", isHealing);
+        if (Input.GetKeyDown(KeyCode.F) && rb.velocity == Vector2.zero && !GetComponent<PlayerClimbing>().GetClimbStatus())
+        {
+            if (Health <= maxHealth && currentHealingCD <= 0 && !GetComponent<PlayerCrouch>().GetCrouchStatus())
+            {
+                Health += (maxHealth - Health < HealAmount) ? maxHealth - Health : HealAmount;
+                isHealing = true;
+                healingTime = 0.4f;
+                currentHealingCD = HealingCD;
+            }
+        }
+
+        if (healingTime > 0f)
+        {
+            GetComponent<Player>().SetPlayerSpeed(0f);
+            healingTime -= Time.deltaTime;
+        }
+        if (healingTime <= 0f && !GetComponent<PlayerCrouch>().GetCrouchStatus())
+        {
+            GetComponent<Player>().SetPlayerSpeed(GetComponent<Player>().GetOldSpeed());
+            isHealing = false;
+        }
+        if (currentHealingCD > 0f)
+        {
+            currentHealingCD -= Time.deltaTime;
+        }
+    }
+    public void Player_Death()
+    {
+        if (GameOverUI != null)
+        {
+            GameOverUI.SetActive(true);
+        }
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound, 1);
+        animator.SetBool("isDead", true);
+
+        //gameObject.SetActive(false);
+        isDead = true;
+    }
+    public bool GetHealingStatus()
+    {
+        return isHealing;
+    }
+    public bool GetDeadStatus()
+    {
+        return isDead;
+    }
+}

@@ -33,7 +33,7 @@ public class PlaySound : MonoBehaviour
     }
     public void PlayerAttackComboSound()
     {
-        int count = FindObjectOfType<Player>().GetAttackCount();
+        int count = FindObjectOfType<PlayerAttack>().GetAttackCount();
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(AttackComboSounds[count - 1], 1f);
     }
     public void PlayerCrouchAttackSound()

@@ -8,7 +8,7 @@ public class trap_chet_ngay : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            collision.gameObject.GetComponent<Player>().Player_Death();
+            collision.gameObject.GetComponent<PlayerHealth>().Player_Death();
         }
     }
 }

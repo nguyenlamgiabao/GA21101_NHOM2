@@ -10,7 +10,7 @@ public class dummy : MonoBehaviour
     {
         if (FindObjectOfType<Player>() != null)
         {
-            damageTaken =  FindObjectOfType<Player>().GetDamage();
+            damageTaken =  FindObjectOfType<PlayerAttack>().GetDamage();
         }
         if (Health > 0)
         {
