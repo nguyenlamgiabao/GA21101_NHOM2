@@ -4,15 +4,38 @@ using UnityEngine;
 
 public class bossMap1_Health : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    public float bossMap1Health = 600f;
+    private void Update()
     {
-        
+        Dead();
+    }
+    void TakeDamage()
+    {
+        float damageTaken = FindObjectOfType<PlayerAttack>().GetDamage();
+        bossMap1Health -= damageTaken;
+    }
+    void TakeFireBallDamage()
+    {
+        float FireBallDamageTaken = FindObjectOfType<fireBall>().GetDamage();
+        bossMap1Health -= FireBallDamageTaken;
+    }
+    void Dead()
+    {
+        if (bossMap1Health <= 0f)
+        {
+            gameObject.SetActive(false);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        
+        if (collision.gameObject.CompareTag("SwordBox"))
+        {
+            TakeDamage();
+        }
+        if (collision.gameObject.CompareTag("fireball"))
+        {
+            TakeFireBallDamage();
+        }
     }
 }
