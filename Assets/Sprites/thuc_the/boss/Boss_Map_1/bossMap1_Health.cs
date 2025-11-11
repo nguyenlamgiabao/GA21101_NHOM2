@@ -5,6 +5,7 @@ using UnityEngine;
 public class bossMap1_Health : MonoBehaviour
 {
     public float bossMap1Health = 600f;
+    public GameObject ObjectToSpawnWhenDead;
     private void Update()
     {
         Dead();
@@ -23,6 +24,10 @@ public class bossMap1_Health : MonoBehaviour
     {
         if (bossMap1Health <= 0f)
         {
+            if (ObjectToSpawnWhenDead != null) 
+            {
+                ObjectToSpawnWhenDead.SetActive(true);
+            }
             gameObject.SetActive(false);
         }
     }

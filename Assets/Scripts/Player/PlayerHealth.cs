@@ -81,13 +81,15 @@ public class PlayerHealth : MonoBehaviour
     }
     public void Player_Death()
     {
+        animator.SetBool("isDead", isDead);
         if (GameOverUI != null)
         {
             GameOverUI.SetActive(true);
         }
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound, 1);
-        animator.SetBool("isDead", true);
-
+        
+        rb.velocity = Vector2.zero;
+        
         //gameObject.SetActive(false);
         isDead = true;
     }
