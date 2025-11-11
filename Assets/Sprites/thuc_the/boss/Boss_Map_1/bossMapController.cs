@@ -23,6 +23,13 @@ public class bossMapController : MonoBehaviour
     public AudioSource AudioSource;
     public AudioClip SwordSound;
 
+
+    //fireBall
+    public GameObject fireBallPrefab;
+    public Transform firePoint;
+    public float fireBallSpeed;
+    public float fireBallTimer;
+    public float fireBallInterval;
     void Start()
     {
         AudioSource = GetComponent<AudioSource>();
@@ -33,6 +40,15 @@ public class bossMapController : MonoBehaviour
 
     void Update()
     {
+        if (fireBallTimer <= 0)
+        {
+            ShootFireBall();
+            fireBallTimer = fireBallInterval;
+        }
+        if (fireBallTimer > 0)
+        {
+            fireBallTimer -= Time.deltaTime;
+        }
         if (player == null) return;
         Vector2 dir = (player.position - transform.position).normalized;
         // Nếu boss đang bị stun
@@ -79,6 +95,8 @@ public class bossMapController : MonoBehaviour
             // Di chuyển về phía player
             MoveTowardPlayer();
         }
+
+        
     }
 
     void MoveTowardPlayer()
@@ -146,5 +164,26 @@ public class bossMapController : MonoBehaviour
     public void PlaySwordSound()
     {
         AudioSource.PlayOneShot(SwordSound);
+    }
+
+    void ShootFireBall()
+    {
+        if (fireBallPrefab == null || firePoint == null || player == null) return;
+
+        Vector2 dir = (player.position - firePoint.position).normalized;
+        GameObject ball = Instantiate(fireBallPrefab, firePoint.position, Quaternion.identity);
+        Rigidbody2D rbBall = ball.GetComponent<Rigidbody2D>();
+
+        if (rbBall != null)
+            rbBall.velocity = dir * fireBallSpeed;
+
+        // Lật firePoint theo hướng player
+        Vector3 scale = ball.transform.localScale;
+        if (dir.x < 0)
+            scale.x = Mathf.Abs(scale.x) * -1;
+        else
+            scale.x = Mathf.Abs(scale.x);
+        ball.transform.localScale = scale;
+
     }
 }

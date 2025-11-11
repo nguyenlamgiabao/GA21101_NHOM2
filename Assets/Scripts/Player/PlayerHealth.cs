@@ -78,7 +78,10 @@ public class PlayerHealth : MonoBehaviour
     }
     public void Player_Death()
     {
-        GameOverUI.SetActive(true);
+        if (GameOverUI != null)
+        {
+            GameOverUI.SetActive(true);
+        }
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound, 1);
         animator.SetBool("isDead", true);
 
