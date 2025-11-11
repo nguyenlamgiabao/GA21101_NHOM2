@@ -29,6 +29,7 @@ public class PlayerPraying : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GetComponent<PlayerHealth>().GetDeadStatus()) { return; }
         PlayerPray();
     }
     void PlayerPray()

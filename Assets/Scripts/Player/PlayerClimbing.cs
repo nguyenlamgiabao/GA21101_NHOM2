@@ -17,6 +17,7 @@ public class PlayerClimbing : MonoBehaviour
     }
     private void Update()
     {
+        if (GetComponent<PlayerHealth>().GetDeadStatus()) { return; }
         PlayerClimb();
     }
     void PlayerClimb()

@@ -5,7 +5,7 @@ using UnityEngine;
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
-    [SerializeField] private float Health = 1000;
+    [SerializeField] private float Health = 1000f;
     [SerializeField] private float maxHealth;
 
     [SerializeField] float healingTime = 0f;
@@ -28,6 +28,7 @@ public class PlayerHealth : MonoBehaviour
     void Start()
     {
         maxHealth = 1235f;
+        Health = maxHealth;
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
     }
@@ -35,6 +36,7 @@ public class PlayerHealth : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GetComponent<PlayerHealth>().GetDeadStatus()) { return; }
         PlayerUsingHealthBottle();
     }
     public void PlayerTakeDamage(float EnemyDamage)

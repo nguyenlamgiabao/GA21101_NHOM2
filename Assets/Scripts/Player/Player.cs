@@ -42,6 +42,7 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GetComponent<PlayerHealth>().GetDeadStatus()) { return; }
         isRolling = GetComponent<PlayerRolling>().GetRollingStatus();
         isPraying = GetComponent<PlayerPraying>().GetPrayingStatus();
         isJumpAttack = GetComponent<PlayerAttack>().GetJumpAttackStatus();

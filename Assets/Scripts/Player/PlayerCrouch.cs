@@ -18,6 +18,7 @@ public class PlayerCrouch : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GetComponent<PlayerHealth>().GetDeadStatus()) { return; }
         isClimbing = GetComponent<PlayerClimbing>().GetClimbStatus();
         isWallGrab = GetComponent<WallJump>().GetWallJumpStatus();
 

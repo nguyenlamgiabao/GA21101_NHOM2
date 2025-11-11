@@ -41,6 +41,7 @@ public class PlayerAttack : MonoBehaviour
 
     private void Update()
     {
+        if (GetComponent<PlayerHealth>().GetDeadStatus()) { return; }
         isRolling = GetComponent<PlayerRolling>().GetRollingStatus();
         isPraying = GetComponent<PlayerPraying>().GetPrayingStatus();
         isJumpAttack = GetComponent<PlayerAttack>().GetJumpAttackStatus();

@@ -22,6 +22,7 @@ public class PlayerRolling : MonoBehaviour
     }
     private void Update()
     {
+        if (GetComponent<PlayerHealth>().GetDeadStatus()) { return; }
         Player_Rolling();
     }
     void Player_Rolling()

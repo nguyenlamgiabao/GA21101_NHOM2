@@ -18,6 +18,7 @@ public class PlayerJump : MonoBehaviour
     }
     private void Update()
     {
+        if (GetComponent<PlayerHealth>().GetDeadStatus()) { return; }
         Player_Jump();
     }
     void Player_Jump()

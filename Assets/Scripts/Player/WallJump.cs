@@ -26,6 +26,7 @@ public class WallJump : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GetComponent<PlayerHealth>().GetDeadStatus()) { return; }
         PlayerWallJump();
     }
     void PlayerWallJump()
