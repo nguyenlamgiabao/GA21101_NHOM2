@@ -210854,16 +210854,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 460684725618734460, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: RollCD
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 460684725618734460, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: RollForce
       value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 2061908548692506168, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6
+      value: -6.33
       objectReference: {fileID: 0}
     - target: {fileID: 2061908548692506168, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -6.8
+      value: -13.18
       objectReference: {fileID: 0}
     - target: {fileID: 2061908548692506168, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: m_LocalPosition.z
@@ -210896,6 +210900,18 @@ PrefabInstance:
     - target: {fileID: 2061908548692506168, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2249217655097382846, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: Health
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4010787747459678368, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: mapLevel
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4010787747459678368, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: skill2CD
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6930588428822796614, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: m_Name
