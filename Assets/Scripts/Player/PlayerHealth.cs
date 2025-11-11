@@ -36,11 +36,12 @@ public class PlayerHealth : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (GetComponent<PlayerHealth>().GetDeadStatus()) { return; }
+        if (isDead) { return; }
         PlayerUsingHealthBottle();
     }
     public void PlayerTakeDamage(float EnemyDamage)
     {
+        if (isDead) { return; }
         Health -= EnemyDamage;
         animator.SetTrigger("Hurt");
         if (Health <= 0)

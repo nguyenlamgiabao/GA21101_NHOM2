@@ -170,20 +170,26 @@ public class bossMapController : MonoBehaviour
     {
         if (fireBallPrefab == null || firePoint == null || player == null) return;
 
+
         Vector2 dir = (player.position - firePoint.position).normalized;
-        GameObject ball = Instantiate(fireBallPrefab, firePoint.position, Quaternion.identity);
+
+        // Tính góc theo hướng bắn (radians -> degrees)
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+
+        GameObject ball = Instantiate(fireBallPrefab, firePoint.position, Quaternion.Euler(0, 0, angle));
         Rigidbody2D rbBall = ball.GetComponent<Rigidbody2D>();
 
         if (rbBall != null)
             rbBall.velocity = dir * fireBallSpeed;
 
         // Lật firePoint theo hướng player
-        Vector3 scale = ball.transform.localScale;
-        if (dir.x < 0)
-            scale.x = Mathf.Abs(scale.x) * -1;
-        else
-            scale.x = Mathf.Abs(scale.x);
-        ball.transform.localScale = scale;
-
+        // Cập nhật hướng scale (để sprite lật đúng bên)
+        //Vector3 scale = ball.transform.localScale;
+        //if (dir.x < 0)
+        //    scale.x = Mathf.Abs(scale.x) * -1;
+        //else
+        //    scale.x = Mathf.Abs(scale.x);
+        //ball.transform.localScale = scale;
     }
+
 }

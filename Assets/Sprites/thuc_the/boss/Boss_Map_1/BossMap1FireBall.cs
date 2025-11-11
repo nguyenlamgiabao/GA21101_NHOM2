@@ -21,7 +21,6 @@ public class BossMap1FireBall : MonoBehaviour
             if (player != null)
                 player.PlayerTakeDamage(damage);
 
-            Destroy(gameObject);
         }
         if (collision.gameObject.CompareTag("SwordBox"))
         {
