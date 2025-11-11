@@ -249673,6 +249673,8 @@ MonoBehaviour:
   fireBallSpeed: 10
   fireBallTimer: 0
   fireBallInterval: 10
+  warningSignPrefab: {fileID: 6816968694140294288, guid: 39f93bd5ad5ba6b42a7ca7d0eb04a4e6, type: 3}
+  preShootDelay: 1.5
 --- !u!50 &889443312
 Rigidbody2D:
   serializedVersion: 4
