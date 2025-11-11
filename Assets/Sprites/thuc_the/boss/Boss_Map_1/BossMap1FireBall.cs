@@ -8,9 +8,11 @@ public class BossMap1FireBall : MonoBehaviour
     public float damage = 100f;
 
     public AudioClip FireBallSound;
+    private AudioSource FireBallSoundSource;
     private void Start()
     {
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(FireBallSound, 1f);
+        FireBallSoundSource = GetComponent<AudioSource>();
+        FireBallSoundSource.PlayOneShot(FireBallSound);
     }
     void Update()
     {
