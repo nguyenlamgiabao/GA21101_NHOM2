@@ -28,7 +28,15 @@ public class bossMap1_Health : MonoBehaviour
             {
                 ObjectToSpawnWhenDead.SetActive(true);
             }
-            gameObject.SetActive(false);
+            float waitASec = 1f;
+            if (waitASec > 0f)
+            {
+                waitASec -= Time.deltaTime;
+            }
+            if (waitASec <= 0f)
+            {
+                gameObject.SetActive(false);
+            }
         }
     }
 
