@@ -28,6 +28,13 @@ public class EnemyHealth : MonoBehaviour
             dead();
         }
     }
+<<<<<<< HEAD
+=======
+    public float GetEnemyHealth()
+    {
+        return Health;
+    }
+>>>>>>> 6f3bdad299b93cdd6e1b8fe638baa7a0c980774a
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("SwordBox"))
