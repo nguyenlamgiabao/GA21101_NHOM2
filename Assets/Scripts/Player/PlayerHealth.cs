@@ -81,7 +81,8 @@ public class PlayerHealth : MonoBehaviour
     }
     public void Player_Death()
     {
-        animator.SetBool("isDead", isDead);
+        isDead = true;
+        animator.SetBool("isDead", currentHealingCD <= 0f);
         if (GameOverUI != null)
         {
             GameOverUI.SetActive(true);
@@ -91,7 +92,7 @@ public class PlayerHealth : MonoBehaviour
         rb.velocity = Vector2.zero;
         
         //gameObject.SetActive(false);
-        isDead = true;
+        
     }
     public bool GetHealingStatus()
     {

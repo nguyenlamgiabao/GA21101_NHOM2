@@ -4,62 +4,54 @@ using UnityEngine;
 
 public class Trau_Nuoc_Controlleer : MonoBehaviour
 {
-    public Transform player; // tham chiếu đến player
-    public float followRange = 8f; // khoảng cách boss bắt đầu dí theo player
-    public float attackRange = 3f; // khoảng cách boss dừng lại và tấn công
-    public float moveSpeed = 2f; // tốc độ di chuyển
-    public Transform homePoint; // vị trí ban đầu để boss quay về
-
+    public Transform player;
+    public float followRange = 8f;
+    public float attackRange = 3f;
+    public float moveSpeed = 2f;
 
     private Rigidbody2D rb;
     private Animator anim;
-    private TrauNuocAttackSystem attackController; // script tấn công
+    private TrauNuocAttackSystem attackController;
 
-
-    private Vector2 moveDirection;
+    private Vector2 spawnPoint;
     private bool isReturningHome = false;
-
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         attackController = GetComponent<TrauNuocAttackSystem>();
+        player = FindObjectOfType<Player>().transform;
+        spawnPoint = transform.position;
     }
-
 
     void Update()
     {
         float distanceToPlayer = Vector2.Distance(transform.position, player.position);
 
-
-        // Nếu player trong tầm thì dí theo
         if (distanceToPlayer <= followRange)
         {
             isReturningHome = false;
-            if (distanceToPlayer > attackRange)
+
+            // Nếu còn xa thì vừa di chuyển vừa tấn công (cho phép skill bắn trong lúc chạy)
+            if (distanceToPlayer > 1f)
             {
-                // di chuyển về phía player
                 MoveTowards(player.position);
+                attackController.HandleAttack(distanceToPlayer);
             }
-            else
+            else // Nếu đủ gần thì có thể đánh thường
             {
-                // dừng và tấn công
                 StopMoving();
                 attackController.HandleAttack(distanceToPlayer);
             }
         }
         else
         {
-            // Player ra khỏi tầm thì boss quay về nhà
             ReturnHome();
         }
 
-
-        // Cập nhật animation
-        anim.SetFloat("Speed", Mathf.Abs(rb.velocity.x));
+        anim.SetBool("isRun", rb.velocity != Vector2.zero);
     }
-
 
     void MoveTowards(Vector2 target)
     {
@@ -68,34 +60,31 @@ public class Trau_Nuoc_Controlleer : MonoBehaviour
         Flip(direction.x);
     }
 
-
     void StopMoving()
     {
         rb.velocity = new Vector2(0, rb.velocity.y);
     }
 
-
     void ReturnHome()
     {
-        float distanceHome = Vector2.Distance(transform.position, homePoint.position);
-
-
+        float distanceHome = Vector2.Distance(transform.position, spawnPoint);
         if (distanceHome > 0.1f)
-        {
-            MoveTowards(homePoint.position);
-        }
+            MoveTowards(spawnPoint);
         else
-        {
             StopMoving();
-        }
     }
-
 
     void Flip(float dirX)
     {
-        if (dirX > 0)
-            transform.localScale = new Vector3(1, 1, 1);
-        else if (dirX < 0)
-            transform.localScale = new Vector3(-1, 1, 1);
+        if (dirX != 0)
+            FlipX(dirX);
+    }
+
+    void FlipX(float dir)
+    {
+        int face = dir > 0 ? 1 : -1;
+        Vector3 lo = transform.localScale;
+        lo.x = face * Mathf.Abs(lo.x);
+        transform.localScale = lo;
     }
 }

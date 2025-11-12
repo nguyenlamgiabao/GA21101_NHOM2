@@ -177,7 +177,7 @@ public class bossMapController : MonoBehaviour
         isPreparingShoot = true;
         rb.velocity = Vector2.zero;
         anim.SetBool("isRun", false);
-        anim.SetTrigger("idle"); // nếu có animation idle
+        anim.SetBool("idle", true); // nếu có animation idle
 
         // Hiện dấu chấm than (!)
         if (warningSignPrefab != null)

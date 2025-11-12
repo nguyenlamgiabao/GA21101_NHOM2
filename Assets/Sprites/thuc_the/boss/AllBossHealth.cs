@@ -34,17 +34,12 @@ public class AllBossHealth : MonoBehaviour
             {
                 ObjectToSpawnWhenDead.SetActive(true);
             }
-            float waitASec = 1f;
-            animator.SetTrigger(DeadAnimation);
             
-            if (waitASec > 0f)
-            {
-                waitASec -= Time.deltaTime;
-            }
-            if (waitASec <= 0f)
-            {
-                gameObject.SetActive(false);
-            }
+            animator.SetTrigger(DeadAnimation);
+
+            
+            Destroy(gameObject, 1f);
+            
         }
     }
 
