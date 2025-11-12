@@ -45,7 +45,7 @@ public class bossMapController : MonoBehaviour
 
     void Update()
     {
-        if (player == null) return;
+        if (player == null || GetComponent<bossMap1_Health>().GetDeadStatus()) return;
 
         if (!isPreparingShoot && !isStunned)
         {
@@ -132,7 +132,7 @@ public class bossMapController : MonoBehaviour
         isAttacking = false;
     }
 
-    // Gọi hàm này khi boss bị player đánh (vd. từ script player)
+    // Gọi hàm này khi boss bị player đánh 
     public void OnHitByPlayer()
     {
         if (isStunned)
