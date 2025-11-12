@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class TrauNuocAttackBox : MonoBehaviour
 {
-    float NormalDamage;
+    public float NormalDamage;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {

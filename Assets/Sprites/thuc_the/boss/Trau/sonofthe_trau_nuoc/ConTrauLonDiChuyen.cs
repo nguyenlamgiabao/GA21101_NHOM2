@@ -13,6 +13,7 @@ public class ConTrauLonDiChuyen : MonoBehaviour
     public float attackRange = 1.5f;      // tầm đánh
     public float attackCooldown = 1.2f;   // thời gian giữa các đòn đánh
     public int damage = 20;
+    public float currentAttackCoolDown;
 
     [Header("Vị trí ban đầu")]
     public Vector3 startPosition;        // sẽ tự lấy ở Start()
@@ -38,6 +39,13 @@ public class ConTrauLonDiChuyen : MonoBehaviour
 
     void Update()
     {
+        if (currentAttackCoolDown > 0f)
+        {
+            currentAttackCoolDown -= Time.deltaTime;
+            rb.velocity = Vector2.zero;
+
+        }
+
         if (player == null) return;
 
         float distanceToPlayer = Vector2.Distance(transform.position, player.position);
@@ -49,7 +57,10 @@ public class ConTrauLonDiChuyen : MonoBehaviour
 
             // Di chuyển tới player
             Vector2 direction = (player.position - transform.position).normalized;
-            rb.velocity = new Vector2(direction.x * moveSpeed, rb.velocity.y);
+            if (currentAttackCoolDown <= 0f)
+            {
+                rb.velocity = new Vector2(direction.x * moveSpeed, rb.velocity.y);
+            }
 
             // Flip sprite
             if (direction.x > 0 && !isFacingRight) Flip();
@@ -65,7 +76,7 @@ public class ConTrauLonDiChuyen : MonoBehaviour
             else
             {
                 // Đang đuổi nhưng chưa tới tầm đánh
-                anim.SetBool("isRun", true);
+                anim.SetBool("isRun", rb.velocity != Vector2.zero);
             }
         }
         // 2. Player ra khỏi tầm → về nhà
@@ -74,7 +85,7 @@ public class ConTrauLonDiChuyen : MonoBehaviour
             if (!returningHome)
             {
                 returningHome = true;
-                anim.SetBool("isRun", true);
+                anim.SetBool("isRun", rb.velocity != Vector2.zero);
             }
 
             ReturnToStartPosition();
@@ -98,7 +109,7 @@ public class ConTrauLonDiChuyen : MonoBehaviour
             // Đã về tới nơi
             transform.position = startPosition;
             rb.velocity = Vector2.zero;
-            anim.SetBool("isRun", false);
+            anim.SetBool("isRun", rb.velocity != Vector2.zero);
             returningHome = false;
         }
     }
@@ -109,14 +120,7 @@ public class ConTrauLonDiChuyen : MonoBehaviour
         anim.SetTrigger("attack");
         rb.velocity = Vector2.zero;
 
-        // Deal damage (có thể dùng Raycast hoặc OverlapCircle để chính xác hơn)
-        if (Vector2.Distance(transform.position, player.position) <= attackRange + 0.5f)
-        {
-            PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
-            if (playerHealth != null)
-                playerHealth.PlayerTakeDamage(damage);
-        }
-
+        currentAttackCoolDown = attackCooldown;
         yield return new WaitForSeconds(attackCooldown);
         canAttack = true;
     }
@@ -124,9 +128,7 @@ public class ConTrauLonDiChuyen : MonoBehaviour
     void Flip()
     {
         isFacingRight = !isFacingRight;
-        sr.flipX = !sr.flipX;
-        // Nếu dùng scale thay vì flipX:
-        // transform.localScale = new Vector3(-transform.localScale.x, transform.localScale.y, 1);
+        transform.localScale = new Vector3(-transform.localScale.x, transform.localScale.y, 1);
     }
 
     // Vẽ gizmos trong Scene view để dễ chỉnh tầm
