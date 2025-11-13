@@ -27,7 +27,6 @@ public class PlayerHealth : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        maxHealth = 1235f;
         Health = maxHealth;
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
@@ -41,8 +40,10 @@ public class PlayerHealth : MonoBehaviour
     }
     public void PlayerTakeDamage(float EnemyDamage)
     {
+        
         if (isDead) { return; }
         Health -= EnemyDamage;
+        GetComponent<PlayerHPBar>().SetAmountFill(Health, maxHealth);
         animator.SetTrigger("Hurt");
         if (Health <= 0)
         {
@@ -51,7 +52,6 @@ public class PlayerHealth : MonoBehaviour
     }
     void PlayerUsingHealthBottle()
     {
-
         animator.SetBool("isHealing", isHealing);
         if (Input.GetKeyDown(KeyCode.F) && rb.velocity == Vector2.zero && !GetComponent<PlayerClimbing>().GetClimbStatus())
         {
@@ -61,6 +61,8 @@ public class PlayerHealth : MonoBehaviour
                 isHealing = true;
                 healingTime = 0.4f;
                 currentHealingCD = HealingCD;
+                GetComponent<PlayerHPBar>().SetAmountFill(Health, maxHealth);
+
             }
         }
 
@@ -81,7 +83,8 @@ public class PlayerHealth : MonoBehaviour
     }
     public void Player_Death()
     {
-        animator.SetBool("isDead", isDead);
+        isDead = true;
+        animator.SetBool("isDead", currentHealingCD <= 0f);
         if (GameOverUI != null)
         {
             GameOverUI.SetActive(true);
@@ -91,7 +94,7 @@ public class PlayerHealth : MonoBehaviour
         rb.velocity = Vector2.zero;
         
         //gameObject.SetActive(false);
-        isDead = true;
+        
     }
     public bool GetHealingStatus()
     {
@@ -100,5 +103,13 @@ public class PlayerHealth : MonoBehaviour
     public bool GetDeadStatus()
     {
         return isDead;
+    }
+    public float GetMaxHealth()
+    {
+        return maxHealth;
+    }
+    public float GetHealth()
+    {
+        return Health;
     }
 }

@@ -56,7 +56,7 @@ Transform:
   m_GameObject: {fileID: 832820423380644963}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.31, y: -0.069, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -196,6 +196,7 @@ GameObject:
   - component: {fileID: 460684725618734460}
   - component: {fileID: 3891283226357473616}
   - component: {fileID: 1750798856463079464}
+  - component: {fileID: 2241272370205246004}
   m_Layer: 0
   m_Name: PLAYER
   m_TagString: Player
@@ -213,7 +214,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.57, y: -1.45, z: 0}
-  m_LocalScale: {x: 4.4722, y: 4.4722, z: 4.4722}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1606403684117999656}
@@ -357,7 +358,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDrag: 0
   m_AngularDrag: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 6200000, guid: da0807885d47f74428198438ddc0181f, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -499,8 +500,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b96c27b3116cd0d4b9333cdd3fb4d531, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Health: 1000
-  maxHealth: 0
+  Health: 100
+  maxHealth: 100
   healingTime: 0
   HealingCD: 60
   currentHealingCD: 0
@@ -672,6 +673,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2241272370205246004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2429a4773e33d954c929af9e0a12a33a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  HealthBarImage: {fileID: 0}
 --- !u!1 &8634305391281267909
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,11 +1,24 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class bossMap1_Health : MonoBehaviour
 {
     public float bossMap1Health = 600f;
     public GameObject ObjectToSpawnWhenDead;
+    private bool isDead;
+    private int deadTime = 0;
+    Animator animator;
+
+    private float maxHealth;
+
+    public Image HealthBar;
+    private void Start()
+    {
+        animator = GetComponent<Animator>();
+        maxHealth = bossMap1Health;
+    }
     private void Update()
     {
         Dead();
@@ -14,11 +27,17 @@ public class bossMap1_Health : MonoBehaviour
     {
         float damageTaken = FindObjectOfType<PlayerAttack>().GetDamage();
         bossMap1Health -= damageTaken;
+        SetAmountFill();
     }
     void TakeFireBallDamage()
     {
         float FireBallDamageTaken = FindObjectOfType<fireBall>().GetDamage();
         bossMap1Health -= FireBallDamageTaken;
+        SetAmountFill();
+    }
+    void SetAmountFill()
+    {
+        HealthBar.fillAmount = bossMap1Health / maxHealth;
     }
     void Dead()
     {
@@ -28,7 +47,9 @@ public class bossMap1_Health : MonoBehaviour
             {
                 ObjectToSpawnWhenDead.SetActive(true);
             }
-            gameObject.SetActive(false);
+            isDead = true;
+            animator.SetBool("dead", true);
+            Destroy(gameObject, 1.01f);
         }
     }
 
@@ -42,5 +63,9 @@ public class bossMap1_Health : MonoBehaviour
         {
             TakeFireBallDamage();
         }
+    }
+    public bool GetDeadStatus()
+    {
+        return isDead;
     }
 }
