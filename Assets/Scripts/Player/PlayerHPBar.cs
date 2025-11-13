@@ -8,6 +8,9 @@ public class PlayerHPBar : MonoBehaviour
     public Image HealthBarImage;
     public void SetAmountFill(float Health, float MaxHealth)
     {
-        HealthBarImage.fillAmount = Health / MaxHealth;
+        if (HealthBarImage != null)
+        {
+            HealthBarImage.fillAmount = Health / MaxHealth;
+        }
     }
 }
