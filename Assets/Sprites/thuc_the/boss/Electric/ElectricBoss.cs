@@ -170,7 +170,7 @@ public class ElectricBoss : MonoBehaviour
         }
         else if (nextSkill == 1)
         {
-            Instantiate(lightningOfGod, player.position, Quaternion.identity);
+            Instantiate(lightningOfGod, player.position + new Vector3(0, 1.5f, 0), Quaternion.identity);
             skillBTimer = skillBCooldown;
         }
 

@@ -1061,6 +1061,7 @@ GameObject:
   - component: {fileID: 827180009}
   - component: {fileID: 827180011}
   - component: {fileID: 827180010}
+  - component: {fileID: 827180012}
   m_Layer: 0
   m_Name: ElectricBoss
   m_TagString: Untagged
@@ -1175,8 +1176,8 @@ MonoBehaviour:
   lightningOfGod: {fileID: 2777124524833795774, guid: 5ca3e2ca6b2ce4b40bcde075782d47ac, type: 3}
   warningPrefab: {fileID: 6816968694140294288, guid: 39f93bd5ad5ba6b42a7ca7d0eb04a4e6, type: 3}
   firePoint: {fileID: 2074455046}
-  moveSpeed: 3
-  returnSpeed: 4
+  moveSpeed: 5
+  returnSpeed: 7
   detectionRange: 8
   meleeRange: 1.2
   stopDistance: 0.2
@@ -1256,6 +1257,22 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &827180012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 827180005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24ca8294ef7044b419499d8a49360fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Health: 0
+  MaxHealth: 700
+  fillAmount: 0
+  HealthBarImage: {fileID: 1032936212}
 --- !u!1 &884396966
 GameObject:
   m_ObjectHideFlags: 0
