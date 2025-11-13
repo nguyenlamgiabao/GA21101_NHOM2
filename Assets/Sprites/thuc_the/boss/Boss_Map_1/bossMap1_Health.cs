@@ -14,6 +14,8 @@ public class bossMap1_Health : MonoBehaviour
     private float maxHealth;
 
     public Image HealthBar;
+
+    private float FillAmountRising = 0f;
     private void Start()
     {
         animator = GetComponent<Animator>();
@@ -21,6 +23,15 @@ public class bossMap1_Health : MonoBehaviour
     }
     private void Update()
     {
+        if (FillAmountRising < 1f)
+        {
+            FillAmountRising += Time.deltaTime;
+            if (FillAmountRising > 1f)
+            {
+                FillAmountRising = 1f;
+            }
+            HealthBar.fillAmount = FillAmountRising;
+        }
         Dead();
     }
     void TakeDamage()
@@ -37,7 +48,10 @@ public class bossMap1_Health : MonoBehaviour
     }
     void SetAmountFill()
     {
-        HealthBar.fillAmount = bossMap1Health / maxHealth;
+        if (HealthBar != null && FillAmountRising >= 1f)
+        {
+            HealthBar.fillAmount = bossMap1Health / maxHealth;
+        }
     }
     void Dead()
     {
