@@ -30,6 +30,11 @@ public class bossMapController : MonoBehaviour
     public float fireBallSpeed;
     public float fireBallTimer;
     public float fireBallInterval;
+
+    // báo trước khi bắn 
+    public GameObject warningSignPrefab; // prefab dấu chấm than (!)
+    public float preShootDelay = 1.5f; // thời gian boss dừng trước khi bắn
+    private bool isPreparingShoot = false; // kiểm tra đang chuẩn bị bắn không
     void Start()
     {
         AudioSource = GetComponent<AudioSource>();
@@ -40,50 +45,37 @@ public class bossMapController : MonoBehaviour
 
     void Update()
     {
-        if (fireBallTimer <= 0)
+        if (player == null || GetComponent<bossMap1_Health>().GetDeadStatus()) return;
+
+        if (!isPreparingShoot && !isStunned)
         {
-            ShootFireBall();
-            fireBallTimer = fireBallInterval;
+            if (fireBallTimer <= 0)
+            {
+                StartCoroutine(PrepareAndShoot());
+                fireBallTimer = fireBallInterval;
+            }
         }
+
         if (fireBallTimer > 0)
-        {
             fireBallTimer -= Time.deltaTime;
-        }
-        if (player == null) return;
+
         Vector2 dir = (player.position - transform.position).normalized;
-        // Nếu boss đang bị stun
+
         if (isStunned)
         {
-            
             stunTimer -= Time.deltaTime;
             if (stunTimer <= 0)
-            {
                 isStunned = false;
-                if (dir.x > 0f && isRight)
-                {
-                    isRight = false;
-                    flip();
-                }
-                else if (dir.x < 0f && !isRight)
-                {
-                    isRight = true;
-                    flip();
-                }
-            }
             return;
         }
 
-        // Tính khoảng cách giữa boss và player
         float distance = Vector2.Distance(transform.position, player.position);
         attackTimer -= Time.deltaTime;
 
         if (distance <= attackRange)
         {
-            // Trong tầm đánh
             if (attackTimer <= 0)
-            {
                 Attack();
-            }
             else
             {
                 rb.velocity = Vector2.zero;
@@ -92,11 +84,8 @@ public class bossMapController : MonoBehaviour
         }
         else
         {
-            // Di chuyển về phía player
             MoveTowardPlayer();
         }
-
-        
     }
 
     void MoveTowardPlayer()
@@ -143,7 +132,7 @@ public class bossMapController : MonoBehaviour
         isAttacking = false;
     }
 
-    // Gọi hàm này khi boss bị player đánh (vd. từ script player)
+    // Gọi hàm này khi boss bị player đánh 
     public void OnHitByPlayer()
     {
         if (isStunned)
@@ -182,14 +171,26 @@ public class bossMapController : MonoBehaviour
         if (rbBall != null)
             rbBall.velocity = dir * fireBallSpeed;
 
-        // Lật firePoint theo hướng player
-        // Cập nhật hướng scale (để sprite lật đúng bên)
-        //Vector3 scale = ball.transform.localScale;
-        //if (dir.x < 0)
-        //    scale.x = Mathf.Abs(scale.x) * -1;
-        //else
-        //    scale.x = Mathf.Abs(scale.x);
-        //ball.transform.localScale = scale;
+    }
+    IEnumerator PrepareAndShoot()
+    {
+        isPreparingShoot = true;
+        rb.velocity = Vector2.zero;
+        anim.SetBool("isRun", false);
+        anim.SetBool("idle", true); // nếu có animation idle
+
+        // Hiện dấu chấm than (!)
+        if (warningSignPrefab != null)
+        {
+            GameObject sign = Instantiate(warningSignPrefab, transform.position + new Vector3(0, 1.5f, 0), Quaternion.identity);
+            sign.transform.SetParent(transform); // để nó đi theo boss
+            Destroy(sign, preShootDelay); // tự xóa sau khi hết thời gian cảnh báo
+        }
+
+        yield return new WaitForSeconds(preShootDelay);
+
+        ShootFireBall();
+        isPreparingShoot = false;
     }
 
 }

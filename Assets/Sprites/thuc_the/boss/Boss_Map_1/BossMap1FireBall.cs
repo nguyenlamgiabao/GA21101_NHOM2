@@ -7,6 +7,13 @@ public class BossMap1FireBall : MonoBehaviour
     public float lifeTime = 5f;
     public float damage = 100f;
 
+    public AudioClip FireBallSound;
+    private AudioSource FireBallSoundSource;
+    private void Start()
+    {
+        FireBallSoundSource = GetComponent<AudioSource>();
+        FireBallSoundSource.PlayOneShot(FireBallSound);
+    }
     void Update()
     {
         lifeTime -= Time.deltaTime;
