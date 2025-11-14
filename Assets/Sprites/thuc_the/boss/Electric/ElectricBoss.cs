@@ -53,8 +53,9 @@ public class ElectricBoss : MonoBehaviour
 
     void Update()
     {
-        if (player == null) return;
-
+        
+        if (player == null || GetComponent<ElectricBossBar>().GetDeadStatus()) return;
+        animator.SetBool("isRun", rb.velocity != Vector2.zero);
         float dist = Vector2.Distance(transform.position, player.position);
         FlipTowards(player.position.x);
 
@@ -170,7 +171,7 @@ public class ElectricBoss : MonoBehaviour
         }
         else if (nextSkill == 1)
         {
-            Instantiate(lightningOfGod, player.position, Quaternion.identity);
+            Instantiate(lightningOfGod, player.position + new Vector3(0, 1.5f, 0), Quaternion.identity);
             skillBTimer = skillBCooldown;
         }
 

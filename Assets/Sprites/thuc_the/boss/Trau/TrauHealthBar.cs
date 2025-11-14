@@ -1,46 +1,40 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-//using UnityEngine.UIElements;
 using UnityEngine.UI;
 public class TrauHealthBar : MonoBehaviour
 {
-    public float AmountRising = 0;
-    float health;
-    float maxHealth;
-    public Image HealthBarFill;
-    public void Start()
+    public float Health;
+    public float MaxHealth;
+    public float FillAmount;
+    public Image HealthBarImage;
+
+    public float FillAmountRising = 0f;
+    private void Update()
     {
-        HealthBarFill = FindObjectOfType<Image>();
-        
-    }
-    public void Update()
-    {
-        AmountRise();
-    }
-    public void AmountRise()
-    {
-        
-        if (AmountRising <= 1)
+        if (FillAmountRising < 1f)
         {
-            AmountRising += Time.deltaTime;
-            HealthBarFill.fillAmount = AmountRising;
+            FillAmountRising += Time.deltaTime;
+            if (FillAmountRising > 1f)
+            {
+                FillAmountRising = 1f;
+            }
+            HealthBarImage.fillAmount = FillAmountRising;
         }
     }
-    public void SetAmmoutFill()
+    public void SetHealth(float Health)
     {
-        if (AmountRising > 1f)
+        this.Health = Health;
+    }
+    public void SetMaxHealth(float MaxHealth)
+    {
+        this.MaxHealth = MaxHealth;
+    }
+    public void SetFillAmount()
+    {
+        if (HealthBarImage != null && FillAmountRising >= 1f)
         {
-            float fillAmount = health / maxHealth;
-            HealthBarFill.fillAmount = fillAmount;
+            HealthBarImage.fillAmount = Health / MaxHealth;
         }
-    }
-    public void SetHealth(float health)
-    {
-        this.health = health;
-    }
-    public void SetMaxHealth(float maxHealth)
-    {
-        this.maxHealth = maxHealth;
     }
 }
