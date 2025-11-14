@@ -49,7 +49,7 @@ public class frostGuadian : MonoBehaviour
 
     void Update()
     {
-        if (player == null || GetComponent<ElectricBossBar>().GetDeadStatus()) return;
+        if (player == null) return;
 
         animator.SetBool("isRun", rb.velocity != Vector2.zero);
 
@@ -158,7 +158,12 @@ public class frostGuadian : MonoBehaviour
         if (warningTimer > 0f) return;
 
         // tung skill
-        Instantiate(lightningPrefab, firePoint.position, Quaternion.identity);
+        GameObject frostSkill= Instantiate(lightningPrefab, firePoint.position, Quaternion.identity);
+
+        Vector3 frostLo = frostSkill.transform.localScale;
+        frostLo.x = transform.localScale.x > 0 ? Mathf.Abs(frostLo.x) * -1 : Mathf.Abs(frostLo.x) * 1;
+        frostSkill.transform.localScale = frostLo;
+
         skillTimer = skillCooldown;
 
         if (currentWarning) Destroy(currentWarning);
@@ -171,7 +176,7 @@ public class frostGuadian : MonoBehaviour
     {
         bool faceRight = targetX > transform.position.x;
         Vector3 s = transform.localScale;
-        s.x = Mathf.Abs(s.x) * (faceRight ? 1 : -1);
+        s.x = Mathf.Abs(s.x) * (faceRight ? -1 : 1);
         transform.localScale = s;
     }
 

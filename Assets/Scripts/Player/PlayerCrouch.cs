@@ -6,7 +6,7 @@ public class PlayerCrouch : MonoBehaviour
 {
     [Header("Crouch")]
     private bool isCrouch;
-
+    private bool SetSpeed;
     bool isClimbing, isWallGrab;
     Animator animator;
     // Start is called before the first frame update
@@ -43,5 +43,4 @@ public class PlayerCrouch : MonoBehaviour
     {
         return isCrouch;
     }
-
 }
