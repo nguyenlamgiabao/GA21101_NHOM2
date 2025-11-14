@@ -556,7 +556,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Health: 0
-  MaxHealth: 700
+  MaxHealth: 550
   DamageTaken: 0
   ObjectToSpawn: {fileID: 1933177874}
   isBig: 1
@@ -1661,7 +1661,7 @@ ParticleSystem:
     donutRadius: 0.2
     m_Position: {x: 0, y: 0, z: 0}
     m_Rotation: {x: 0, y: 0, z: 0}
-    m_Scale: {x: 58.291794, y: 38.245747, z: 1}
+    m_Scale: {x: 41.77152, y: 26.741098, z: 1}
     placementMode: 0
     m_MeshMaterialIndex: 0
     m_MeshNormalOffset: 0
@@ -7194,7 +7194,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2175466220045784708, guid: 6e746fbf5ddf80c45aa58997cdb014bd, type: 3}
       propertyPath: MaxHealth
-      value: 600
+      value: 650
+      objectReference: {fileID: 0}
+    - target: {fileID: 2175466220045784708, guid: 6e746fbf5ddf80c45aa58997cdb014bd, type: 3}
+      propertyPath: SpawnHeight
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2175466220045784708, guid: 6e746fbf5ddf80c45aa58997cdb014bd, type: 3}
       propertyPath: ObjectToSpawn

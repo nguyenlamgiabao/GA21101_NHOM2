@@ -250034,7 +250034,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3c1e4b51a337ce418c97009a86f7d9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bossMap1Health: 100
+  bossMap1Health: 600
   ObjectToSpawnWhenDead: {fileID: 1934783816}
   HealthBar: {fileID: 1248885299}
 --- !u!1 &958553259
@@ -250591,7 +250591,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2249217655097382846, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: maxHealth
-      value: 700
+      value: 1200
       objectReference: {fileID: 0}
     - target: {fileID: 4010787747459678368, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: mapLevel

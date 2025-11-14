@@ -69,7 +69,7 @@ public class ConTrauHealth : MonoBehaviour
         Destroy(gameObject);
         if (ObjectToSpawn != null)
         {
-            ObjectToSpawn.transform.position = transform.position;
+            ObjectToSpawn.transform.position = transform.position + new Vector3 (0f, SpawnHeight, 0f);
             ObjectToSpawn.SetActive(true);
         }
     }

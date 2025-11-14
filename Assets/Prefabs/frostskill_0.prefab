@@ -120,6 +120,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c21033cc09de4e4197a789895f536dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Damage: 2
+  LifeTime: 1
+  skillTouchPlayer: 0
 --- !u!61 &5984398176276344005
 BoxCollider2D:
   m_ObjectHideFlags: 0
