@@ -11,6 +11,10 @@ public class Gordon : MonoBehaviour
     public Animator animator;
     public Rigidbody2D rb;
 
+    [Header("Player Freeze")]
+    private RigidbodyConstraints2D originalPlayerConstraints;
+    private Color originalPlayerColor;
+
     [Header("Home System")]
     public Vector3 homePos;
     public float returnDistance = 20f;
@@ -19,10 +23,10 @@ public class Gordon : MonoBehaviour
     [Header("Special Attack")]
     public GameObject petrifyWarningPrefab;
     public float petrifyRange = 12f;
-    public float petrifyCastTime = 1.5f;
-    public float petrifyFreezeTime = 2f;
+    public float petrifyCastTime = 0.5f;  // <<< 0.5s animation
+    public float petrifyFreezeTime = 4f;  // 4s freeze (guaranteed)
     public float petrifyCooldown = 10f;
-    private float petrifyCDTimer = 0;
+    private float petrifyCDTimer = 0f;
 
     [Header("Combat")]
     public float attackRange = 2.5f;
@@ -31,19 +35,35 @@ public class Gordon : MonoBehaviour
     public float moveSpeedWalk = 2f;
     public float moveSpeedRun = 4f;
     public float moveSpeedReturn = 4f;
-    private bool isAttacking = false; 
-
+    private bool isAttacking = false;
+    public float postAttackIdleDelay = 0.5f;
 
     [Header("AI Timers")]
-    public float timeBetweenAttacks = 1f;
+    public float timeBetweenAttacks = 0.5f;
     private float attackCooldown = 0f;
-    private bool isPetrifying = false;
     private Rigidbody2D playerRB;
 
-    // ================== IDLE FIX ==================
+    // ---------- IDLE ----------
     private float idleTimer = 0f;
-    private float idleChangeTime = 4f; // Chuyển idle mỗi 4s
-    private string currentIdle = "idle1"; // Theo dõi idle hiện tại
+    private float idleChangeTime = 4f;
+    private string currentIdle = "idle1";
+    private bool playerIsFrozen = false;
+
+    // ---------- PETRIFY ----------
+    private enum PetrifyPhase { None, Warning, Cast, FreezeAttack }
+    private PetrifyPhase petrifyPhase = PetrifyPhase.None;
+    private float petrifyTimer = 0f;
+    private GameObject petrifyWarningObj;
+
+    // control hit rate during FreezeAttack (separate from petrifyTimer)
+    private float freezeAttackInterval = 0.3f;
+    private float freezeAttackTimer = 0f;
+
+    // ---------- ATTACK ----------
+    private enum AttackPhase { None, Playing, IdleDelay }
+    private AttackPhase attackPhase = AttackPhase.None;
+    private float attackTimer = 0f;
+    private string currentAttackAnim = "";
 
     void Start()
     {
@@ -57,56 +77,65 @@ public class Gordon : MonoBehaviour
 
     void Update()
     {
-        if (isPetrifying) return;
+        // ----- Cooldowns -----
+        petrifyCDTimer = Mathf.Max(petrifyCDTimer - Time.deltaTime, 0f);
+        attackCooldown = Mathf.Max(attackCooldown - Time.deltaTime, 0f);
 
-        petrifyCDTimer -= Time.deltaTime;
-        attackCooldown -= Time.deltaTime;
+        // ----- Petrify state machine (ƯU TIÊN CAO NHẤT) -----
+        if (petrifyPhase != PetrifyPhase.None)
+        {
+            HandlePetrify();
+            return;
+        }
 
+        // ----- Attack state machine -----
+        if (attackPhase != AttackPhase.None)
+        {
+            HandleAttack();
+            return;
+        }
+
+        // ----- Normal AI -----
         float distToPlayer = Vector2.Distance(transform.position, player.position);
-        FlipToPlayer(); // Dùng vị trí player để flip
+        FlipToPlayer();
 
-        // Quá xa → về nhà
+        // ----- Return home -----
         if (distToPlayer > returnDistance)
         {
             ReturnHome();
             return;
         }
-
-        // Đang về nhà nhưng player gần → hủy
         if (isReturningHome && distToPlayer <= runRange)
             isReturningHome = false;
-
         if (isReturningHome)
         {
             ReturnHome();
             return;
         }
 
-        // Ưu tiên: Hóa đá
-        if (distToPlayer <= petrifyRange && distToPlayer > attackRange && petrifyCDTimer <= 0)
+        // ----- Petrify attempt (CHỈ KHI KHÔNG GẦN ĐỂ ĐÁNH) -----
+        if (distToPlayer <= petrifyRange && distToPlayer > attackRange &&
+            petrifyCDTimer <= 0f && IsPlayerFacingGordon())
         {
-            StartCoroutine(PetrifyRoutine());
+            StartPetrifyWarning();
             return;
         }
 
-        // Ưu tiên cao: Đánh thường
+        // ----- Normal attack (LUÔN CÓ THỂ ĐÁNH) -----
+        if (petrifyPhase == PetrifyPhase.FreezeAttack)
+            return;
+
         if (distToPlayer <= attackRange)
         {
             rb.velocity = Vector2.zero;
-            if (!isAttacking)
-                HandleAttack();
+            if (attackCooldown <= 0f)
+            {
+                StartNormalAttack();
+            }
             return;
         }
 
-        // DỪNG KHI GẦN QUÁ (tránh jitter)
-        if (distToPlayer <= attackRange)
-        {
-            rb.velocity = Vector2.zero;
-            PlayAnim("idle1");
-            return;
-        }
-
-        // Di chuyển theo khoảng cách
+        // ----- Movement -----
         if (distToPlayer <= walkRange)
         {
             PlayAnim("walk");
@@ -123,122 +152,86 @@ public class Gordon : MonoBehaviour
         }
     }
 
-    void FlipToPlayer()
+    //=================================================================
+    //========================== PETRIFY ==============================
+    //=================================================================
+    void StartPetrifyWarning()
     {
-        if (player == null) return;
-
-        Vector3 scale = transform.localScale;
-        float originalAbs = Mathf.Abs(scale.x);
-
-        if (player.position.x > transform.position.x)
-            scale.x = originalAbs;      // Phải
-        else
-            scale.x = -originalAbs;     // Trái
-
-        transform.localScale = scale;
-    }
-
-    // ================== IDLE FIX ==================
-    void IdleState()
-    {
-        rb.velocity = Vector2.zero;
-
-        // Cập nhật timer
-        idleTimer += Time.deltaTime;
-
-        // Đủ thời gian → random idle mới
-        if (idleTimer >= idleChangeTime)
-        {
-            idleTimer = 0f;
-
-            // 80% idle1, 20% idle2
-            if (Random.value < 0.8f)
-                currentIdle = "idle1";
-            else
-                currentIdle = "idle2";
-        }
-
-        PlayAnim(currentIdle);
-    }
-
-    void HandleAttack()
-    {
-        if (attackCooldown > 0 || isAttacking) return;
-
-        attackCooldown = timeBetweenAttacks;
-        int atk = Random.Range(1, 4);
-        string attackAnim = "attack" + atk;
-        StartCoroutine(AttackRoutine(attackAnim));
-    }
-    IEnumerator AttackRoutine(string attackAnim)
-    {
-        isAttacking = true;
-        rb.velocity = Vector2.zero;
-
-        // Bắt đầu animation
-        PlayAnim(attackAnim);
-
-        // Đợi animation kết thúc (lấy thời gian từ Animator)
-        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-        float animLength = stateInfo.length;
-
-        yield return new WaitForSeconds(animLength);
-
-        // === NGHỈ 1 GIÂY TẠI CHỖ SAU KHI ĐÁNH XONG ===
-        PlayAnim("idle1"); // hoặc để idle hiện tại
-        yield return new WaitForSeconds(1f);
-
-        isAttacking = false;
-    }
-    void MoveTowards(Vector2 target, float speed)
-    {
-        Vector2 dir = (target - (Vector2)transform.position).normalized;
-        rb.velocity = new Vector2(dir.x * speed, rb.velocity.y);
-    }
-
-    // ===================== PETRIFY =====================
-    IEnumerator PetrifyRoutine()
-    {
-        isPetrifying = true;
+        petrifyPhase = PetrifyPhase.Warning;
+        petrifyTimer = 1f; // warning time
         rb.velocity = Vector2.zero;
         PlayAnim("special");
 
-        // Tạo warning
-        GameObject warn = Instantiate(petrifyWarningPrefab, transform.position + new Vector3(0f, 1f, 0f), Quaternion.identity);
-        warn.transform.SetParent(transform);
+        petrifyWarningObj = Instantiate(petrifyWarningPrefab,
+                                        transform.position + new Vector3(0f, 1f, 0f),
+                                        Quaternion.identity);
+        petrifyWarningObj.transform.SetParent(transform);
+    }
 
-        // Đợi 1s cảnh báo
-        yield return new WaitForSeconds(1f);
+    void HandlePetrify()
+    {
+        // decrement petrifyTimer only by Time.deltaTime -> guarantees freeze time
+        petrifyTimer -= Time.deltaTime;
 
-        // KIỂM TRA player còn trong phạm vi không
-        float distToPlayer = Vector2.Distance(transform.position, player.position);
-        if (distToPlayer > petrifyRange)
+        // ---- Warning phase ----
+        if (petrifyPhase == PetrifyPhase.Warning)
         {
-            // Player thoát → hủy skill
-            Destroy(warn);
-            petrifyCDTimer = petrifyCooldown;
-            isPetrifying = false;
-            yield break;
+            if (petrifyTimer <= 0f)
+            {
+                // final check
+                float d = Vector2.Distance(transform.position, player.position);
+                if (d > petrifyRange || !IsPlayerFacingGordon())
+                {
+                    EndPetrifyEarly();
+                    return;
+                }
+
+                if (petrifyWarningObj) Destroy(petrifyWarningObj);
+                FreezePlayer(true);
+                petrifyPhase = PetrifyPhase.Cast;
+                petrifyTimer = petrifyCastTime; // 0.5s
+                return;
+            }
+
+            // cancel if out of range or facing wrong
+            float dist = Vector2.Distance(transform.position, player.position);
+            if (dist > petrifyRange || !IsPlayerFacingGordon())
+            {
+                EndPetrifyEarly();
+                return;
+            }
+            return;
         }
 
-        // Player còn trong tầm → THỰC HIỆN HÓA ĐÁ
-        Destroy(warn);
-        FreezePlayer(true);
-
-        // Cast time (animation)
-        yield return new WaitForSeconds(petrifyCastTime);
-
-        // Gordon chạy tới + đánh trong lúc freeze
-        float freezeTimer = petrifyFreezeTime;
-        while (freezeTimer > 0f)
+        // ---- Cast phase (0.5s animation) ----
+        if (petrifyPhase == PetrifyPhase.Cast)
         {
-            freezeTimer -= Time.deltaTime;
+            if (petrifyTimer <= 0f)
+            {
+                petrifyPhase = PetrifyPhase.FreezeAttack;
+                petrifyTimer = petrifyFreezeTime; // 4s
+                // reset hit timer so attacks start immediately (or set to interval if want delay)
+                freezeAttackTimer = 0f;
+            }
+            return;
+        }
+
+        // ---- FreezeAttack phase (ĐÁNH LIÊN TỤC 4s) ----
+        if (petrifyPhase == PetrifyPhase.FreezeAttack)
+        {
             float dist = Vector2.Distance(transform.position, player.position);
+
+            // handle hit timing separately — DO NOT modify petrifyTimer here
+            freezeAttackTimer -= Time.deltaTime;
 
             if (dist <= attackRange)
             {
                 rb.velocity = Vector2.zero;
-                HandleAttack();
+                if (freezeAttackTimer <= 0f)
+                {
+                    PerformFreezeAttack();
+                    freezeAttackTimer = freezeAttackInterval; // next hit after interval
+                }
             }
             else
             {
@@ -246,45 +239,111 @@ public class Gordon : MonoBehaviour
                 Vector2 dir = (player.position - transform.position).normalized;
                 rb.velocity = new Vector2(dir.x * moveSpeedRun, rb.velocity.y);
             }
-            yield return null;
+
+            if (petrifyTimer <= 0f)
+            {
+                FreezePlayer(false);
+                petrifyCDTimer = petrifyCooldown;
+                attackCooldown = 0f;
+                petrifyPhase = PetrifyPhase.None;
+            }
+            return;
         }
-
-        FreezePlayer(false);
-
-        // Reset CD
-        petrifyCDTimer = petrifyCooldown;
-        attackCooldown = 0f;
-        isPetrifying = false;
     }
 
-
-    void FreezePlayer(bool state)
+    void EndPetrifyEarly()
     {
-        if (playerRB == null) return;
-        if (state)
+        if (petrifyWarningObj) Destroy(petrifyWarningObj);
+        petrifyCDTimer = 0f;
+        petrifyPhase = PetrifyPhase.None;
+        petrifyTimer = 0f;
+    }
+
+    //=================================================================
+    //========================== ATTACK ==============================
+    //=================================================================
+    void StartNormalAttack()
+    {
+        if (playerIsFrozen) return;  // <=== CHẶN ĐÁNH THƯỜNG KHI PLAYER ĐANG HÓA ĐÁ
+
+        int atk = Random.Range(1, 4);
+        currentAttackAnim = "attack" + atk;
+
+        attackCooldown = timeBetweenAttacks;
+        attackPhase = AttackPhase.Playing;
+        attackTimer = GetAnimationLength(currentAttackAnim);
+
+        rb.velocity = Vector2.zero;
+        PlayAnim(currentAttackAnim);
+    }
+
+    void HandleAttack()
+    {
+        attackTimer -= Time.deltaTime;
+
+        if (attackPhase == AttackPhase.Playing)
         {
-            playerRB.velocity = Vector2.zero;
-            if (PlayerSpriteRenderer != null)
+            if (attackTimer <= 0f)
             {
-                PlayerSpriteRenderer.color = Color.gray;
+                PlayAnim("idle1");
+                attackPhase = AttackPhase.IdleDelay;
+                attackTimer = playerIsFrozen ? postAttackIdleDelay * 0.6f : postAttackIdleDelay;
             }
-            playerRB.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
+            return;
         }
-        else
+
+        if (attackPhase == AttackPhase.IdleDelay)
         {
-            if (PlayerSpriteRenderer != null)
+            if (attackTimer <= 0f)
             {
-                PlayerSpriteRenderer.color = Color.white;
+                attackPhase = AttackPhase.None;
             }
-            playerRB.constraints = RigidbodyConstraints2D.FreezeRotation;
         }
+    }
+
+    void PerformFreezeAttack()
+    {
+        int atk = Random.Range(1, 4);
+        string anim = "attack" + atk;
+        PlayAnim(anim);
+        // damage x2 here
+    }
+
+    //=================================================================
+    //========================== UTILS ===============================
+    //=================================================================
+    void FlipToPlayer()
+    {
+        if (!player) return;
+        Vector3 s = transform.localScale;
+        float abs = Mathf.Abs(s.x);
+        s.x = player.position.x > transform.position.x ? abs : -abs;
+        transform.localScale = s;
+    }
+
+    void IdleState()
+    {
+        rb.velocity = Vector2.zero;
+        idleTimer += Time.deltaTime;
+        if (idleTimer >= idleChangeTime)
+        {
+            idleTimer = 0f;
+            currentIdle = Random.value < 0.8f ? "idle1" : "idle2";
+        }
+        PlayAnim(currentIdle);
+    }
+
+    void MoveTowards(Vector2 target, float speed)
+    {
+        Vector2 dir = (target - (Vector2)transform.position).normalized;
+        rb.velocity = new Vector2(dir.x * speed, rb.velocity.y);
     }
 
     void ReturnHome()
     {
         isReturningHome = true;
-        float distHome = Vector2.Distance(transform.position, homePos);
-        if (distHome <= 0.2f)
+        float dist = Vector2.Distance(transform.position, homePos);
+        if (dist <= 0.2f)
         {
             isReturningHome = false;
             IdleState();
@@ -298,5 +357,53 @@ public class Gordon : MonoBehaviour
     {
         if (!animator.GetCurrentAnimatorStateInfo(0).IsName(anim))
             animator.Play(anim);
+    }
+
+    float GetAnimationLength(string animName)
+    {
+        switch (animName)
+        {
+            case "attack1": return 1.017f;
+            case "attack2":
+            case "attack3": return 0.517f;
+            default: return 0.6f;
+        }
+    }
+
+    void FreezePlayer(bool state)
+    {
+        if (!playerRB || !PlayerSpriteRenderer) return;
+
+        if (state)
+        {
+            originalPlayerConstraints = playerRB.constraints;
+            originalPlayerColor = PlayerSpriteRenderer.color;
+
+            playerRB.velocity = new Vector2(0f, playerRB.velocity.y);
+            playerRB.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
+
+            PlayerSpriteRenderer.color = Color.gray;
+            playerIsFrozen = true;
+
+            var pa = player.GetComponent<Animator>();
+            if (pa) pa.speed = 0f;
+        }
+        else
+        {
+            playerRB.constraints = originalPlayerConstraints;
+            PlayerSpriteRenderer.color = originalPlayerColor;
+            playerIsFrozen = false;
+
+            var pa = player.GetComponent<Animator>();
+            if (pa) pa.speed = 1f;
+        }
+    }
+
+    bool IsPlayerFacingGordon()
+    {
+        if (!player || !PlayerSpriteRenderer) return false;
+        bool pRight = player.localScale.x > 0;
+        bool gRight = transform.position.x > player.position.x;
+        return (pRight && gRight) || (!pRight && !gRight);
     }
 }
