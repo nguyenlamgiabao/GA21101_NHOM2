@@ -1,12 +1,13 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.XR;
+//using UnityEngine.XR;
 
 public class Gordon : MonoBehaviour
 {
     [Header("References")]
     public Transform player;
+    public SpriteRenderer PlayerSpriteRenderer;
     public Animator animator;
     public Rigidbody2D rb;
 
@@ -47,6 +48,7 @@ public class Gordon : MonoBehaviour
     void Start()
     {
         player = FindObjectOfType<Player>().transform;
+        PlayerSpriteRenderer = FindObjectOfType<Player>().GetComponent<SpriteRenderer>();
         playerRB = player.GetComponent<Rigidbody2D>();
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
@@ -262,10 +264,18 @@ public class Gordon : MonoBehaviour
         if (state)
         {
             playerRB.velocity = Vector2.zero;
+            if (PlayerSpriteRenderer != null)
+            {
+                PlayerSpriteRenderer.color = Color.gray;
+            }
             playerRB.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
         }
         else
         {
+            if (PlayerSpriteRenderer != null)
+            {
+                PlayerSpriteRenderer.color = Color.white;
+            }
             playerRB.constraints = RigidbodyConstraints2D.FreezeRotation;
         }
     }
