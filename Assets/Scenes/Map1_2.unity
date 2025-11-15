@@ -190,6 +190,10 @@ PrefabInstance:
       propertyPath: PosStart
       value: 1.88
       objectReference: {fileID: 0}
+    - target: {fileID: 3968234533630074929, guid: 21efbb85fd952674780ecf986e559dbb, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6527237325471190989, guid: 21efbb85fd952674780ecf986e559dbb, type: 3}
       propertyPath: m_Name
       value: Skeleton (1)
@@ -192324,6 +192328,10 @@ PrefabInstance:
     - target: {fileID: 2658835363393224014, guid: 21efbb85fd952674780ecf986e559dbb, type: 3}
       propertyPath: PosStart
       value: -1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3968234533630074929, guid: 21efbb85fd952674780ecf986e559dbb, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6527237325471190989, guid: 21efbb85fd952674780ecf986e559dbb, type: 3}
       propertyPath: m_Name

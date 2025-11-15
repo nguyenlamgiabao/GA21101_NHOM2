@@ -157,6 +157,7 @@ public class ElectricBoss : MonoBehaviour
 
         currentWarning = Instantiate(warningPrefab, transform);
         currentWarning.transform.localPosition = new Vector3(0f, 0.5f, 0f);
+        currentWarning.transform.localScale /= 3;
     }
 
     void HandleSkillCast()

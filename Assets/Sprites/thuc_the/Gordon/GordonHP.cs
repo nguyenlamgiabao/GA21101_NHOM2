@@ -15,13 +15,13 @@ public class GordonHP : MonoBehaviour
     }
     private void Update()
     {
-        testHealth();
+
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if(collision.gameObject.CompareTag("SwordBox"))
         {
-            DamageTaken = collision.GetComponent<PlayerAttack>().GetDamage();
+            DamageTaken = collision.GetComponentInParent<PlayerAttack>().GetDamage();
             TakeDamage();
         }
         if (collision.gameObject.CompareTag("fireball"))
@@ -43,13 +43,5 @@ public class GordonHP : MonoBehaviour
     {
         Destroy(gameObject, 0.5f);
         animator.Play("dead");
-    }
-    void testHealth()
-    {
-        Health -= Time.deltaTime;
-        if (Health < 0f)
-        {
-            Dead();
-        }
     }
 }

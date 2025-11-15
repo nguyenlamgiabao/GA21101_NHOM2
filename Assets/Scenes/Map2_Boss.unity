@@ -564,6 +564,7 @@ MonoBehaviour:
   effectDuration: 0.3
   spriteRenderer: {fileID: 0}
   SpawnHeight: 0.69
+  MooingSound: {fileID: 8300000, guid: ca32749998d2a914e86c1ca83cabc70c, type: 3}
 --- !u!114 &184940237
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1276,7 +1277,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.3
+      scalar: 0.4
       minScalar: 0.1
       maxCurve:
         serializedVersion: 2
@@ -6138,6 +6139,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 474298521257774388, guid: 75559a2c8e2340e458b532b48ab3cfeb, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 474298521257774388, guid: 75559a2c8e2340e458b532b48ab3cfeb, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 474298521257774388, guid: 75559a2c8e2340e458b532b48ab3cfeb, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 474298521257774388, guid: 75559a2c8e2340e458b532b48ab3cfeb, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.86
       objectReference: {fileID: 0}
@@ -7268,6 +7281,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9124446759179562684, guid: 6e746fbf5ddf80c45aa58997cdb014bd, type: 3}
+      propertyPath: AttackSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 3e8330c534cf60444993f360bf01a0e7, type: 3}
+    - target: {fileID: 9124446759179562684, guid: 6e746fbf5ddf80c45aa58997cdb014bd, type: 3}
+      propertyPath: footStepSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 9a6af7aec2fa6f74caa0bf0c759fbc0a, type: 3}
+    - target: {fileID: 9124446759179562684, guid: 6e746fbf5ddf80c45aa58997cdb014bd, type: 3}
+      propertyPath: BreathingSound
+      value: 
+      objectReference: {fileID: 8300000, guid: a236ef9e19aafc344b7e77c9433c747b, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

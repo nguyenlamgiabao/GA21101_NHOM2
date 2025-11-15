@@ -249936,6 +249936,9 @@ MonoBehaviour:
   fireBallInterval: 10
   warningSignPrefab: {fileID: 6816968694140294288, guid: 39f93bd5ad5ba6b42a7ca7d0eb04a4e6, type: 3}
   preShootDelay: 1.5
+  footStep: {fileID: 8300000, guid: 5bf32d2af214bfc449582f3c637efb19, type: 3}
+  KeoKiem: {fileID: 8300000, guid: 76262f1af3606474f827574bf4c1bfe7, type: 3}
+  DeadSound: {fileID: 8300000, guid: 508c61d41de896b4db03651a2bbaa149, type: 3}
 --- !u!50 &889443312
 Rigidbody2D:
   serializedVersion: 4
