@@ -27,7 +27,7 @@ public class FireWorm : MonoBehaviour
 
     private bool isFacingRight = true;
     private bool isAttacking = false;
-
+    public AudioClip ShootSound;
     void Start()
     {
         homePos = transform.position;
@@ -91,7 +91,6 @@ public class FireWorm : MonoBehaviour
         FlipTowardsPlayer();
 
         animator.SetBool("walk", false);
-        animator.SetBool("idle", false);
         animator.SetTrigger("attack");
 
         yield return new WaitForSeconds(0.3f); // little delay before bullet
@@ -116,7 +115,6 @@ public class FireWorm : MonoBehaviour
             Vector2 dir = (transform.position - player.position).normalized;
             rb.velocity = new Vector2(dir.x * moveSpeed, rb.velocity.y);
             animator.SetBool("walk", true);
-            animator.SetBool("idle", false);
 
             FlipByVelocity();
         }
@@ -126,7 +124,6 @@ public class FireWorm : MonoBehaviour
             Vector2 dir = (player.position - transform.position).normalized;
             rb.velocity = new Vector2(dir.x * moveSpeed, rb.velocity.y);
             animator.SetBool("walk", true);
-            animator.SetBool("idle", false);
 
             FlipByVelocity();
         }
@@ -135,7 +132,6 @@ public class FireWorm : MonoBehaviour
             // Idle và quay mặt player
             rb.velocity = new Vector2(0, rb.velocity.y);
             animator.SetBool("walk", false);
-            animator.SetBool("idle", true);
 
             FlipTowardsPlayer();
         }
@@ -145,7 +141,6 @@ public class FireWorm : MonoBehaviour
     void ChasePlayer()
     {
         animator.SetBool("walk", true);
-        animator.SetBool("idle", false);
 
         Vector2 dir = (player.position - transform.position).normalized;
         rb.velocity = new Vector2(dir.x * moveSpeed, rb.velocity.y);
@@ -161,13 +156,11 @@ public class FireWorm : MonoBehaviour
         {
             rb.velocity = new Vector2(0, rb.velocity.y);
             animator.SetBool("walk", false);
-            animator.SetBool("idle", true);
             FlipTowardsPlayer();
             return;
         }
 
         animator.SetBool("walk", true);
-        animator.SetBool("idle", false);
 
         Vector2 dir = (homePos - transform.position).normalized;
         rb.velocity = new Vector2(dir.x * moveSpeed, rb.velocity.y);
@@ -212,5 +205,9 @@ public class FireWorm : MonoBehaviour
         Vector3 s = transform.localScale;
         s.x *= -1;
         transform.localScale = s;
+    }
+    public void PlayShootSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(ShootSound, 1f);
     }
 }
