@@ -65,6 +65,10 @@ public class Gordon : MonoBehaviour
     private float attackTimer = 0f;
     private string currentAttackAnim = "";
 
+    public AudioClip HisinngSound;
+    public AudioClip[] RopingSounds;
+    public AudioClip whipSound;
+    public AudioClip[] PsstSounds;
     void Start()
     {
         player = FindObjectOfType<Player>().transform;
@@ -405,5 +409,23 @@ public class Gordon : MonoBehaviour
         bool pRight = player.localScale.x > 0;
         bool gRight = transform.position.x > player.position.x;
         return (pRight && gRight) || (!pRight && !gRight);
+    }
+    public void PlayHisingSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(HisinngSound, 1f);
+    }
+    public void PlayRopeSound()
+    {
+        int randomNumber = Random.Range(0, 2);
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(RopingSounds[randomNumber], 1f);
+    }
+    public void PlayWhipSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(whipSound, 1f);
+    }
+    public void PlayPsstSound()
+    {
+        int randomNumber = Random.Range(0, 3);
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(PsstSounds[randomNumber], 1f);
     }
 }

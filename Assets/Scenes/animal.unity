@@ -298,7 +298,16 @@ MonoBehaviour:
   moveSpeedRun: 4
   moveSpeedReturn: 6
   postAttackIdleDelay: 0.5
-  timeBetweenAttacks: 0.4
+  timeBetweenAttacks: 0.5
+  HisinngSound: {fileID: 8300000, guid: aa115d8dceaf16d449630579e233e3e9, type: 3}
+  RopingSounds:
+  - {fileID: 8300000, guid: da5643daac3b0d04e8501cf3d38b6572, type: 3}
+  - {fileID: 8300000, guid: d09f79ce8990f924a8f45498a5a86198, type: 3}
+  whipSound: {fileID: 8300000, guid: c702ebf496cedba4fbfc47b07ef9c339, type: 3}
+  PsstSounds:
+  - {fileID: 8300000, guid: 8f29d57383ef0fd44b14ad195ab0bc44, type: 3}
+  - {fileID: 8300000, guid: 7933895bd0017bf4b99da7fa76f0cb33, type: 3}
+  - {fileID: 8300000, guid: 325c1e5d97680a24dad391cafa8121eb, type: 3}
 --- !u!95 &157428677
 Animator:
   serializedVersion: 5
@@ -473,7 +482,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Health: 0
-  MaxHealth: 300
+  MaxHealth: 100
   DamageTaken: 0
 --- !u!1 &476470659
 GameObject:
@@ -672,6 +681,7 @@ GameObject:
   - component: {fileID: 826930247}
   - component: {fileID: 826930246}
   - component: {fileID: 826930251}
+  - component: {fileID: 826930252}
   m_Layer: 0
   m_Name: Gorgon3
   m_TagString: Untagged
@@ -692,7 +702,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Health: 0
-  MaxHealth: 0
+  MaxHealth: 50
   DamageTaken: 0
 --- !u!114 &826930247
 MonoBehaviour:
@@ -723,8 +733,17 @@ MonoBehaviour:
   moveSpeedWalk: 5
   moveSpeedRun: 8
   moveSpeedReturn: 1
-  postAttackIdleDelay: 0.5
-  timeBetweenAttacks: 0
+  postAttackIdleDelay: 0.3
+  timeBetweenAttacks: 0.5
+  HisinngSound: {fileID: 8300000, guid: aa115d8dceaf16d449630579e233e3e9, type: 3}
+  RopingSounds:
+  - {fileID: 8300000, guid: da5643daac3b0d04e8501cf3d38b6572, type: 3}
+  - {fileID: 8300000, guid: d09f79ce8990f924a8f45498a5a86198, type: 3}
+  whipSound: {fileID: 8300000, guid: c702ebf496cedba4fbfc47b07ef9c339, type: 3}
+  PsstSounds:
+  - {fileID: 8300000, guid: 8f29d57383ef0fd44b14ad195ab0bc44, type: 3}
+  - {fileID: 8300000, guid: 7933895bd0017bf4b99da7fa76f0cb33, type: 3}
+  - {fileID: 8300000, guid: 325c1e5d97680a24dad391cafa8121eb, type: 3}
 --- !u!95 &826930248
 Animator:
   serializedVersion: 5
@@ -841,6 +860,51 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!61 &826930252
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 826930245}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.0019394457, y: -0.2521126}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.28, y: 1.28}
+    newSize: {x: 1.28, y: 1.28}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.42281753, y: 0.7757748}
+  m_EdgeRadius: 0
 --- !u!1 &942534448
 GameObject:
   m_ObjectHideFlags: 0
@@ -1604,6 +1668,7 @@ GameObject:
   - component: {fileID: 1803762395}
   - component: {fileID: 1803762394}
   - component: {fileID: 1803762399}
+  - component: {fileID: 1803762400}
   m_Layer: 0
   m_Name: Gorgon2
   m_TagString: Untagged
@@ -1624,7 +1689,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Health: 0
-  MaxHealth: 0
+  MaxHealth: 70
   DamageTaken: 0
 --- !u!114 &1803762395
 MonoBehaviour:
@@ -1655,8 +1720,17 @@ MonoBehaviour:
   moveSpeedWalk: 3
   moveSpeedRun: 5
   moveSpeedReturn: 7
-  postAttackIdleDelay: 0.5
+  postAttackIdleDelay: 0.4
   timeBetweenAttacks: 0.5
+  HisinngSound: {fileID: 8300000, guid: aa115d8dceaf16d449630579e233e3e9, type: 3}
+  RopingSounds:
+  - {fileID: 8300000, guid: da5643daac3b0d04e8501cf3d38b6572, type: 3}
+  - {fileID: 8300000, guid: d09f79ce8990f924a8f45498a5a86198, type: 3}
+  whipSound: {fileID: 8300000, guid: c702ebf496cedba4fbfc47b07ef9c339, type: 3}
+  PsstSounds:
+  - {fileID: 8300000, guid: 8f29d57383ef0fd44b14ad195ab0bc44, type: 3}
+  - {fileID: 8300000, guid: 7933895bd0017bf4b99da7fa76f0cb33, type: 3}
+  - {fileID: 8300000, guid: 325c1e5d97680a24dad391cafa8121eb, type: 3}
 --- !u!95 &1803762396
 Animator:
   serializedVersion: 5
@@ -1773,6 +1847,51 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!61 &1803762400
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1803762393}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.09705958, y: -0.2480607}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.28, y: 1.28}
+    newSize: {x: 1.28, y: 1.28}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.4414056, y: 0.78387856}
+  m_EdgeRadius: 0
 --- !u!1 &1828218595
 GameObject:
   m_ObjectHideFlags: 0
