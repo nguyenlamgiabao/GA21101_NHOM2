@@ -36,6 +36,8 @@ public class frostGuadian : MonoBehaviour
     private bool isUsingSkill = false;
     private GameObject currentWarning;
 
+    public AudioClip PunchSound;
+    public AudioClip FootStep;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -203,5 +205,13 @@ public class frostGuadian : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, detectionRange);
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, meleeRange);
+    }
+    public void PlayPunchSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(PunchSound, 1f);
+    }
+    public void PlayFootStepSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(FootStep, 1f);
     }
 }

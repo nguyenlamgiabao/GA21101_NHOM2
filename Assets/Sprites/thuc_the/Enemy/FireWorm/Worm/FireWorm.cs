@@ -28,6 +28,8 @@ public class FireWorm : MonoBehaviour
     private bool isFacingRight = true;
     private bool isAttacking = false;
     public AudioClip ShootSound;
+
+    private bool DeadStatus;
     void Start()
     {
         homePos = transform.position;
@@ -38,6 +40,8 @@ public class FireWorm : MonoBehaviour
 
     void Update()
     {
+        DeadStatus = GetComponent<FireWornHealth>().GetDeadStatus();
+        if (DeadStatus) return;
         attackTimer -= Time.deltaTime;
 
         if (isAttacking)

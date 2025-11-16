@@ -398,7 +398,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 475ff7769adac6e4d8fab3b0eef0fe30, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  musicType: 1
+  musicType: 0
   adventureClips: []
   intenseClips:
   - {fileID: 8300000, guid: 2b0d999c268d6b54c87f900bd1a16d57, type: 3}
@@ -946,7 +946,7 @@ GameObject:
   - component: {fileID: 1509690109}
   m_Layer: 0
   m_Name: Square
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1034,8 +1034,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1894245211
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1319,13 +1319,14 @@ GameObject:
   - component: {fileID: 1927720088}
   - component: {fileID: 1927720087}
   - component: {fileID: 1927720086}
+  - component: {fileID: 1927720089}
   m_Layer: 0
   m_Name: Fire_worm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!95 &1927720083
 Animator:
   serializedVersion: 5
@@ -1512,6 +1513,20 @@ MonoBehaviour:
   fireballSpeed: 7
   maxHomeDistance: 10
   ShootSound: {fileID: 8300000, guid: e9ff61b28966dbf438029fd9a409359f, type: 3}
+--- !u!114 &1927720089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1927720082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dddc7724c1e8e184ca449c793ed74dd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Health: 30
+  DamageTaken: 0
 --- !u!1 &2020799245
 GameObject:
   m_ObjectHideFlags: 0
@@ -1754,6 +1769,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8267194653700010567, guid: f3b07167efef90d45af8301bfd82029a, type: 3}
+      propertyPath: m_SortingLayer
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 8267194653700010567, guid: f3b07167efef90d45af8301bfd82029a, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1217959351
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1773,7 +1796,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 288034670354520460, guid: 34f109c184c0e3b42b8728472bc4bd58, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 968507616390388286, guid: 34f109c184c0e3b42b8728472bc4bd58, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1814,6 +1837,14 @@ PrefabInstance:
     - target: {fileID: 968507616390388286, guid: 34f109c184c0e3b42b8728472bc4bd58, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5495312795200570338, guid: 34f109c184c0e3b42b8728472bc4bd58, type: 3}
+      propertyPath: m_SortingLayer
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 5495312795200570338, guid: 34f109c184c0e3b42b8728472bc4bd58, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1217959351
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1875,6 +1906,14 @@ PrefabInstance:
     - target: {fileID: 894632618030001144, guid: e2284a642ceaa864cbc7381a25195f1f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3207697820011863727, guid: e2284a642ceaa864cbc7381a25195f1f, type: 3}
+      propertyPath: m_SortingLayer
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 3207697820011863727, guid: e2284a642ceaa864cbc7381a25195f1f, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1217959351
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
