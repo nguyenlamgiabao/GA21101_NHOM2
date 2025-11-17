@@ -249138,6 +249138,7 @@ GameObject:
   - component: {fileID: 580115485}
   - component: {fileID: 580115484}
   - component: {fileID: 580115488}
+  - component: {fileID: 580115489}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -249298,6 +249299,18 @@ MonoBehaviour:
   m_CameraActivatedEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &580115489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 580115483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 868fe835859c03a418d09bb69816120c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &631633223
 GameObject:
   m_ObjectHideFlags: 0
@@ -249939,6 +249952,7 @@ MonoBehaviour:
   footStep: {fileID: 8300000, guid: 5bf32d2af214bfc449582f3c637efb19, type: 3}
   KeoKiem: {fileID: 8300000, guid: 76262f1af3606474f827574bf4c1bfe7, type: 3}
   DeadSound: {fileID: 8300000, guid: 508c61d41de896b4db03651a2bbaa149, type: 3}
+  ScreenShake: {fileID: 0}
 --- !u!50 &889443312
 Rigidbody2D:
   serializedVersion: 4

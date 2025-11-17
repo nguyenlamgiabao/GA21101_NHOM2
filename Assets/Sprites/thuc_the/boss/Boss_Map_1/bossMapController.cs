@@ -40,6 +40,8 @@ public class bossMapController : MonoBehaviour
     public AudioClip footStep;
     public AudioClip KeoKiem;
     public AudioClip DeadSound;
+
+    public ScreenShake ScreenShake;
     void Start()
     {
         AudioSource = GetComponent<AudioSource>();
@@ -209,5 +211,9 @@ public class bossMapController : MonoBehaviour
     public void PlayDeadSound()
     {
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound, 1f);
+    }
+    public void PlayScreenShake()
+    {
+        ScreenShake.Instance.Shake();
     }
 }
