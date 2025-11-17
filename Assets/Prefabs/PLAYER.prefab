@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 535602579124331217}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.101, y: 0.214, z: 0}
+  m_LocalPosition: {x: 0.079, y: 0.095, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -388,6 +388,7 @@ MonoBehaviour:
   dustPoint: {fileID: 1606403684117999656}
   dustPrefab_Jump: {fileID: 8090146184994117142, guid: 35da473d21cbdae488ca3b59c3fb2d73, type: 3}
   skillChoice: 0
+  ChiSoGiamKhiSpawn: 1
 --- !u!114 &1744981523743176816
 MonoBehaviour:
   m_ObjectHideFlags: 0
