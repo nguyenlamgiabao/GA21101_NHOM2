@@ -27,6 +27,9 @@ public class ConTrauLonDiChuyen : MonoBehaviour
     private bool canAttack = true;
     private bool returningHome = false;
 
+    public AudioClip footStepSound;
+    public AudioClip BreathingSound;
+    public AudioClip AttackSound;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -142,5 +145,17 @@ public class ConTrauLonDiChuyen : MonoBehaviour
 
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(startPosition, 0.3f);
+    }
+    public void PlayerFootStepSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(footStepSound, 1f);
+    }
+    public void PlayBreathingSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(BreathingSound, 1f);
+    }
+    public void PlayerAttackSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(AttackSound, 1f);
     }
 }

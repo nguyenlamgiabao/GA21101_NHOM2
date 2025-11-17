@@ -16,6 +16,10 @@ public class Trau_Nuoc_Controlleer : MonoBehaviour
     private Vector2 spawnPoint;
     private bool isReturningHome = false;
 
+    public AudioClip cackSound;
+    public AudioClip AxeVooSound;
+    public AudioClip footStepSound;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -86,5 +90,20 @@ public class Trau_Nuoc_Controlleer : MonoBehaviour
         Vector3 lo = transform.localScale;
         lo.x = face * Mathf.Abs(lo.x);
         transform.localScale = lo;
+    }
+
+    public void PlayFootStepSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(footStepSound, 1f);
+    }
+
+    public void PlayAxeVooSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(AxeVooSound, 1f);
+    }
+
+    public void PlayCackSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(cackSound, 1f);
     }
 }

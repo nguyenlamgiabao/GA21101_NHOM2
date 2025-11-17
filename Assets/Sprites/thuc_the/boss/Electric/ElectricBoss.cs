@@ -38,6 +38,9 @@ public class ElectricBoss : MonoBehaviour
     private GameObject currentWarning;
     private int nextSkill = 0; // 0 = A, 1 = B (xoay vòng)
 
+    public AudioClip SpaceSound;
+    public AudioClip AttackSound;
+    public AudioClip ElectricEnergySound;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -157,6 +160,7 @@ public class ElectricBoss : MonoBehaviour
 
         currentWarning = Instantiate(warningPrefab, transform);
         currentWarning.transform.localPosition = new Vector3(0f, 0.5f, 0f);
+        currentWarning.transform.localScale /= 3;
     }
 
     void HandleSkillCast()
@@ -198,4 +202,17 @@ public class ElectricBoss : MonoBehaviour
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, meleeRange);
     }
+    public void PlaySpaceSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(SpaceSound, 1f);
+    }
+    public void PlayAttackSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(AttackSound, 1f);
+    }
+    public void PlayElectricEnergySound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(ElectricEnergySound, 1f);
+    }
+
 }

@@ -12,4 +12,5 @@ public class ElectricNormalAttack : MonoBehaviour
             collision.GetComponent<PlayerHealth>().PlayerTakeDamage(Damage);
         }
     }
+    
 }

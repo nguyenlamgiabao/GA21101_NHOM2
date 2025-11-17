@@ -22,6 +22,8 @@ public class ConTrauHealth : MonoBehaviour
 
     private Vector3 originalScale;
 
+    public AudioClip MooingSound;
+
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -69,7 +71,7 @@ public class ConTrauHealth : MonoBehaviour
         Destroy(gameObject);
         if (ObjectToSpawn != null)
         {
-            ObjectToSpawn.transform.position = transform.position;
+            ObjectToSpawn.transform.position = transform.position + new Vector3 (0f, SpawnHeight, 0f);
             ObjectToSpawn.SetActive(true);
         }
     }
@@ -118,5 +120,9 @@ public class ConTrauHealth : MonoBehaviour
         }
 
         spriteRenderer.color = Color.white; // reset màu
+    }
+    public void PlayMooingSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(MooingSound, 1f);
     }
 }
