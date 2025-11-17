@@ -1518,8 +1518,8 @@ MonoBehaviour:
   moveSpeed: 3
   returnSpeed: 4
   detectionRange: 8
-  meleeRange: 1.2
-  stopDistance: 1
+  meleeRange: 1
+  stopDistance: 0.8
   meleeCooldown: 1.5
   skillCooldown: 6
   warningTime: 2
@@ -1607,8 +1607,8 @@ Transform:
   m_GameObject: {fileID: 2121098532}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.76, y: -0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalPosition: {x: 2.5333, y: -0.441, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 665823651}

@@ -396,7 +396,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a071ef871441b9245a64ff1d3005f9df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Player_Speed: 5
+  Player_Speed: 3
 --- !u!114 &6979982545355074143
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -457,7 +457,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Health: 100
-  maxHealth: 100
+  maxHealth: 2000
   healingTime: 0
   HealingCD: 60
   currentHealingCD: 0
@@ -476,7 +476,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d382dabc0f39294db5316e08eb9a2a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Player_Jump_Force: 6
+  Player_Jump_Force: 4
 --- !u!114 &3933331322440908468
 MonoBehaviour:
   m_ObjectHideFlags: 0
