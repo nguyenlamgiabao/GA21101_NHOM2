@@ -12,6 +12,7 @@ public class ElectricBossBar : MonoBehaviour
     private float DamageTaken;
     public Image HealthBarImage;
     private float FillAmountRising = 0f;
+    public AudioClip ElectricExplosionSound;
 
     private Animator Animator;
     private void Start()
@@ -71,5 +72,9 @@ public class ElectricBossBar : MonoBehaviour
     public bool GetDeadStatus()
     {
         return Health == 0;
+    }
+    public void PlayElectricExplosionSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(ElectricExplosionSound, 1f);
     }
 }

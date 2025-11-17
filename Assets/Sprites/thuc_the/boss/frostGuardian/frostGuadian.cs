@@ -6,7 +6,9 @@ public class frostGuadian : MonoBehaviour
 {
     [Header("References")]
     public Transform player;
-    public GameObject lightningPrefab;   // chiêu sét tại boss
+    public GameObject frostAttack;   // skill 1
+    public GameObject iceAttack;    // skill 2 
+    public GameObject iceCocoon;    // skill 3
     public GameObject warningPrefab;     // cảnh báo
     public Transform firePoint;
 
@@ -34,6 +36,8 @@ public class frostGuadian : MonoBehaviour
     private bool isUsingSkill = false;
     private GameObject currentWarning;
 
+    public AudioClip PunchSound;
+    public AudioClip FootStep;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -157,13 +161,28 @@ public class frostGuadian : MonoBehaviour
     {
         if (warningTimer > 0f) return;
 
-        // tung skill
-        GameObject frostSkill= Instantiate(lightningPrefab, firePoint.position, Quaternion.identity);
+        // RANDOM SKILL
+        int randomSkill = Random.Range(0, 3); // 0 hoặc 1
 
+        GameObject prefabToUse = (randomSkill == 0)
+            ? frostAttack    // Skill 1
+            : (randomSkill == 1) 
+            ? iceAttack : //skill 2
+            iceCocoon; // Skill 3
+
+
+        // TUNG SKILL
+        
+        GameObject frostSkill = Instantiate(prefabToUse, firePoint.position, Quaternion.identity);
+        if (randomSkill == 1 || randomSkill == 2)
+        {
+            frostSkill.transform.position = player.position + new Vector3(0f, -0.5f, 0f);
+        }
         Vector3 frostLo = frostSkill.transform.localScale;
         frostLo.x = transform.localScale.x > 0 ? Mathf.Abs(frostLo.x) * -1 : Mathf.Abs(frostLo.x) * 1;
         frostSkill.transform.localScale = frostLo;
 
+        // RESET
         skillTimer = skillCooldown;
 
         if (currentWarning) Destroy(currentWarning);
@@ -186,5 +205,13 @@ public class frostGuadian : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, detectionRange);
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, meleeRange);
+    }
+    public void PlayPunchSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(PunchSound, 1f);
+    }
+    public void PlayFootStepSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(FootStep, 1f);
     }
 }

@@ -35,6 +35,13 @@ public class bossMapController : MonoBehaviour
     public GameObject warningSignPrefab; // prefab dấu chấm than (!)
     public float preShootDelay = 1.5f; // thời gian boss dừng trước khi bắn
     private bool isPreparingShoot = false; // kiểm tra đang chuẩn bị bắn không
+
+    //sound
+    public AudioClip footStep;
+    public AudioClip KeoKiem;
+    public AudioClip DeadSound;
+
+    public ScreenShake ScreenShake;
     void Start()
     {
         AudioSource = GetComponent<AudioSource>();
@@ -184,6 +191,7 @@ public class bossMapController : MonoBehaviour
         {
             GameObject sign = Instantiate(warningSignPrefab, transform.position + new Vector3(0, 1.5f, 0), Quaternion.identity);
             sign.transform.SetParent(transform); // để nó đi theo boss
+            sign.transform.localScale *= 3;
             Destroy(sign, preShootDelay); // tự xóa sau khi hết thời gian cảnh báo
         }
 
@@ -192,5 +200,20 @@ public class bossMapController : MonoBehaviour
         ShootFireBall();
         isPreparingShoot = false;
     }
-
+    public void PlayFootSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(footStep, 1f);
+    }
+    public void PlayPullSwordSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(KeoKiem, 1f);
+    }
+    public void PlayDeadSound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound, 1f);
+    }
+    public void PlayScreenShake()
+    {
+        ScreenShake.Instance.Shake();
+    }
 }

@@ -13,6 +13,8 @@ public class SpawnParticle : MonoBehaviour
     public GameObject dustPrefab_Jump;
 
     public int skillChoice;
+
+    public float ChiSoGiamKhiSpawn = 1f;
     public void SpawnFlame()
     {
         if (FindObjectOfType<Chouse>() != null)
@@ -28,11 +30,13 @@ public class SpawnParticle : MonoBehaviour
     public void SpawnDust()
     {
         GameObject dust = Instantiate(dustPrefab_Run, dustPoint.position, Quaternion.identity);
+        dust.transform.localScale /= ChiSoGiamKhiSpawn;
         Destroy(dust, 0.6f);
     }
     public void SpawnLandingDust()
     { 
         GameObject dust = Instantiate(dustPrefab_Jump, dustPoint.position, Quaternion.identity);
+        dust.transform.localScale /= ChiSoGiamKhiSpawn;
         Destroy(dust, 0.9f);
     }
 }

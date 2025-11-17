@@ -1280,13 +1280,16 @@ MonoBehaviour:
   firePoint: {fileID: 2074455046}
   moveSpeed: 5
   returnSpeed: 7
-  detectionRange: 8
+  detectionRange: 12
   meleeRange: 1.2
   stopDistance: 0.2
   meleeCooldown: 1.5
   skillACooldown: 6
   skillBCooldown: 8
   skillWarningTime: 2
+  SpaceSound: {fileID: 8300000, guid: c184fcafb0d28a54485766d491a64acd, type: 3}
+  AttackSound: {fileID: 8300000, guid: c880dfc5d4f53444db5d61ed2bcb362a, type: 3}
+  ElectricEnergySound: {fileID: 8300000, guid: 8faecb6a69da55a47877cead2042d7ab, type: 3}
 --- !u!61 &827180010
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1319,7 +1322,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.019190095, y: -0.09339124}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -1330,7 +1333,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.8, y: 0.8}
+  m_Size: {x: 0.27035618, y: 0.2959429}
   m_EdgeRadius: 0
 --- !u!50 &827180011
 Rigidbody2D:
@@ -1372,9 +1375,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Health: 0
-  MaxHealth: 1200
+  MaxHealth: 800
   fillAmount: 0
   HealthBarImage: {fileID: 1032936212}
+  ElectricExplosionSound: {fileID: 8300000, guid: 54393df8104a19640b33bafd8328ccb3, type: 3}
 --- !u!1 &884396966
 GameObject:
   m_ObjectHideFlags: 0
@@ -2997,7 +3001,7 @@ GameObject:
   - component: {fileID: 1688531513}
   m_Layer: 0
   m_Name: Square
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
