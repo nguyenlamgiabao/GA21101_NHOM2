@@ -456,7 +456,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.031679034, y: 0.051607266}
+  m_Offset: {x: 0.0037296936, y: 0.051607266}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -467,7 +467,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.19391221, y: 0.41929826}
+  m_Size: {x: 0.26472968, y: 0.41929826}
   m_EdgeRadius: 0
 --- !u!114 &184940233
 MonoBehaviour:
@@ -516,6 +516,9 @@ MonoBehaviour:
   followRange: 10
   attackRange: 2
   moveSpeed: 1
+  cackSound: {fileID: 8300000, guid: a2f221deb44b80d49b9a6ba0aea64fe2, type: 3}
+  AxeVooSound: {fileID: 8300000, guid: 957f6339c766ef14d9a2bfe9d9a40ce8, type: 3}
+  footStepSound: {fileID: 8300000, guid: 7654438fc72978445814a9a3e19ada94, type: 3}
 --- !u!50 &184940235
 Rigidbody2D:
   serializedVersion: 4
