@@ -27,6 +27,7 @@ public class Player : MonoBehaviour
     bool isGrounded;
     bool isCrouch;
     bool isHealing;
+    bool isOneWayPlatform;
 
     // Start is called before the first frame update
     void Start()
@@ -51,6 +52,7 @@ public class Player : MonoBehaviour
         isGrounded = GetComponent<PlayerJump>().GetGroundStatus();
         isCrouch = GetComponent<PlayerCrouch>().GetCrouchStatus();
         isHealing = GetComponent<PlayerHealth>().GetHealingStatus();
+        isOneWayPlatform = GetComponent<PlayerOneWayPlatform>().GetOneWayPlatformStatus();
         if (!GetComponent<PlayerHealth>().GetDeadStatus())
         {
             PlayerMovement();
@@ -67,7 +69,7 @@ public class Player : MonoBehaviour
         if (InputX > 0 && isRight) { FLipX(); isRight = false; }
         else if (InputX < 0 && !isRight) { FLipX(); isRight = true; }
 
-        animator.SetBool("isRun", InputX != 0 && isGrounded && !isCrouch && !isHealing && !isRolling && !isClimbing);
+        animator.SetBool("isRun", InputX != 0 && (isGrounded || isOneWayPlatform) && !isCrouch && !isHealing && !isRolling && !isClimbing);
     }
     public int GetPlayerFace()
     {

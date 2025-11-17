@@ -32,7 +32,7 @@ public class PlayerJump : MonoBehaviour
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
+        if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("OneWayPlatform"))
         {
             isGrounded = true;
             animator.SetBool("isJump", false);
@@ -42,7 +42,7 @@ public class PlayerJump : MonoBehaviour
     }
     private void OnCollisionExit2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
+        if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("OneWayPlatform"))
         {
             isGrounded = false;
             animator.SetBool("isJump", true);
