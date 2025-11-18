@@ -22,6 +22,7 @@ public class ToothWalk : MonoBehaviour
     bool isDead = false;
 
     public AudioClip AttackSound;
+    public AudioClip AttackSound_2;
     public AudioClip DeadSound;
 
     public float baseLocalScale_x = 1f;
@@ -130,6 +131,10 @@ public class ToothWalk : MonoBehaviour
     public void PlayAttackSound()
     {
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(AttackSound, 1f);
+    }
+    public void PlayAttack_2Sound()
+    {
+        FindObjectOfType<Audio_Management>().Play_VFX_Sound(AttackSound_2, 1f);
     }
     public void PlayDeadSound()
     {

@@ -2423,8 +2423,24 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4096044375497495132, guid: 1637b64a8a497b04a8a9bd3ad089fac2, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4264013436499579032, guid: 1637b64a8a497b04a8a9bd3ad089fac2, type: 3}
+      propertyPath: DeadSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 54a898be439787642a4c12d58fbb86f4, type: 3}
+    - target: {fileID: 4264013436499579032, guid: 1637b64a8a497b04a8a9bd3ad089fac2, type: 3}
+      propertyPath: AttackSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 2a94506f4976af74e9aee493fe3bef63, type: 3}
+    - target: {fileID: 4264013436499579032, guid: 1637b64a8a497b04a8a9bd3ad089fac2, type: 3}
+      propertyPath: attackRange
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4264013436499579032, guid: 1637b64a8a497b04a8a9bd3ad089fac2, type: 3}
+      propertyPath: AttackSound_2
+      value: 
+      objectReference: {fileID: 8300000, guid: 1707b5b530b743e4c987cba2949a2ed3, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2537,7 +2553,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2624195255004146388, guid: b8fc7df7efd8c6e4f845c075f5564ff7, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6738593234918140499, guid: b8fc7df7efd8c6e4f845c075f5564ff7, type: 3}
       propertyPath: m_LocalPosition.x
