@@ -20,6 +20,8 @@ public class ToothWalk : MonoBehaviour
 
     bool isAttacking = false;
     bool isDead = false;
+
+    public float baseLocalScale_x = 1f;
     void Start()
     {
         homePos = transform.position;
@@ -106,11 +108,20 @@ public class ToothWalk : MonoBehaviour
 
     void Flip()
     {
+        Vector3 lo = transform.localScale;
+        
         if (player == null) return;
 
         if (player.position.x > transform.position.x)
-            transform.localScale = new Vector3(1, 1, 1);
+        {
+            lo.x = Mathf.Abs(lo.x) * 1 * baseLocalScale_x;
+            transform.localScale = lo;
+        }
         else
-            transform.localScale = new Vector3(-1, 1, 1);
+        {
+            lo.x = Mathf.Abs(lo.x) * -1 * baseLocalScale_x;
+            transform.localScale = lo;
+        }
+
     }
 }
