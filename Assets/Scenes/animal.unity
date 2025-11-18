@@ -2519,13 +2519,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2028586905398287266, guid: b8fc7df7efd8c6e4f845c075f5564ff7, type: 3}
+      propertyPath: DeadSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 54a898be439787642a4c12d58fbb86f4, type: 3}
+    - target: {fileID: 2028586905398287266, guid: b8fc7df7efd8c6e4f845c075f5564ff7, type: 3}
+      propertyPath: AttackSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 1e02de85e2644de49b194120774c2924, type: 3}
+    - target: {fileID: 2028586905398287266, guid: b8fc7df7efd8c6e4f845c075f5564ff7, type: 3}
+      propertyPath: attackRange
+      value: 0.4
+      objectReference: {fileID: 0}
     - target: {fileID: 2624195255004146388, guid: b8fc7df7efd8c6e4f845c075f5564ff7, type: 3}
       propertyPath: m_Name
       value: tooth walker
       objectReference: {fileID: 0}
     - target: {fileID: 2624195255004146388, guid: b8fc7df7efd8c6e4f845c075f5564ff7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6738593234918140499, guid: b8fc7df7efd8c6e4f845c075f5564ff7, type: 3}
       propertyPath: m_LocalPosition.x
