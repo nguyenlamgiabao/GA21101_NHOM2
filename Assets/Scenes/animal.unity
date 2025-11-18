@@ -2423,7 +2423,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4096044375497495132, guid: 1637b64a8a497b04a8a9bd3ad089fac2, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4264013436499579032, guid: 1637b64a8a497b04a8a9bd3ad089fac2, type: 3}
       propertyPath: DeadSound
@@ -2693,10 +2693,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Trash Monster
       objectReference: {fileID: 0}
-    - target: {fileID: 1037793278391944413, guid: 75ddcca44a506db4ca8301c725e21897, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5748105955786288750, guid: 75ddcca44a506db4ca8301c725e21897, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.752
@@ -2737,6 +2733,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9065268431867319224, guid: 75ddcca44a506db4ca8301c725e21897, type: 3}
+      propertyPath: DeadSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 2e4f45acb96706a42a7f8b56c6756216, type: 3}
+    - target: {fileID: 9065268431867319224, guid: 75ddcca44a506db4ca8301c725e21897, type: 3}
+      propertyPath: AttackSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 1707b5b530b743e4c987cba2949a2ed3, type: 3}
+    - target: {fileID: 9065268431867319224, guid: 75ddcca44a506db4ca8301c725e21897, type: 3}
+      propertyPath: AttackSound_2
+      value: 
+      objectReference: {fileID: 8300000, guid: 54a898be439787642a4c12d58fbb86f4, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
