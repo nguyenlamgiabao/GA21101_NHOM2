@@ -33,6 +33,7 @@ public class PlayerAttack : MonoBehaviour
     private Animator animator;
     private Rigidbody2D rb;
 
+    private bool isAttacking;
     private void Start()
     {
         animator = GetComponent<Animator>();
@@ -67,6 +68,7 @@ public class PlayerAttack : MonoBehaviour
             if (currentAttackCDTime <= 0f)
             {
                 count++;
+                isAttacking = true;
             }
             if (count > 4)
             {
@@ -109,6 +111,7 @@ public class PlayerAttack : MonoBehaviour
         {
             animator.SetBool("isIdle", true);
             count = 0;
+            isAttacking = false;
         }
     }
     void PlayerCrouchAttack()
@@ -151,5 +154,9 @@ public class PlayerAttack : MonoBehaviour
     public int GetAttackCount()
     {
         return count;
+    }
+    public bool GetAttackStatus()
+    {
+        return isAttacking;
     }
 }
