@@ -84,7 +84,7 @@ public class ToothWalk : MonoBehaviour
 
             isAttacking = true; // khóa di chuyển lại
 
-            // mở khóa sau 0.35–0.6s tùy animation
+            
             StartCoroutine(EndAttack());
         }
     }

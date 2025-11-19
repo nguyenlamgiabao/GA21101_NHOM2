@@ -4,127 +4,143 @@ using UnityEngine;
 
 public class EvilWizard : MonoBehaviour
 {
-    [Header("References")]
-    private Transform playerTransform;
+    [Header("Refs")]
+    public Transform player;
+    public Animator animator;
+    public Rigidbody2D rb;
 
-    [Header("Settings")]
-    public float DistanceToGoHome = 15f;      // ƯU TIÊN 1: Xa hơn → VỀ NHÀ NGAY
-    public float DistanceToMove = 10f;        // Đuổi theo nếu < 10
-    public float DistanceToMeleAttack = 1f;   // Đánh nếu < 1
-    public float Speed = 4f;
+    [Header("Stats")]
+    public float moveSpeed = 2.5f;
+    public float chaseRange = 8f;
+    public float stopDistance = 1f;
+    public float returnDistance = 10f;
 
-    private Vector3 homePosition;
-    private Rigidbody2D rb;
-    private Animator animator;
-    private bool isReturningHome = false;
+    [Header("Attack Settings")]
+    public float attackDuration = 0.5f;    // thời gian animation attack
+    public float attackCooldown = 1.2f;
+    private float attackTimer = 0f;
+    private float attackAnimTimer = 0f;
+    private bool isAttacking = false;
 
-    private void Start()
+    [Header("Summon")]
+    public float summonChance = 0.2f; // 20%
+    public GameObject summonPrefab;
+
+    private Vector3 homePos;
+
+    void Start()
     {
-        var player = GameObject.FindObjectOfType<Player>();
-        if (player != null)
-            playerTransform = player.transform;
-
-        homePosition = transform.position;
+        homePos = transform.position;
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        player = FindAnyObjectByType<Player>().transform;
     }
 
-    private void Update()
+    void Update()
     {
-        if (playerTransform == null) return;
+        attackTimer -= Time.deltaTime;
 
-        float distToPlayer = Vector2.Distance(transform.position, playerTransform.position);
-        float distToHome = Vector2.Distance(transform.position, homePosition);
-
-        // ƯU TIÊN CAO NHẤT: Player xa → VỀ NHÀ NGAY LẬP TỨC
-        if (distToPlayer > DistanceToGoHome)
+        if (isAttacking)
         {
-            ReturnHome(distToHome);
-            return; // NGỪNG HẾT, KHÔNG LÀM GÌ KHÁC
-        }
-
-        // Đã gần nhà và đang về → DỪNG LẠI
-        if (isReturningHome && distToHome < 0.5f)
-        {
-            ArriveHome();
+            AttackUpdate();
             return;
         }
 
-        // Đang về nhà → TIẾP TỤC VỀ (không cho player chen ngang)
-        if (isReturningHome)
+        MovementAndLogic();
+    }
+
+    // ----------------------------
+    //        ATTACK LOGIC
+    // ----------------------------
+    void StartAttack()
+    {
+        isAttacking = true;
+        attackAnimTimer = attackDuration;
+        attackTimer = attackCooldown;
+
+        // Random attack1 / attack2
+        if (Random.value < 0.5f)
+            animator.SetTrigger("Attack1");
+        else
+            animator.SetTrigger("Attack2");
+
+        rb.velocity = Vector2.zero;
+
+        // Summon prefab gan
+        if (Random.value < summonChance)
         {
-            ReturnHome(distToHome);
+            Instantiate(summonPrefab, transform.position, Quaternion.identity);
+        }
+    }
+
+    void AttackUpdate()
+    {
+        attackAnimTimer -= Time.deltaTime;
+
+        // đứng yên khi tấn công
+        rb.velocity = new Vector2(0, rb.velocity.y);
+
+        if (attackAnimTimer <= 0)
+        {
+            isAttacking = false;
+        }
+    }
+
+
+    void MovementAndLogic()
+    {
+        float distToPlayer = Vector2.Distance(transform.position, player.position);
+        float distToHome = Vector2.Distance(transform.position, homePos);
+
+        // --- Player quá xa → về nhà ---
+        if (distToPlayer > chaseRange)
+        {
+            // đủ gần home thì đứng im (không wobble qua lại)
+            if (distToHome > 0.8f)
+            {
+                MoveTowards(homePos);
+                animator.SetBool("isRun", true);
+            }
+            else
+            {
+                rb.velocity = new Vector2(0, rb.velocity.y);
+                animator.SetBool("isRun", false);
+            }
             return;
         }
 
-        // XEM XỬ LÝ PLAYER (khi player đã < 15)
-        if (distToPlayer <= DistanceToMeleAttack)
+        // --- Chase player ---
+        if (distToPlayer > stopDistance)
         {
-            MeleAttack();
-        }
-        else if (distToPlayer <= DistanceToMove)
-        {
-            MoveToPlayer();
+            MoveTowards(player.position);
+            animator.SetBool("isRun", true);
         }
         else
         {
-            StopMoving();
+            // --- Tới gần thì đứng lại ---
+            rb.velocity = new Vector2(0, rb.velocity.y);
+            animator.SetBool("isRun", false);
+
+            // --- Attack ---
+            if (attackTimer <= 0)
+            {
+                StartAttack();
+            }
         }
     }
 
-    void MoveToPlayer()
+    // ----------------------------
+    //         MOVE FUNCTION
+    // ----------------------------
+    void MoveTowards(Vector3 target)
     {
-        Vector2 direction = (playerTransform.position - transform.position).normalized;
-        rb.velocity = new Vector2(direction.x * Speed, rb.velocity.y);
-        FlipSprite(direction.x);
-    }
+        Vector2 dir = (target - transform.position).normalized;
+        rb.velocity = new Vector2(dir.x * moveSpeed, rb.velocity.y);
 
-    void MeleAttack()
-    {
-        rb.velocity = Vector2.zero;
-        int randomAttack = Random.Range(1, 3);
-        animator.SetTrigger("Attack" + randomAttack);
-    }
-
-    void ReturnHome(float distToHome)
-    {
-        isReturningHome = true;
-        Vector2 direction = (homePosition - transform.position).normalized;
-        rb.velocity = new Vector2(direction.x * Speed, rb.velocity.y);
-        FlipSprite(direction.x);
-    }
-
-    void ArriveHome()
-    {
-        isReturningHome = false;
-        rb.velocity = Vector2.zero;
-        transform.position = homePosition; // Snap về đúng vị trí
-    }
-
-    void StopMoving()
-    {
-        rb.velocity = Vector2.zero;
-    }
-
-    void FlipSprite(float directionX)
-    {
-        if (directionX != 0)
-            transform.localScale = new Vector3(Mathf.Sign(directionX), 1, 1);
-    }
-
-    // Debug Gizmos
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, DistanceToMeleAttack);
-
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, DistanceToMove);
-
-        Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(transform.position, DistanceToGoHome);
-
-        Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(homePosition, 0.5f);
+        // flip hướng nhìn
+        if (dir.x != 0)
+        {
+            transform.localScale = new Vector3(Mathf.Sign(dir.x), 1, 1);
+        }
     }
 }
