@@ -131,9 +131,9 @@ MonoBehaviour:
   aggroRange: 6
   attackRange: 0.3
   attackCooldown: 2
-  AttackSound: {fileID: 0}
-  AttackSound_2: {fileID: 0}
-  DeadSound: {fileID: 0}
+  AttackSound: {fileID: 8300000, guid: 1707b5b530b743e4c987cba2949a2ed3, type: 3}
+  AttackSound_2: {fileID: 8300000, guid: 54a898be439787642a4c12d58fbb86f4, type: 3}
+  DeadSound: {fileID: 8300000, guid: 2e4f45acb96706a42a7f8b56c6756216, type: 3}
   baseLocalScale_x: -1
 --- !u!114 &7054439912566978988
 MonoBehaviour:
@@ -164,7 +164,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDrag: 0
   m_AngularDrag: 0.05
-  m_GravityScale: 0
+  m_GravityScale: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -175,7 +175,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &6278552307653074014
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -205,7 +205,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0.016381979, y: -0.08633265}
@@ -231,7 +231,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 8567158d9b13d454db6ecbe91e7fb7c6, type: 3}
+  m_audioClip: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -241,8 +241,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 3.05
+  MinDistance: 0
+  MaxDistance: 0.01
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0

@@ -197,6 +197,8 @@ GameObject:
   - component: {fileID: 1750798856463079464}
   - component: {fileID: 2241272370205246004}
   - component: {fileID: 1382251192173981841}
+  - component: {fileID: 755650360053619538}
+  - component: {fileID: 4939272977112521237}
   m_Layer: 0
   m_Name: PLAYER
   m_TagString: Player
@@ -527,12 +529,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   wallCheck: {fileID: 1032447344395176993}
-  checkRadius: 0.1
+  checkRadius: 0.02
   wallLayer:
     serializedVersion: 2
     m_Bits: 64
   wallJumpForce: 5
   wallJumpHorizontal: 8
+  wallPushStrength: 2
+  wallCoyoteTime: 0.12
+  jumpBufferTime: 0.18
 --- !u!82 &1750798856463079464
 AudioSource:
   m_ObjectHideFlags: 0
@@ -677,6 +682,33 @@ CapsuleCollider2D:
   m_Offset: {x: 0.006714821, y: -0.09052169}
   m_Size: {x: 0.17599297, y: 0.4659655}
   m_Direction: 0
+--- !u!114 &755650360053619538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b9c45057c008614398293ffac052c8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerCollider: {fileID: 0}
+  isOneWayPlatform: 0
+--- !u!114 &4939272977112521237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebc912195ee9d8144aa581fcfa9e6f43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  checkpoint: {fileID: 0}
 --- !u!1 &8634305391281267909
 GameObject:
   m_ObjectHideFlags: 0

@@ -81,6 +81,7 @@ public class Gordon : MonoBehaviour
 
     void Update()
     {
+        Dead();
         // ----- Cooldowns -----
         petrifyCDTimer = Mathf.Max(petrifyCDTimer - Time.deltaTime, 0f);
         attackCooldown = Mathf.Max(attackCooldown - Time.deltaTime, 0f);
@@ -409,6 +410,14 @@ public class Gordon : MonoBehaviour
         bool pRight = player.localScale.x > 0;
         bool gRight = transform.position.x > player.position.x;
         return (pRight && gRight) || (!pRight && !gRight);
+    }
+
+    void Dead()
+    {
+        if (GetComponent<GordonHP>().GetGorgonHealth() <= 0f)
+        {
+            FreezePlayer(false);
+        }
     }
     public void PlayHisingSound()
     {

@@ -44,4 +44,8 @@ public class GordonHP : MonoBehaviour
         Destroy(gameObject, 0.5f);
         animator.Play("dead");
     }
+    public float GetGorgonHealth()
+    {
+        return Health;
+    }
 }

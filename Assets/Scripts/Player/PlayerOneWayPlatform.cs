@@ -52,6 +52,6 @@ public class PlayerOneWayPlatform : MonoBehaviour
     }
     public bool GetOneWayPlatformStatus()
     {
-        return isOneWayPlatform;
+        return isOneWayPlatform || currentOneWayPlatform;
     }
 }

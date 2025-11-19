@@ -8,7 +8,11 @@ public class trap_chet_ngay : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            collision.gameObject.GetComponent<PlayerHealth>().Player_Death();
+            
+            if (collision.GetComponent<PlayerCheckPoint>() != null)
+            {
+                collision.GetComponent<PlayerCheckPoint>().TeleportToCheckpoint();
+            }
         }
     }
 }
