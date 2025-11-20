@@ -365,8 +365,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 69b97b6d0299aae428c79806938fb82f, type: 3}
   - {fileID: 8300000, guid: 5cd7fe163041bd646ae7080ecf056df3, type: 3}
   - {fileID: 8300000, guid: a5f8b78814d6c66489deadb47ea15dfa, type: 3}
-  - {fileID: 8300000, guid: 175ffca5ac67e924483df88eeadf5491, type: 3}
-  - {fileID: 8300000, guid: f33920b8140e34849916f224847ae0d1, type: 3}
+  - {fileID: 8300000, guid: c448a20f86754f24abf05c9a828c8941, type: 3}
 --- !u!114 &4010787747459678368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -385,7 +384,7 @@ MonoBehaviour:
   fireBallSpeed: 10
   currentSkill2CD: 0
   skill2CD: 15
-  mapLevel: 0
+  mapLevel: -1
 --- !u!114 &8042662274751247425
 MonoBehaviour:
   m_ObjectHideFlags: 0

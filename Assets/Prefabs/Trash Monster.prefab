@@ -16,6 +16,8 @@ GameObject:
   - component: {fileID: 8811644645754307260}
   - component: {fileID: 6278552307653074014}
   - component: {fileID: 7950048036837055846}
+  - component: {fileID: 6442590081020143978}
+  - component: {fileID: 4096104834195966309}
   m_Layer: 0
   m_Name: Trash Monster
   m_TagString: Enemy
@@ -129,7 +131,7 @@ MonoBehaviour:
   animator: {fileID: 0}
   rb: {fileID: 0}
   moveSpeed: 1.5
-  aggroRange: 6
+  aggroRange: 3
   attackRange: 0.4
   attackCooldown: 2
   AttackSound: {fileID: 8300000, guid: 1707b5b530b743e4c987cba2949a2ed3, type: 3}
@@ -318,6 +320,34 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &6442590081020143978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1037793278391944413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e4eeb0cc3cedb4da1edc015c0de9bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DeadAnimatorName: Dead
+  isTouchTrap: 0
+--- !u!114 &4096104834195966309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1037793278391944413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e4eeb0cc3cedb4da1edc015c0de9bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DeadAnimatorName: Dead
+  isTouchTrap: 0
 --- !u!1 &3360820356773117447
 GameObject:
   m_ObjectHideFlags: 0

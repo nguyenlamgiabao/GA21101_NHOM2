@@ -92,6 +92,10 @@ GameObject:
   - component: {fileID: 689951602552922409}
   - component: {fileID: 2091240616549287755}
   - component: {fileID: 6472724462965585696}
+  - component: {fileID: 3119762786678056076}
+  - component: {fileID: 247020037659438547}
+  - component: {fileID: 983102238906166710}
+  - component: {fileID: 7018573082149017116}
   m_Layer: 0
   m_Name: tooth walker
   m_TagString: Enemy
@@ -298,6 +302,62 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.10421944, y: 0.40794015}
   m_EdgeRadius: 0
+--- !u!114 &3119762786678056076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2624195255004146388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e4eeb0cc3cedb4da1edc015c0de9bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DeadAnimatorName: Dead
+  isTouchTrap: 0
+--- !u!114 &247020037659438547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2624195255004146388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e4eeb0cc3cedb4da1edc015c0de9bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DeadAnimatorName: Dead
+  isTouchTrap: 0
+--- !u!114 &983102238906166710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2624195255004146388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e4eeb0cc3cedb4da1edc015c0de9bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DeadAnimatorName: Dead
+  isTouchTrap: 0
+--- !u!114 &7018573082149017116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2624195255004146388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e4eeb0cc3cedb4da1edc015c0de9bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DeadAnimatorName: Dead
+  isTouchTrap: 0
 --- !u!1 &6457398698286808512
 GameObject:
   m_ObjectHideFlags: 0

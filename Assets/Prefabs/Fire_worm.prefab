@@ -205,6 +205,8 @@ GameObject:
   - component: {fileID: 2885889855674571939}
   - component: {fileID: 8418844437674295207}
   - component: {fileID: 8319385505174726656}
+  - component: {fileID: 5566260106565254004}
+  - component: {fileID: 1065081617269232004}
   m_Layer: 0
   m_Name: Fire_worm
   m_TagString: Enemy
@@ -222,7 +224,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3.545, y: -0.986, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 386161466108209741}
@@ -320,12 +322,12 @@ MonoBehaviour:
   firePoint: {fileID: 7212303188995662269}
   animator: {fileID: 0}
   rb: {fileID: 0}
-  moveSpeed: 2
-  aggroRange: 3
-  attackRange: 2
-  attackCooldown: 2
-  fireballSpeed: 7
-  maxHomeDistance: 3.5
+  moveSpeed: 0.5
+  aggroRange: 1
+  attackRange: 1
+  attackCooldown: 1
+  fireballSpeed: 3
+  maxHomeDistance: 1.2
   ShootSound: {fileID: 8300000, guid: e9ff61b28966dbf438029fd9a409359f, type: 3}
 --- !u!50 &2885889855674571939
 Rigidbody2D:
@@ -413,3 +415,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Health: 30
   DamageTaken: 0
+--- !u!114 &5566260106565254004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9057319664835003544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e4eeb0cc3cedb4da1edc015c0de9bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DeadAnimatorName: Dead
+  isTouchTrap: 0
+--- !u!114 &1065081617269232004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9057319664835003544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e4eeb0cc3cedb4da1edc015c0de9bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DeadAnimatorName: Dead
+  isTouchTrap: 0
