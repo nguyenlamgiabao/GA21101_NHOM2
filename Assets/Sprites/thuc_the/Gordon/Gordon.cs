@@ -414,10 +414,24 @@ public class Gordon : MonoBehaviour
 
     void Dead()
     {
+        
         if (GetComponent<GordonHP>().GetGorgonHealth() <= 0f)
         {
-            FreezePlayer(false);
+            // Nếu Gorgon đang trong quá trình hóa đá → hủy
+            petrifyPhase = PetrifyPhase.None;
+            petrifyTimer = 0f;
+
+            if (petrifyWarningObj)
+                Destroy(petrifyWarningObj);
+
+            // Giải băng player nếu đang bị hóa đá
+            if (playerIsFrozen)
+            {
+                FreezePlayer(false);
+            }
+            rb.velocity = Vector2.zero;
         }
+      
     }
     public void PlayHisingSound()
     {

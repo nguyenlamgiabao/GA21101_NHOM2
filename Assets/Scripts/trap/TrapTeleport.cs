@@ -4,14 +4,15 @@ using UnityEngine;
 
 public class trap_chet_ngay : MonoBehaviour
 {
-    private void OnTriggerEnter2D(Collider2D collision)
+
+    private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            
-            if (collision.GetComponent<PlayerCheckPoint>() != null)
+
+            if (collision.gameObject.GetComponent<PlayerCheckPoint>() != null)
             {
-                collision.GetComponent<PlayerCheckPoint>().TeleportToCheckpoint();
+                collision.gameObject.GetComponent<PlayerCheckPoint>().TeleportToCheckpoint();
             }
         }
     }

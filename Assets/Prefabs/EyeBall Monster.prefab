@@ -105,10 +105,10 @@ GameObject:
   - component: {fileID: 4264013436499579032}
   - component: {fileID: 1034130316598038673}
   - component: {fileID: 7040717666165928919}
-  - component: {fileID: 4538244724645201822}
+  - component: {fileID: 7801245104395952506}
   m_Layer: 0
   m_Name: EyeBall Monster
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -219,7 +219,7 @@ MonoBehaviour:
   rb: {fileID: 0}
   moveSpeed: 1.3
   aggroRange: 2
-  attackRange: 0.5
+  attackRange: 0.4
   attackCooldown: 5
   AttackSound: {fileID: 8300000, guid: 2a94506f4976af74e9aee493fe3bef63, type: 3}
   AttackSound_2: {fileID: 8300000, guid: 1707b5b530b743e4c987cba2949a2ed3, type: 3}
@@ -266,8 +266,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!61 &4538244724645201822
-BoxCollider2D:
+--- !u!70 &7801245104395952506
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -298,16 +298,6 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.33914614, y: -0.0103340745}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.28, y: 0.48}
-    newSize: {x: 1.28, y: 0.48}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.12821865, y: 0.14367247}
-  m_EdgeRadius: 0
+  m_Offset: {x: -0.33585453, y: -0.022216797}
+  m_Size: {x: 0.125391, y: 0.125391}
+  m_Direction: 0

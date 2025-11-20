@@ -36,8 +36,8 @@ public class PlayerJump : MonoBehaviour
         {
             isGrounded = true;
             animator.SetBool("isJump", false);
-            FindObjectOfType<PlaySound>().Play_Landing_Sound();
-            FindObjectOfType<SpawnParticle>().SpawnLandingDust();
+            //FindObjectOfType<PlaySound>().Play_Landing_Sound();
+            //FindObjectOfType<SpawnParticle>().SpawnLandingDust();
         }
     }
     private void OnCollisionExit2D(Collision2D collision)
@@ -45,7 +45,7 @@ public class PlayerJump : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("OneWayPlatform"))
         {
             isGrounded = false;
-            animator.SetBool("isJump", true);
+            animator.SetBool("isJump", Input.GetKey(KeyCode.Space));
         }
     }
     public bool GetGroundStatus()

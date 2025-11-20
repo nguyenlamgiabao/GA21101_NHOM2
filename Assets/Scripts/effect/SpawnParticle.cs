@@ -34,9 +34,12 @@ public class SpawnParticle : MonoBehaviour
         Destroy(dust, 0.6f);
     }
     public void SpawnLandingDust()
-    { 
-        GameObject dust = Instantiate(dustPrefab_Jump, dustPoint.position, Quaternion.identity);
-        dust.transform.localScale /= ChiSoGiamKhiSpawn;
-        Destroy(dust, 0.9f);
+    {
+        if (GetComponent<PlayerJump>().GetGroundStatus())
+        {
+            GameObject dust = Instantiate(dustPrefab_Jump, dustPoint.position, Quaternion.identity);
+            dust.transform.localScale /= ChiSoGiamKhiSpawn;
+            Destroy(dust, 0.9f);
+        }
     }
 }
