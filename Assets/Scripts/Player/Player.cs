@@ -69,7 +69,8 @@ public class Player : MonoBehaviour
         if (InputX > 0 && isRight) { FLipX(); isRight = false; }
         else if (InputX < 0 && !isRight) { FLipX(); isRight = true; }
 
-        animator.SetBool("isRun", InputX != 0 && (isGrounded || isOneWayPlatform) && !isCrouch && !isHealing && !isRolling && !isClimbing);
+        animator.SetBool("isRun", InputX != 0  && !isCrouch && !isHealing && !isRolling && !isClimbing);
+        //&& (isGrounded || isOneWayPlatform)
     }
     public int GetPlayerFace()
     {

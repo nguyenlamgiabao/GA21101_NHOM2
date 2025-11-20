@@ -29,7 +29,10 @@ public class PlaySound : MonoBehaviour
     }
     public void Play_PlayerFootStep_Sound()
     {
-        FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_FootStep_Sound, 1f);
+        if (GetComponent<PlayerJump>().GetGroundStatus())
+        {
+            FindObjectOfType<Audio_Management>().Play_VFX_Sound(Player_FootStep_Sound, 1f);
+        }
     }
     public void PlayerAttackComboSound()
     {

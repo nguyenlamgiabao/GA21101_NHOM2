@@ -168,14 +168,14 @@ public class Gordon : MonoBehaviour
         PlayAnim("special");
 
         petrifyWarningObj = Instantiate(petrifyWarningPrefab,
-                                        transform.position + new Vector3(0f, 1f, 0f),
+                                        transform.position + new Vector3(0f, 0.25f, 0f),
                                         Quaternion.identity);
+        petrifyWarningObj.transform.localScale /= 3f;
         petrifyWarningObj.transform.SetParent(transform);
     }
 
     void HandlePetrify()
     {
-        // decrement petrifyTimer only by Time.deltaTime -> guarantees freeze time
         petrifyTimer -= Time.deltaTime;
 
         // ---- Warning phase ----
