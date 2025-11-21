@@ -37,11 +37,18 @@ public class PlaySound : MonoBehaviour
     public void PlayerAttackComboSound()
     {
         int count = FindObjectOfType<PlayerAttack>().GetAttackCount();
-        if (AttackComboSounds[count - 1] != null)
+        int index = count - 1;
+
+        if (index >= 0 && index < AttackComboSounds.Length)
         {
-            FindObjectOfType<Audio_Management>().Play_VFX_Sound(AttackComboSounds[count - 1], 1f);
+            FindObjectOfType<Audio_Management>().Play_VFX_Sound(AttackComboSounds[index], 1f);
+        }
+        else
+        {
+            Debug.LogWarning("ComboSound: index out of range = " + index);
         }
     }
+
     public void PlayerCrouchAttackSound()
     {
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(AttackComboSounds[3], 1f);
