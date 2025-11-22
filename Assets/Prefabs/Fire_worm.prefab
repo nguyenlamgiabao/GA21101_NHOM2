@@ -204,9 +204,8 @@ GameObject:
   - component: {fileID: 3434257398910185805}
   - component: {fileID: 2885889855674571939}
   - component: {fileID: 8418844437674295207}
-  - component: {fileID: 8319385505174726656}
   - component: {fileID: 5566260106565254004}
-  - component: {fileID: 1065081617269232004}
+  - component: {fileID: 3106218889081204995}
   m_Layer: 0
   m_Name: Fire_worm
   m_TagString: Enemy
@@ -401,20 +400,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.47866213, y: 0.3028046}
   m_EdgeRadius: 0
---- !u!114 &8319385505174726656
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9057319664835003544}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dddc7724c1e8e184ca449c793ed74dd6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Health: 30
-  DamageTaken: 0
 --- !u!114 &5566260106565254004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -429,7 +414,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   DeadAnimatorName: Dead
   isTouchTrap: 0
---- !u!114 &1065081617269232004
+--- !u!114 &3106218889081204995
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -438,8 +423,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 9057319664835003544}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4e4eeb0cc3cedb4da1edc015c0de9bb, type: 3}
+  m_Script: {fileID: 11500000, guid: 061950f306e573847a7158c10a6bd17c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeadAnimatorName: Dead
-  isTouchTrap: 0
+  Health: 75
+  DamageTaken: 0
+  DeadAnimatorString: Dead
+  DeadTime: 0.3

@@ -40,7 +40,7 @@ public class FireWorm : MonoBehaviour
 
     void Update()
     {
-        DeadStatus = GetComponent<FireWornHealth>().GetDeadStatus();
+        DeadStatus = GetComponent<AllEnemyHealth>().GetDeadStatus();
         if (DeadStatus) return;
         attackTimer -= Time.deltaTime;
 

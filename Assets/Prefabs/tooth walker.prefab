@@ -90,12 +90,9 @@ GameObject:
   - component: {fileID: 3466545161389090775}
   - component: {fileID: 2028586905398287266}
   - component: {fileID: 689951602552922409}
-  - component: {fileID: 2091240616549287755}
   - component: {fileID: 6472724462965585696}
   - component: {fileID: 3119762786678056076}
-  - component: {fileID: 247020037659438547}
-  - component: {fileID: 983102238906166710}
-  - component: {fileID: 7018573082149017116}
+  - component: {fileID: 2622176361549557759}
   m_Layer: 0
   m_Name: tooth walker
   m_TagString: Enemy
@@ -243,20 +240,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!114 &2091240616549287755
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2624195255004146388}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de484fd4c2643694eb4f10fd6feae676, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Health: 100
-  DamageTaken: 0
 --- !u!61 &6472724462965585696
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -316,7 +299,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   DeadAnimatorName: Dead
   isTouchTrap: 0
---- !u!114 &247020037659438547
+--- !u!114 &2622176361549557759
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -325,39 +308,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 2624195255004146388}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4e4eeb0cc3cedb4da1edc015c0de9bb, type: 3}
+  m_Script: {fileID: 11500000, guid: 061950f306e573847a7158c10a6bd17c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeadAnimatorName: Dead
-  isTouchTrap: 0
---- !u!114 &983102238906166710
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2624195255004146388}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4e4eeb0cc3cedb4da1edc015c0de9bb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  DeadAnimatorName: Dead
-  isTouchTrap: 0
---- !u!114 &7018573082149017116
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2624195255004146388}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4e4eeb0cc3cedb4da1edc015c0de9bb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  DeadAnimatorName: Dead
-  isTouchTrap: 0
+  Health: 100
+  DamageTaken: 0
+  DeadAnimatorString: Dead
+  DeadTime: 0.5
 --- !u!1 &6457398698286808512
 GameObject:
   m_ObjectHideFlags: 0

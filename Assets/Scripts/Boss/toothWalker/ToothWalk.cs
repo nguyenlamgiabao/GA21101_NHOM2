@@ -36,7 +36,7 @@ public class ToothWalk : MonoBehaviour
 
     void Update()
     {
-        isDead = GetComponent<ToothWalkerHealth>().GetDeadStatus();
+        isDead = GetComponent<AllEnemyHealth>().GetDeadStatus();
         if (isDead) return;
         attackTimer -= Time.deltaTime;
 

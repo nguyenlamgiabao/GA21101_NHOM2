@@ -103,7 +103,6 @@ GameObject:
   - component: {fileID: 5611590047574664632}
   - component: {fileID: 7747216133794093914}
   - component: {fileID: 4264013436499579032}
-  - component: {fileID: 1034130316598038673}
   - component: {fileID: 7040717666165928919}
   - component: {fileID: 7801245104395952506}
   m_Layer: 0
@@ -225,20 +224,6 @@ MonoBehaviour:
   AttackSound_2: {fileID: 8300000, guid: 1707b5b530b743e4c987cba2949a2ed3, type: 3}
   DeadSound: {fileID: 8300000, guid: 54a898be439787642a4c12d58fbb86f4, type: 3}
   baseLocalScale_x: 1
---- !u!114 &1034130316598038673
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4096044375497495132}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de484fd4c2643694eb4f10fd6feae676, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Health: 75
-  DamageTaken: 0
 --- !u!50 &7040717666165928919
 Rigidbody2D:
   serializedVersion: 4

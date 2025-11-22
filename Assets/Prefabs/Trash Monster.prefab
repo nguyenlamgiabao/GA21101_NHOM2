@@ -12,12 +12,11 @@ GameObject:
   - component: {fileID: 4681007166465983000}
   - component: {fileID: 6997608031709265085}
   - component: {fileID: 9065268431867319224}
-  - component: {fileID: 7054439912566978988}
   - component: {fileID: 8811644645754307260}
   - component: {fileID: 6278552307653074014}
   - component: {fileID: 7950048036837055846}
   - component: {fileID: 6442590081020143978}
-  - component: {fileID: 4096104834195966309}
+  - component: {fileID: 6420340216728483942}
   m_Layer: 0
   m_Name: Trash Monster
   m_TagString: Enemy
@@ -138,20 +137,6 @@ MonoBehaviour:
   AttackSound_2: {fileID: 8300000, guid: 54a898be439787642a4c12d58fbb86f4, type: 3}
   DeadSound: {fileID: 8300000, guid: 2e4f45acb96706a42a7f8b56c6756216, type: 3}
   baseLocalScale_x: -1
---- !u!114 &7054439912566978988
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1037793278391944413}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de484fd4c2643694eb4f10fd6feae676, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Health: 125
-  DamageTaken: 0
 --- !u!50 &8811644645754307260
 Rigidbody2D:
   serializedVersion: 4
@@ -334,7 +319,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   DeadAnimatorName: Dead
   isTouchTrap: 0
---- !u!114 &4096104834195966309
+--- !u!114 &6420340216728483942
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -343,11 +328,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1037793278391944413}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4e4eeb0cc3cedb4da1edc015c0de9bb, type: 3}
+  m_Script: {fileID: 11500000, guid: 061950f306e573847a7158c10a6bd17c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeadAnimatorName: Dead
-  isTouchTrap: 0
+  Health: 100
+  DamageTaken: 0
+  DeadAnimatorString: Dead
+  DeadTime: 0.5
 --- !u!1 &3360820356773117447
 GameObject:
   m_ObjectHideFlags: 0

@@ -533,10 +533,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 581862131}
     m_Modifications:
-    - target: {fileID: 689951602552922409, guid: b8fc7df7efd8c6e4f845c075f5564ff7, type: 3}
-      propertyPath: m_Material
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 2624195255004146388, guid: b8fc7df7efd8c6e4f845c075f5564ff7, type: 3}
       propertyPath: m_Name
       value: tooth walker
@@ -13261,14 +13257,6 @@ PrefabInstance:
       value: Gordon1
       objectReference: {fileID: 0}
     - target: {fileID: 894632618030001144, guid: e2284a642ceaa864cbc7381a25195f1f, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 894632618030001144, guid: e2284a642ceaa864cbc7381a25195f1f, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 894632618030001144, guid: e2284a642ceaa864cbc7381a25195f1f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.621
       objectReference: {fileID: 0}
@@ -13307,18 +13295,6 @@ PrefabInstance:
     - target: {fileID: 894632618030001144, guid: e2284a642ceaa864cbc7381a25195f1f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2566221271528008401, guid: e2284a642ceaa864cbc7381a25195f1f, type: 3}
-      propertyPath: m_Material
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 7746288457099987041, guid: e2284a642ceaa864cbc7381a25195f1f, type: 3}
-      propertyPath: m_Size.y
-      value: 0.09483051
-      objectReference: {fileID: 0}
-    - target: {fileID: 7746288457099987041, guid: e2284a642ceaa864cbc7381a25195f1f, type: 3}
-      propertyPath: m_Offset.y
-      value: -0.58975554
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -70430,10 +70406,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8811644645754307260, guid: 75ddcca44a506db4ca8301c725e21897, type: 3}
-      propertyPath: m_Material
-      value: 
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -70613,7 +70585,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1601762414
 RectTransform:
   m_ObjectHideFlags: 0
@@ -281083,10 +281055,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2885889855674571939, guid: 141cf9aeaf358e64c824e656d36b5f89, type: 3}
-      propertyPath: m_Material
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 9057319664835003544, guid: 141cf9aeaf358e64c824e656d36b5f89, type: 3}
       propertyPath: m_Name
       value: Fire_worm
@@ -308542,18 +308510,6 @@ PrefabInstance:
     - target: {fileID: 1982375901070027791, guid: 21efbb85fd952674780ecf986e559dbb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2658835363393224014, guid: 21efbb85fd952674780ecf986e559dbb, type: 3}
-      propertyPath: PosEnd
-      value: 44.66
-      objectReference: {fileID: 0}
-    - target: {fileID: 2658835363393224014, guid: 21efbb85fd952674780ecf986e559dbb, type: 3}
-      propertyPath: PosStart
-      value: 43.29223
-      objectReference: {fileID: 0}
-    - target: {fileID: 3968234533630074929, guid: 21efbb85fd952674780ecf986e559dbb, type: 3}
-      propertyPath: m_Material
-      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6527237325471190989, guid: 21efbb85fd952674780ecf986e559dbb, type: 3}
       propertyPath: m_Name

@@ -2,14 +2,19 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FireWornHealth : MonoBehaviour
+public class AllEnemyHealth : MonoBehaviour
 {
     public float Health;
     public float DamageTaken;
     private Animator animator;
-    private bool isDead = false;
+    private Rigidbody2D rb;
+
+    public string DeadAnimatorString = "Dead";
+    public float DeadTime;
+
     private void Start()
     {
+        rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
     }
     private void OnTriggerEnter2D(Collider2D collision)
@@ -25,25 +30,22 @@ public class FireWornHealth : MonoBehaviour
             TakeDamage();
         }
     }
-    public void TakeDamage()
+    void TakeDamage()
     {
         Health -= DamageTaken;
-        if (Health < 0f )
+        if (Health <= 0f)
         {
             Dead();
         }
     }
-    public void Dead()
+    void Dead()
     {
-        isDead = true;
-        Destroy(gameObject, 0.3f);
-        if (!isDead)
-        {
-            animator.Play("dead");
-        }
+        rb.velocity = Vector2.zero;
+        Destroy(gameObject, DeadTime);
+        animator.SetTrigger(DeadAnimatorString);
     }
     public bool GetDeadStatus()
     {
-        return isDead;
+        return Health <= 0f;
     }
 }

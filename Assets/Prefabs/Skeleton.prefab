@@ -263,8 +263,8 @@ GameObject:
   - component: {fileID: 1209440451832048843}
   - component: {fileID: 8924066617007355116}
   - component: {fileID: 2658835363393224014}
-  - component: {fileID: 3396435101666867779}
   - component: {fileID: 6807736498935175270}
+  - component: {fileID: 4868135196678383637}
   m_Layer: 0
   m_Name: Skeleton
   m_TagString: Enemy
@@ -448,24 +448,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Speed: 1
-  PosStart: 32.897
-  PosEnd: 34.369
+  PosStart: 43.29223
+  PosEnd: 44.66
   distanceToDetect: 8
   distanceToAttack: 0.5
   distanceToGoHome: 3
---- !u!114 &3396435101666867779
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6527237325471190989}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d50e92389afaf1b45a8c3c2b200ae765, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Health: 100
 --- !u!114 &6807736498935175270
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -480,3 +467,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   DeadAnimatorName: Dead
   isTouchTrap: 0
+--- !u!114 &4868135196678383637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6527237325471190989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 061950f306e573847a7158c10a6bd17c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Health: 100
+  DamageTaken: 0
+  DeadAnimatorString: Dead
+  DeadTime: 0.5

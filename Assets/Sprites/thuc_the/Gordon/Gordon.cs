@@ -415,7 +415,7 @@ public class Gordon : MonoBehaviour
     void Dead()
     {
         
-        if (GetComponent<GordonHP>().GetGorgonHealth() <= 0f)
+        if (GetComponent<AllEnemyHealth>().GetDeadStatus())
         {
             // Nếu Gorgon đang trong quá trình hóa đá → hủy
             petrifyPhase = PetrifyPhase.None;

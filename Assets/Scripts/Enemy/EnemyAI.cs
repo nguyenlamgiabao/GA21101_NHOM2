@@ -35,7 +35,7 @@ public class EnemyAI : MonoBehaviour
     void Update()
     {
         // Kiểm tra khoảng cách với player (nếu đang có)
-        if (PlayerTransform != null)
+        if (PlayerTransform != null && !GetComponent<AllEnemyHealth>().GetDeadStatus())
         {
             float distance = Vector2.Distance(transform.position, PlayerTransform.position);
             SeePlayer = distance < distanceToDetect;
