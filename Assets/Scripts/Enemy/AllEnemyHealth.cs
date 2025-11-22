@@ -12,6 +12,8 @@ public class AllEnemyHealth : MonoBehaviour
     public string DeadAnimatorString = "Dead";
     public float DeadTime;
 
+    public int Award;
+    private int isDeadHappen = 0;
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -42,7 +44,12 @@ public class AllEnemyHealth : MonoBehaviour
     {
         rb.velocity = Vector2.zero;
         Destroy(gameObject, DeadTime);
-        animator.SetTrigger(DeadAnimatorString);
+        if (isDeadHappen == 0)
+        {
+            isDeadHappen ++;
+            animator.SetTrigger(DeadAnimatorString);
+            GetComponent<SpawnCoin>().SpawnCoins(transform.position, Award);
+        }
     }
     public bool GetDeadStatus()
     {
