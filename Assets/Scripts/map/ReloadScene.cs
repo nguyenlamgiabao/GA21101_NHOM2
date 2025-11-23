@@ -1,13 +1,19 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class ReloadScene : MonoBehaviour
 {
-    public void Reload()
+    public void OnClickPlayAgain()
     {
-        Scene current = SceneManager.GetActiveScene();
-        SceneManager.LoadScene(current.buildIndex);
+        // Reset máu
+        FindObjectOfType<PlayerHealth>().OnPlayerReTry();
+
+        // Reset coin của màn hiện tại
+        CoinUIManager.instance.OnPlayerRetry();
+
+        // Load lại scene hiện tại
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

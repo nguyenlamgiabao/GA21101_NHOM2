@@ -206,6 +206,7 @@ GameObject:
   - component: {fileID: 8418844437674295207}
   - component: {fileID: 5566260106565254004}
   - component: {fileID: 3106218889081204995}
+  - component: {fileID: 39715109641434804}
   m_Layer: 0
   m_Name: Fire_worm
   m_TagString: Enemy
@@ -430,3 +431,17 @@ MonoBehaviour:
   DamageTaken: 0
   DeadAnimatorString: Dead
   DeadTime: 0.3
+  Award: 5
+--- !u!114 &39715109641434804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9057319664835003544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 819392c7c04ee134ea6f4a0aeec0a005, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coinPrefab: {fileID: 6378394776213595731, guid: 710cbc6acaab2864f9d4207f3be50bef, type: 3}

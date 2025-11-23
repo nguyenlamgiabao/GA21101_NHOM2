@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -27,9 +27,21 @@ public class PlayerHealth : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        Health = maxHealth;
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+
+        // Nếu chưa lưu máu => set full
+        if (GameData.CurrentHealth < 0)
+        {
+            Health = maxHealth;
+            GameData.CurrentHealth = maxHealth;
+        }
+        else
+        {
+            Health = GameData.CurrentHealth;
+        }
+
+        GetComponent<PlayerHPBar>().SetAmountFill(Health, maxHealth);
     }
 
     // Update is called once per frame
@@ -111,5 +123,24 @@ public class PlayerHealth : MonoBehaviour
     public float GetHealth()
     {
         return Health;
+    }
+    public void SetGameDataHealth()
+    {
+        GameData.CurrentHealth = Health;
+    }
+    public void OnPlayerReTry()
+    {
+        Health = maxHealth;
+        GameData.CurrentHealth = maxHealth;
+
+        GetComponent<PlayerHPBar>().SetAmountFill(Health, maxHealth);
+    }
+    public void OnLevelComplete()
+    {
+        GameData.CurrentHealth = Health;
+    }
+    public float GetGameDataHealth()
+    {
+        return GameData.CurrentHealth;
     }
 }

@@ -48,7 +48,8 @@ public class AllEnemyHealth : MonoBehaviour
         {
             isDeadHappen ++;
             animator.SetTrigger(DeadAnimatorString);
-            GetComponent<SpawnCoin>().SpawnCoins(transform.position, Award);
+            int ramdomBetweenAward = Random.Range(Award / Award, Award * Award);
+            GetComponent<SpawnCoin>().SpawnCoins(transform.position, ramdomBetweenAward);
         }
     }
     public bool GetDeadStatus()

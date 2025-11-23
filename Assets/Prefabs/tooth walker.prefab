@@ -93,6 +93,7 @@ GameObject:
   - component: {fileID: 6472724462965585696}
   - component: {fileID: 3119762786678056076}
   - component: {fileID: 2622176361549557759}
+  - component: {fileID: 5243478179372487496}
   m_Layer: 0
   m_Name: tooth walker
   m_TagString: Enemy
@@ -315,6 +316,20 @@ MonoBehaviour:
   DamageTaken: 0
   DeadAnimatorString: Dead
   DeadTime: 0.5
+  Award: 5
+--- !u!114 &5243478179372487496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2624195255004146388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 819392c7c04ee134ea6f4a0aeec0a005, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coinPrefab: {fileID: 6378394776213595731, guid: 710cbc6acaab2864f9d4207f3be50bef, type: 3}
 --- !u!1 &6457398698286808512
 GameObject:
   m_ObjectHideFlags: 0

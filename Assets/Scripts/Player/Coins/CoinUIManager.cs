@@ -10,17 +10,28 @@ public class CoinUIManager : MonoBehaviour
     public RectTransform coinUIPosition;
     public TextMeshProUGUI coinText;
 
-    private int currentCoins;
-
-    private int pendingValue; // tổng giá trị cần cộng
+    private int currentCoins = 0;
+    private int pendingValue = 0;
     private bool animating = false;
 
-    void Awake() => instance = this;
+    void Awake()
+    {
+        instance = this;
+    }
 
+    void Start()
+    {
+        // Update UI ngay khi scene load
+        coinText.text = GetTotal().ToString();
+    }
+
+    // Nhận coin (value do coin bay vào truyền vào)
     public void AddCoinValue(int value)
     {
         pendingValue += value;
-        if (!animating) StartCoroutine(AnimateCoins());
+
+        if (!animating)
+            StartCoroutine(AnimateCoins());
     }
 
     IEnumerator AnimateCoins()
@@ -32,7 +43,9 @@ public class CoinUIManager : MonoBehaviour
             pendingValue--;
             currentCoins++;
 
-            coinText.text = currentCoins.ToString();
+            // Cập nhật UI theo tổng tiền thực tế
+            coinText.text = GetTotal().ToString();
+
             yield return new WaitForSeconds(0.02f);
         }
 
@@ -41,7 +54,33 @@ public class CoinUIManager : MonoBehaviour
 
     public void NotifyCoinArrived()
     {
-        // khi coin animation đến UI thì gọi cộng (1 lần thôi)
-        // nhưng actual value đã đặt sẵn → không cộng ở đây
+
+    }
+
+    public int GetCurrentCoin()
+    {
+        return currentCoins;
+    }
+
+    // Qua màn → cộng currentCoins vào prevCoins
+    public void OnLevelComplete()
+    {
+        GameData.prevCoins += currentCoins;
+        currentCoins = 0;
+
+        coinText.text = GetTotal().ToString();
+    }
+
+    // Retry → chỉ reset coin của màn hiện tại
+    public void OnPlayerRetry()
+    {
+        currentCoins = 0;
+
+        coinText.text = GetTotal().ToString();
+    }
+
+    public int GetTotal()
+    {
+        return GameData.prevCoins + currentCoins;
     }
 }

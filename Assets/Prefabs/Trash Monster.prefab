@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 7950048036837055846}
   - component: {fileID: 6442590081020143978}
   - component: {fileID: 6420340216728483942}
+  - component: {fileID: 1001627299197068420}
   m_Layer: 0
   m_Name: Trash Monster
   m_TagString: Enemy
@@ -335,6 +336,20 @@ MonoBehaviour:
   DamageTaken: 0
   DeadAnimatorString: Dead
   DeadTime: 0.5
+  Award: 5
+--- !u!114 &1001627299197068420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1037793278391944413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 819392c7c04ee134ea6f4a0aeec0a005, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coinPrefab: {fileID: 6378394776213595731, guid: 710cbc6acaab2864f9d4207f3be50bef, type: 3}
 --- !u!1 &3360820356773117447
 GameObject:
   m_ObjectHideFlags: 0
