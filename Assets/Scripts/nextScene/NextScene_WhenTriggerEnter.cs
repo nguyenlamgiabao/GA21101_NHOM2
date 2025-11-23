@@ -21,7 +21,10 @@ public class NextScene_WhenTriggerEnter : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
+            CoinUIManager.instance.OnLevelComplete();
+            FindObjectOfType<PlayerHealth>().OnLevelComplete();
             SceneManager.LoadScene(SceneName);
+
         }
     }
 }

@@ -7,7 +7,7 @@ public class bossMap1_Health : MonoBehaviour
 {
     public float bossMap1Health = 600f;
     public GameObject ObjectToSpawnWhenDead;
-    private bool isDead;
+    private bool isDead = false;
     private int deadTime = 0;
     Animator animator;
 
@@ -55,13 +55,14 @@ public class bossMap1_Health : MonoBehaviour
     }
     void Dead()
     {
-        if (bossMap1Health <= 0f)
+        if (bossMap1Health <= 0f && !isDead)
         {
+            isDead = true;
             if (ObjectToSpawnWhenDead != null) 
             {
                 ObjectToSpawnWhenDead.SetActive(true);
             }
-            isDead = true;
+            SpawnCoins();
             animator.SetBool("dead", true);
             Destroy(gameObject, 1.01f);
         }
@@ -81,5 +82,9 @@ public class bossMap1_Health : MonoBehaviour
     public bool GetDeadStatus()
     {
         return isDead;
+    }
+    public void SpawnCoins()
+    {
+        GetComponent<SpawnCoin>().SpawnCoins(transform.position, 100);
     }
 }
