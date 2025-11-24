@@ -55,6 +55,7 @@ public class StatPlayer : MonoBehaviour
     public void SetArmorAmount(float ArmorAmount)
     {
         this.ArmorAmount += ArmorAmount;
+
     }
 
 }

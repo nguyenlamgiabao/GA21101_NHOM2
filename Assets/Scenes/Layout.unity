@@ -387,6 +387,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PLAYER
       objectReference: {fileID: 0}
+    - target: {fileID: 8631072441888574424, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: PlayerDefence
+      value: 10
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -760,9 +764,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 401680396}
     - target: {fileID: 5470775933205815660, guid: 5b9d7703951f64748a8c19e7260db8a0, type: 3}
+      propertyPath: ArmorAmount
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5470775933205815660, guid: 5b9d7703951f64748a8c19e7260db8a0, type: 3}
       propertyPath: DefenceText
       value: 
       objectReference: {fileID: 1828537484}
+    - target: {fileID: 5470775933205815660, guid: 5b9d7703951f64748a8c19e7260db8a0, type: 3}
+      propertyPath: WeaponDamage
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7077856711067365217, guid: 5b9d7703951f64748a8c19e7260db8a0, type: 3}
       propertyPath: inventoryPanel
       value: 

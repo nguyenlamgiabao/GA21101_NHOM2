@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 
 public class PlayerDenfence : MonoBehaviour
@@ -8,16 +9,16 @@ public class PlayerDenfence : MonoBehaviour
 
     public float TiLeGiuaDefenceVaDefencePercent = 0.5f;
 
-    public void SetPlayerDefence(float Percent)
+    public void SetPlayerDefence(float Amount)
     {
-        PlayerDefence = Percent;
+        PlayerDefence = Amount;
     }
     public float GetPlayerDefence()
     {
-        return PlayerDefence;
+        return PlayerDefence + FindAnyObjectByType<StatPlayer>().GetArmorAmount();
     }
     public float GetPlayerDefencePerCent()
     {
-        return PlayerDefence * TiLeGiuaDefenceVaDefencePercent;
+        return GetPlayerDefence() * TiLeGiuaDefenceVaDefencePercent;
     }
 }

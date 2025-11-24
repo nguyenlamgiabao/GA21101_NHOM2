@@ -54,7 +54,9 @@ public class PlayerHealth : MonoBehaviour
     {
         
         if (isDead) { return; }
-        Health -= EnemyDamage - GetComponent<PlayerDenfence>().GetPlayerDefencePerCent() * EnemyDamage / 100f;
+        float DefensePercent = GetComponent<PlayerDenfence>().GetPlayerDefencePerCent();
+        float Defense = DefensePercent > 100 ? 100 : DefensePercent;
+        Health -= EnemyDamage -  Defense * EnemyDamage / 100f;
         GetComponent<PlayerHPBar>().SetAmountFill(Health, maxHealth);
         animator.SetTrigger("Hurt");
         if (Health <= 0)
