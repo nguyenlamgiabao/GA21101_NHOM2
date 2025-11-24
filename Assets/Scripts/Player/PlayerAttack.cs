@@ -12,7 +12,7 @@ public class PlayerAttack : MonoBehaviour
     public float Attack2_Damage = 12f;
     public float Attack3_Damage = 15f;
     public float Attack4_Damage = 20f;
-    private float crouch_Attack_Damage = 15f;
+    private float crouch_Attack_Damage = 25f;
     [SerializeField] int count = 0;
     [SerializeField] float timeBetweenAttack = 0.1f;
     [SerializeField] float currentTimeBetweenAttack;
@@ -146,6 +146,12 @@ public class PlayerAttack : MonoBehaviour
         float currentDamageBuff = FindObjectOfType<Chouse>().GetDamageBuff();
         float Damage_Blessing_Root = GetComponent<PlayerPraying>().GetBelssingDamage();
         return Attack_Damage * Damage_Blessing_Root * currentDamageBuff;
+    }
+    public float GetAttack1Damage()
+    {
+        float currentDamageBuff = FindObjectOfType<Chouse>().GetDamageBuff();
+        float Damage_Blessing_Root = GetComponent<PlayerPraying>().GetBelssingDamage();
+        return Attack1_Damage * Damage_Blessing_Root * currentDamageBuff;
     }
     public bool GetJumpAttackStatus()
     { 

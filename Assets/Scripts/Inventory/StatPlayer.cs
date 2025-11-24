@@ -4,11 +4,7 @@ using TMPro;
 
 
 public class StatPlayer : MonoBehaviour
-{
-    private PlayerHealth playerHealth;
-    //private PlayerDenfence playerDenfence;
-    private PlayerAttack playerAttack;
-
+{ 
     [Header("UI")]
     [SerializeField] public TextMeshProUGUI healthText;
     [SerializeField] public TextMeshProUGUI DefenceText;
@@ -28,7 +24,7 @@ public class StatPlayer : MonoBehaviour
     {
         // luôn cập nhật UI (hoặc bạn có thể gọi khi TakeDamage)
         UpdateHealthUI();
-        // UpdateDefenceUI();
+        UpdateDefenceUI();
         UpdateAttackUI();
     }
 
@@ -36,13 +32,13 @@ public class StatPlayer : MonoBehaviour
     {
         healthText.text = "" + FindObjectOfType<PlayerHealth>().GetHealth().ToString("F0");
     }
-    // public void UpdateDefenceUI() 
-    // {
-    //     DefenceText.text = "" + FindObjectOfType<PlayerDenfence>().GetHealth().ToString("F0");
-    // }
+    public void UpdateDefenceUI()
+    {
+        DefenceText.text = "" + FindObjectOfType<PlayerDenfence>().GetPlayerDefence().ToString("F0");
+    }
     public void UpdateAttackUI()
     {
-        //   DamageText.text = "" + FindObjectOfType<PlayerAttack>().GetHealth().ToString("F0");
+        DamageText.text = "" + FindObjectOfType<PlayerAttack>().GetAttack1Damage().ToString("F0");
     }
 
     public float GetStatDamageBonus()
