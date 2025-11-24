@@ -420,10 +420,10 @@ MonoBehaviour:
   Crouch_Attack_CD: 2
   currentAttackCDTime: 0
   Attack_Damage: 10
-  Attack1_Damage: 10
-  Attack2_Damage: 12
-  Attack3_Damage: 15
-  Attack4_Damage: 20
+  Attack1_Damage: 15
+  Attack2_Damage: 25
+  Attack3_Damage: 20
+  Attack4_Damage: 30
   count: 0
   timeBetweenAttack: 0.5
   currentTimeBetweenAttack: 0
@@ -727,7 +727,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9823d9110f2d5f94ab739231d5416689, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PlayerDefencePercent: 0
+  PlayerDefence: 10
+  TiLeGiuaDefenceVaDefencePercent: 0.5
 --- !u!1 &8634305391281267909
 GameObject:
   m_ObjectHideFlags: 0
