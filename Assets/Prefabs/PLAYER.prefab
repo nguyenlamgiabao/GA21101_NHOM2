@@ -384,7 +384,13 @@ MonoBehaviour:
   fireBallSpeed: 10
   currentSkill2CD: 0
   skill2CD: 15
-  mapLevel: -1
+  skill3Active: 0
+  skill3Duration: 5
+  skill3Timer: 0
+  skill3Cooldown: 30
+  skill3CDTimer: 0
+  skill3Prefab: {fileID: 0}
+  mapLevel: 0
 --- !u!114 &8042662274751247425
 MonoBehaviour:
   m_ObjectHideFlags: 0

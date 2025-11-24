@@ -15,6 +15,17 @@ public class Chouse : MonoBehaviour
     public float currentSkill2CD;
     public float skill2CD;
 
+
+    // Skill 3
+    [Header("Skill 3")]
+    public bool skill3Active = false;       // đang bật chiêu
+    public float skill3Duration = 5f;       // tồn tại 5 giây
+    public float skill3Timer = 0f;
+
+    public float skill3Cooldown = 30f;      // CD 30s
+    public float skill3CDTimer = 0f;
+
+    public GameObject skill3Prefab;
     public int mapLevel;
     private void Update()
     {
@@ -37,6 +48,10 @@ public class Chouse : MonoBehaviour
         if (mapLevel == 0 || mapLevel >= 2)
         {
             skill2();
+        }
+        if (mapLevel == 0 || mapLevel >= 3)
+        {
+            skill3();
         }
     }
     public void skill1()
@@ -88,4 +103,58 @@ public class Chouse : MonoBehaviour
         
     }
 
+    void skill3()
+    {
+        // Cooldown
+        if (skill3CDTimer > 0f)
+        {
+            skill3CDTimer -= Time.deltaTime;
+        }
+
+        // Ấn phím 3 để bật chiêu
+        if (Input.GetKeyDown(KeyCode.Alpha3) && !skill3Active && skill3CDTimer <= 0f)
+        {
+            skill3Active = true;
+            skill3Timer = skill3Duration;   // reset 5s
+        }
+
+        // Nếu đang bật chiêu → đếm thời gian
+        if (skill3Active)
+        {
+            skill3Timer -= Time.deltaTime;
+
+            // Hết 5 giây → tắt + bắt cooldown
+            if (skill3Timer <= 0f)
+            {
+                skill3Active = false;
+                skill3CDTimer = skill3Cooldown;   // CD = 30
+            }
+        }
+    }
+
+
+    public void Skill3_Spawn_ByAnimEvent()
+    {
+        if (!skill3Active) return;  // chỉ spawn khi chiêu đang bật
+
+        if (skill3Prefab == null || firePoint == null) return;
+
+        // bắn prefab theo hướng mặt player
+        int dir = FindAnyObjectByType<Player>().GetPlayerFace();
+
+        GameObject obj = Instantiate(skill3Prefab, firePoint.position, Quaternion.identity);
+
+        Rigidbody2D rb = obj.GetComponent<Rigidbody2D>();
+        if (rb == null) rb = obj.AddComponent<Rigidbody2D>();
+
+        rb.gravityScale = 0f;
+        rb.velocity = new Vector2(dir * 10f, 0); // chỉnh tốc độ tuỳ bạn
+
+        // lật object theo hướng
+        obj.transform.localScale = new Vector3(
+            Mathf.Abs(obj.transform.localScale.x) * dir,
+            obj.transform.localScale.y,
+            obj.transform.localScale.z
+        );
+    }
 }
