@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2440277527348658599}
   - component: {fileID: 7077856711067365217}
+  - component: {fileID: 5470775933205815660}
   m_Layer: 0
   m_Name: GameController
   m_TagString: Untagged
@@ -50,3 +51,15 @@ MonoBehaviour:
   itemPriefabs:
   - {fileID: 791251722841799228, guid: eda6670cf86f1af4e82f86425a137d9c, type: 3}
   - {fileID: 791251722841799228, guid: ceafca7aacdaa03429df674f0b90bb0b, type: 3}
+--- !u!114 &5470775933205815660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9065659483760558920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d6cfd4c2956091438d1197355259cc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
