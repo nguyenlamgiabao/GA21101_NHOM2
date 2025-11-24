@@ -11,9 +11,8 @@ public class StatPlayer : MonoBehaviour
     [SerializeField] public TextMeshProUGUI DamageText;
 
     [Header("Base Stats")]
-    public float Strength = 10f;
-    public float WeaponDamage = 3f;
-    public float DamageMultiplier = 1f;
+    public float WeaponDamage;
+    public float ArmorAmount;
 
     void Start()
     {
@@ -41,14 +40,21 @@ public class StatPlayer : MonoBehaviour
         DamageText.text = "" + FindObjectOfType<PlayerAttack>().GetAttack1Damage().ToString("F0");
     }
 
-    public float GetStatDamageBonus()
+    public float GetDamageWeapon()
     {
-        float statBonus = Strength * 0.5f;
-        return statBonus + WeaponDamage;
+        return WeaponDamage;
+    }
+    public float GetArmorAmount()
+    {
+        return ArmorAmount;
+    }
+    public void SetWeaponDamage(float WeaponDamage)
+    {
+        this.WeaponDamage += WeaponDamage;
+    }
+    public void SetArmorAmount(float ArmorAmount)
+    {
+        this.ArmorAmount += ArmorAmount;
     }
 
-    public float FinalDamage(float baseDamage)
-    {
-        return (baseDamage + GetStatDamageBonus()) * DamageMultiplier;
-    }
 }
