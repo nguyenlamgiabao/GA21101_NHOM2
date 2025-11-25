@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class UseInventory : MonoBehaviour
 {
+
     public GameObject CanvasInventory;
     private bool isOpen = false;
     void Start()
@@ -17,8 +18,40 @@ public class UseInventory : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.I))
         {
-            isOpen = !isOpen;
-            CanvasInventory.SetActive(isOpen);
+            if (isOpen)
+            {
+                CloseInventoryEnableAttack();
+            }
+            else
+            {
+                OpenInventoryDisableAttack();
+            }
         }
-    }   
+    }
+
+    // MỞ TÚI ĐỒ PLAYER SẼ KHÔNG TẤN CÔNG ĐƯỢC
+    public void OpenInventoryDisableAttack()
+    {
+        isOpen = true;
+        CanvasInventory.SetActive(isOpen);
+        // Disable player attack here
+        PlayerAttack playerAttack = FindObjectOfType<PlayerAttack>();
+        if (playerAttack != null)
+        {
+            playerAttack.enabled = false;
+        }
+
+    }
+
+    public void CloseInventoryEnableAttack()
+    {
+        isOpen = false;
+        CanvasInventory.SetActive(isOpen);
+        // Enable player attack here
+        PlayerAttack playerAttack = FindObjectOfType<PlayerAttack>();
+        if (playerAttack != null)
+        {
+            playerAttack.enabled = true;
+        }
+    }
 }

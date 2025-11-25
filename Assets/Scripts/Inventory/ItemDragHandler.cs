@@ -16,10 +16,15 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        originalParent = transform.parent; //Save OG parent
-        transform.SetParent(transform.root); //Above other canvas'
+        if (originalParent == null)
+        {
+            originalParent = transform.parent;
+        }
+        GetComponent<ItemData>().originalParent = originalParent;    // <-- FIX QUAN TRỌNG
+
+        transform.SetParent(transform.root);
         canvasGroup.blocksRaycasts = false;
-        canvasGroup.alpha = 0.6f; //Semi-transparent during drag
+        canvasGroup.alpha = 0.6f;
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -29,45 +34,97 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        canvasGroup.blocksRaycasts = true; //Enables raycasts
-        canvasGroup.alpha = 1f; //No longer transparent
+        canvasGroup.blocksRaycasts = true;
+        canvasGroup.alpha = 1f;
 
-        Slot dropSlot = eventData.pointerEnter?.GetComponent<Slot>(); //Slot where item dropped
+        // Thử lấy Slot thường
+        Slot dropSlot = eventData.pointerEnter?.GetComponent<Slot>();
+
+        // Nếu không phải Slot thì thử lấy EquipmentSlot
+        EquipmentSlot equipSlot = null;
         if (dropSlot == null)
-        {
-            GameObject dropItem = eventData.pointerEnter;
-            if (dropItem != null)
-            {
-                dropSlot = dropItem.GetComponentInParent<Slot>();
-            }
-        }
+            equipSlot = eventData.pointerEnter?.GetComponent<EquipmentSlot>();
+
         Slot originalSlot = originalParent.GetComponent<Slot>();
 
+        // Nếu thả vào EquipmentSlot
+        if (equipSlot != null)
+        {
+            ItemData item = GetComponent<ItemData>();
+
+            // Kiểm tra loại item có phù hợp slot không
+            if (item.itemType == equipSlot.slotType)
+            {
+                // -------------------------
+                // 1) XÓA ITEM KHỎI SLOT CŨ
+                // -------------------------
+                originalSlot.currentItem = null;
+
+                // -------------------------
+                // 2) Nếu slot trang bị đang có item
+                //    -> Trả về slot cũ
+                // -------------------------
+                if (equipSlot.currentItem != null)
+                {
+                    equipSlot.currentItem.transform.SetParent(originalSlot.transform);
+                    originalSlot.currentItem = equipSlot.currentItem;
+                    originalSlot.currentItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+                }
+
+                // -------------------------
+                // 3) Đặt item mới vào equipment
+                // -------------------------
+                transform.SetParent(equipSlot.transform);
+                equipSlot.currentItem = gameObject;
+
+                GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+
+                // GỌI EQUIP — TRUYỀN STAT 
+                GetComponent<ChỉSốTrangBị>()?.Equip();
+
+                return;
+            }
+            else
+            {
+                // loại không hợp
+                transform.SetParent(originalParent);
+                GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+                return;
+            }
+        }
+
+        // Nếu thả vào Slot thường (inventory)
         if (dropSlot != null)
         {
-            //Is a slot under drop point
             if (dropSlot.currentItem != null)
             {
-                //Slot has an item - swap items
                 dropSlot.currentItem.transform.SetParent(originalSlot.transform);
                 originalSlot.currentItem = dropSlot.currentItem;
-                dropSlot.currentItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+                originalSlot.currentItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
             }
             else
             {
                 originalSlot.currentItem = null;
             }
 
-            //Move item into drop slot
             transform.SetParent(dropSlot.transform);
             dropSlot.currentItem = gameObject;
+
+
+            if (originalSlot is EquipmentSlot)
+            {
+                // GỌI UNEQUIP — TRUYỀN STAT 
+                GetComponent<ChỉSốTrangBị>()?.UnEquip();
+            }
         }
         else
         {
-            //No slot under drop point
             transform.SetParent(originalParent);
         }
 
-        GetComponent<RectTransform>().anchoredPosition = Vector2.zero; //Center
+        GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
     }
+
+
 }
+

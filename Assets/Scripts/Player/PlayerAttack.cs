@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class PlayerAttack : MonoBehaviour
 {
+    [Header("Script References")]
+    public ChỉSốTrangBị chỉSốTrangBị;
+
     [Header("Attack")]
     public float Crouch_Attack_CD = 2f;
     public float currentAttackCDTime;
@@ -38,6 +41,7 @@ public class PlayerAttack : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
+        chỉSốTrangBị = FindObjectOfType<ChỉSốTrangBị>();
     }
 
     private void Update()
@@ -155,8 +159,8 @@ public class PlayerAttack : MonoBehaviour
         return (Attack1_Damage + FindAnyObjectByType<StatPlayer>().GetDamageWeapon()) * Damage_Blessing_Root * currentDamageBuff;
     }
     public bool GetJumpAttackStatus()
-    { 
-        return isJumpAttack; 
+    {
+        return isJumpAttack;
     }
     public int GetAttackCount()
     {

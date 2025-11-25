@@ -2,9 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-
 public class StatPlayer : MonoBehaviour
-{ 
+{
     [Header("UI")]
     [SerializeField] public TextMeshProUGUI healthText;
     [SerializeField] public TextMeshProUGUI DefenceText;
@@ -40,6 +39,8 @@ public class StatPlayer : MonoBehaviour
         DamageText.text = "" + FindObjectOfType<PlayerAttack>().GetAttack1Damage().ToString("F0");
     }
 
+
+
     public float GetDamageWeapon()
     {
         return WeaponDamage;
@@ -55,7 +56,5 @@ public class StatPlayer : MonoBehaviour
     public void SetArmorAmount(float ArmorAmount)
     {
         this.ArmorAmount += ArmorAmount;
-
     }
-
 }

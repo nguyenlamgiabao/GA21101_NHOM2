@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class InventoryController : MonoBehaviour
 {
+    [Header("Inventory Settings")]
     public GameObject inventoryPanel;   // Bảng điều khiển kho hàng
     public GameObject slotPrefab;       // Prefab của ô kho hàng
     public int slotcount;
@@ -30,4 +31,6 @@ public class InventoryController : MonoBehaviour
             }
         }
     }
+
+
 }

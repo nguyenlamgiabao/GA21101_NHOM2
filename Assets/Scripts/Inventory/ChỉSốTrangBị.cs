@@ -1,0 +1,31 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ChỉSốTrangBị : MonoBehaviour
+{
+    public float WeaponDamage;
+    public float ArmorAmount;
+
+    public bool isEquipped = false;
+
+    public delegate void OnEquipChange(float weapon, float armor);
+    public static event OnEquipChange EquipChanged;
+
+    public void Equip()
+    {
+        if (isEquipped) return;   // CHẶN CỘNG TRÙNG
+
+        isEquipped = true;
+        StatPlayer player = FindObjectOfType<StatPlayer>();
+        player.WeaponDamage += this.WeaponDamage;
+        player.ArmorAmount += this.ArmorAmount;
+    }
+
+    public void UnEquip()
+    {
+        StatPlayer player = FindObjectOfType<StatPlayer>();
+        player.WeaponDamage -= this.WeaponDamage;
+        player.ArmorAmount -= this.ArmorAmount;
+    }
+}
