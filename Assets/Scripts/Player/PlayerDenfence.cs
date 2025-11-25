@@ -15,7 +15,8 @@ public class PlayerDenfence : MonoBehaviour
     }
     public float GetPlayerDefence()
     {
-        return PlayerDefence + FindAnyObjectByType<StatPlayer>().GetArmorAmount();
+        float armorAmount = FindAnyObjectByType<StatPlayer>()?.GetArmorAmount() ?? 0f;
+        return PlayerDefence + armorAmount;
     }
     public float GetPlayerDefencePerCent()
     {

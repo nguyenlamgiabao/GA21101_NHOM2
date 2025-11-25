@@ -85,6 +85,6 @@ public class bossMap1_Health : MonoBehaviour
     }
     public void SpawnCoins()
     {
-        GetComponent<SpawnCoin>().SpawnCoins(transform.position, 100);
+        GetComponent<SpawnCoin>().SpawnCoins(transform.position, 179);
     }
 }
