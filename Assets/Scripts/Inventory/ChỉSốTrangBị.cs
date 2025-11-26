@@ -5,6 +5,7 @@ using UnityEngine;
 public class ChỉSốTrangBị : MonoBehaviour
 {
     public float WeaponDamage;
+    public float HealthAmount;
     public float ArmorAmount;
 
     public bool isEquipped = false;
@@ -18,6 +19,15 @@ public class ChỉSốTrangBị : MonoBehaviour
 
         isEquipped = true;
         StatPlayer player = FindObjectOfType<StatPlayer>();
+        PlayerHealth playerHealth = FindObjectOfType<PlayerHealth>();
+        if (playerHealth.maxHealth == playerHealth.Health)
+        {
+            playerHealth.Health += this.HealthAmount;
+        }
+
+
+        playerHealth.maxHealth += this.HealthAmount;
+        player.HealthAmount += this.HealthAmount;
         player.WeaponDamage += this.WeaponDamage;
         player.ArmorAmount += this.ArmorAmount;
     }
@@ -28,6 +38,15 @@ public class ChỉSốTrangBị : MonoBehaviour
 
         isEquipped = false;        // RẤT QUAN TRỌNG
         StatPlayer player = FindObjectOfType<StatPlayer>();
+        PlayerHealth playerHealth = FindObjectOfType<PlayerHealth>();
+        if (playerHealth.maxHealth == playerHealth.Health)
+        {
+            playerHealth.Health -= this.HealthAmount;
+        }
+
+
+        playerHealth.maxHealth -= this.HealthAmount;
+        player.HealthAmount -= this.HealthAmount;
         player.WeaponDamage -= this.WeaponDamage;
         player.ArmorAmount -= this.ArmorAmount;
     }
