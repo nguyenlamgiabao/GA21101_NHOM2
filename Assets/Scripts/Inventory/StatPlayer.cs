@@ -10,9 +10,10 @@ public class StatPlayer : MonoBehaviour
     [SerializeField] public TextMeshProUGUI DamageText;
 
     [Header("Base Stats")]
+    public float HealthAmount;
     public float WeaponDamage;
     public float ArmorAmount;
-    public float HealthAmount;
+
     void Start()
     {
         UpdateHealthUI();
@@ -28,7 +29,7 @@ public class StatPlayer : MonoBehaviour
 
     public void UpdateHealthUI()
     {
-        healthText.text = "" + FindObjectOfType<PlayerHealth>().GetHealth().ToString("F0");
+        healthText.text = "" + FindObjectOfType<PlayerHealth>().GetPlayerHealth().ToString("F0");
     }
     public void UpdateDefenceUI()
     {
@@ -39,8 +40,10 @@ public class StatPlayer : MonoBehaviour
         DamageText.text = "" + FindObjectOfType<PlayerAttack>().GetAttack1Damage().ToString("F0");
     }
 
-
-
+    public float GetHealthAmount()
+    {
+        return HealthAmount;
+    }
     public float GetDamageWeapon()
     {
         return WeaponDamage;
@@ -49,9 +52,9 @@ public class StatPlayer : MonoBehaviour
     {
         return ArmorAmount;
     }
-    public float GetHealthAmount()
+    public void SetHealthAmount(float HealthAmount)
     {
-        return HealthAmount;
+        this.HealthAmount += HealthAmount;
     }
     public void SetWeaponDamage(float WeaponDamage)
     {
@@ -60,9 +63,5 @@ public class StatPlayer : MonoBehaviour
     public void SetArmorAmount(float ArmorAmount)
     {
         this.ArmorAmount += ArmorAmount;
-    }
-    public void SetHealthAmount(float HealthAmount)
-    {
-        this.HealthAmount += HealthAmount;
     }
 }

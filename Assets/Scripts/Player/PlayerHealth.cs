@@ -6,7 +6,7 @@ public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
     [SerializeField] public float Health = 1000f;
-    [SerializeField] private float maxHealth;
+    [SerializeField] public float maxHealth;
 
     [SerializeField] float healingTime = 0f;
 
@@ -52,11 +52,11 @@ public class PlayerHealth : MonoBehaviour
     }
     public void PlayerTakeDamage(float EnemyDamage)
     {
-        
+
         if (isDead) { return; }
         float DefensePercent = GetComponent<PlayerDenfence>().GetPlayerDefencePerCent();
         float Defense = DefensePercent > 100 ? 100 : DefensePercent;
-        Health -= EnemyDamage -  Defense * EnemyDamage / 100f;
+        Health -= EnemyDamage - Defense * EnemyDamage / 100f;
         GetComponent<PlayerHPBar>().SetAmountFill(Health, maxHealth);
         animator.SetTrigger("Hurt");
         if (Health <= 0)
@@ -104,11 +104,11 @@ public class PlayerHealth : MonoBehaviour
             GameOverUI.SetActive(true);
         }
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound, 1);
-        
+
         rb.velocity = Vector2.zero;
-        
+
         //gameObject.SetActive(false);
-        
+
     }
     public bool GetHealingStatus()
     {
@@ -126,6 +126,20 @@ public class PlayerHealth : MonoBehaviour
     {
         return Health;
     }
+    public void SetHealth(float health)
+    {
+        Health += health;
+    }
+
+    public void SetPlayerHealth(float Amount)
+    {
+        Health = Amount;
+    }
+    public float GetPlayerHealth()
+    {
+        return maxHealth;
+    }
+
     public void SetGameDataHealth()
     {
         GameData.CurrentHealth = Health;
