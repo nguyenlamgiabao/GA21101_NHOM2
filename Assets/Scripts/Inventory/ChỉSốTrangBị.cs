@@ -6,6 +6,7 @@ public class ChỉSốTrangBị : MonoBehaviour
 {
     public float WeaponDamage;
     public float ArmorAmount;
+    public float HealthAmount;
 
     public bool isEquipped = false;
 
@@ -20,6 +21,7 @@ public class ChỉSốTrangBị : MonoBehaviour
         StatPlayer player = FindObjectOfType<StatPlayer>();
         player.WeaponDamage += this.WeaponDamage;
         player.ArmorAmount += this.ArmorAmount;
+        player.HealthAmount += this.HealthAmount;
     }
 
     public void UnEquip()
@@ -30,5 +32,6 @@ public class ChỉSốTrangBị : MonoBehaviour
         StatPlayer player = FindObjectOfType<StatPlayer>();
         player.WeaponDamage -= this.WeaponDamage;
         player.ArmorAmount -= this.ArmorAmount;
+        player.HealthAmount -= this.HealthAmount;
     }
 }

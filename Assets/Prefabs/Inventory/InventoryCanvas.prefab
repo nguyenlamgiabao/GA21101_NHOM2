@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3055018225500261568}
   - component: {fileID: 3276608514392628798}
   - component: {fileID: 1087272166902718983}
+  - component: {fileID: 7047600610450309725}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -77,6 +78,20 @@ MonoBehaviour:
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
 --- !u!114 &1087272166902718983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100265648318487723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c85784354f15f04ca027203fae6d516, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  slotType: 1
+  currentItem: {fileID: 0}
+--- !u!114 &7047600610450309725
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -847,7 +862,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8527831260013559353}
   - component: {fileID: 5064843446421624230}
-  - component: {fileID: 1373292888069581685}
   m_Layer: 0
   m_Name: InventoryController
   m_TagString: Untagged
@@ -888,23 +902,6 @@ MonoBehaviour:
   itemPriefabs:
   - {fileID: 791251722841799228, guid: eda6670cf86f1af4e82f86425a137d9c, type: 3}
   - {fileID: 791251722841799228, guid: ceafca7aacdaa03429df674f0b90bb0b, type: 3}
---- !u!114 &1373292888069581685
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1629660276551357717}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d6cfd4c2956091438d1197355259cc9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  healthText: {fileID: 2705282198529266757}
-  DefenceText: {fileID: 3800379760557557603}
-  DamageText: {fileID: 7313913073621422832}
-  WeaponDamage: 0
-  ArmorAmount: 0
 --- !u!1 &1810412306162836010
 GameObject:
   m_ObjectHideFlags: 0

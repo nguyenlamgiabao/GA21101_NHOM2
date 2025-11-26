@@ -12,7 +12,7 @@ public class StatPlayer : MonoBehaviour
     [Header("Base Stats")]
     public float WeaponDamage;
     public float ArmorAmount;
-
+    public float HealthAmount;
     void Start()
     {
         UpdateHealthUI();
@@ -49,6 +49,10 @@ public class StatPlayer : MonoBehaviour
     {
         return ArmorAmount;
     }
+    public float GetHealthAmount()
+    {
+        return HealthAmount;
+    }
     public void SetWeaponDamage(float WeaponDamage)
     {
         this.WeaponDamage += WeaponDamage;
@@ -56,5 +60,9 @@ public class StatPlayer : MonoBehaviour
     public void SetArmorAmount(float ArmorAmount)
     {
         this.ArmorAmount += ArmorAmount;
+    }
+    public void SetHealthAmount(float HealthAmount)
+    {
+        this.HealthAmount += HealthAmount;
     }
 }
