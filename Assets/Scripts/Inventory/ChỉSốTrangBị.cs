@@ -24,6 +24,9 @@ public class ChỉSốTrangBị : MonoBehaviour
 
     public void UnEquip()
     {
+        if (!isEquipped) return;   // Nếu chưa được trang bị thì thôi
+
+        isEquipped = false;        // RẤT QUAN TRỌNG
         StatPlayer player = FindObjectOfType<StatPlayer>();
         player.WeaponDamage -= this.WeaponDamage;
         player.ArmorAmount -= this.ArmorAmount;
