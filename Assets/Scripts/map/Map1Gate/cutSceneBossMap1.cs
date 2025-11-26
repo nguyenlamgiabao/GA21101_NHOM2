@@ -82,6 +82,8 @@ public class cutSceneBossMap1 : MonoBehaviour
         gate.SetActive(false);
         yield return new WaitForSeconds(0.4f);
 
+        CoinUIManager.instance.OnLevelComplete();
+        FindObjectOfType<PlayerHealth>().OnLevelComplete();
         SceneManager.LoadScene(nextSceneName);
     }
 

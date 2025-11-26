@@ -7,7 +7,6 @@ public class ChỉSốTrangBị : MonoBehaviour
     public float WeaponDamage;
     public float HealthAmount;
     public float ArmorAmount;
-    public float HealthAmount;
 
     public bool isEquipped = false;
 
