@@ -33,7 +33,10 @@ public class UseInventory : MonoBehaviour
     public void OpenInventoryDisableAttack()
     {
         isOpen = true;
-        CanvasInventory.SetActive(isOpen);
+        if (CanvasInventory != null)
+        {
+            CanvasInventory.SetActive(isOpen);
+        }
         // Disable player attack here
         PlayerAttack playerAttack = FindObjectOfType<PlayerAttack>();
         if (playerAttack != null)

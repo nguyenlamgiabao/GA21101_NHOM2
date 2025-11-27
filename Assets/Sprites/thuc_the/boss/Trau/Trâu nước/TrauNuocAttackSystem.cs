@@ -79,7 +79,7 @@ public class TrauNuocAttackSystem : MonoBehaviour
 
         // Hiện cảnh báo ở ngay firePoint
         if (warningSystem != null)
-            yield return warningSystem.ShowWarning(transform, new Vector3(0f, 1.5f, 0f));
+            yield return warningSystem.ShowWarning(transform, new Vector3(0f, 0.5f, 0f));
 
         // Sau 2 giây mới thi triển skill
         switch (skillID)

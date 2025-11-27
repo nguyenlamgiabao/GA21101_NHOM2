@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class GateController : MonoBehaviour
@@ -12,6 +13,7 @@ public class GateController : MonoBehaviour
     public Collider2D gateCollider;     // collider chặn đường
     public GameObject sealEffect;       // hiệu ứng phong ấn
     public GameObject warningText;      // UI cảnh báo
+    public TextMeshProUGUI warningTextMeshProUI;
 
     [Header("Trigger Area")]
     public Collider2D triggerArea;      // vùng để hiện text khi bước vào
@@ -63,7 +65,9 @@ public class GateController : MonoBehaviour
     {
         if (gateCollider) gateCollider.enabled = false;
         if (sealEffect) sealEffect.SetActive(false);
-        if (warningText) warningText.SetActive(false);
+        if (warningText) warningText.SetActive(true);
+
+        warningTextMeshProUI.text = "Phong ấn đã được giải! Hãy mau đi tìm lối ra.";
         if (Portal) Portal.SetActive(true);
     }
 }

@@ -417,6 +417,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be6e1bc6a8ed74a4ab6814e4c8fa12f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  "ch\u1EC9S\u1ED1TrangB\u1ECB": {fileID: 0}
   Crouch_Attack_CD: 2
   currentAttackCDTime: 0
   Attack_Damage: 10
@@ -464,7 +465,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b96c27b3116cd0d4b9333cdd3fb4d531, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Health: 100
+  Health: 0
   maxHealth: 2000
   healingTime: 0
   HealingCD: 60
@@ -544,6 +545,8 @@ MonoBehaviour:
   wallPushStrength: 2
   wallCoyoteTime: 0.12
   jumpBufferTime: 0.18
+  justWallJumped: 0
+  noStickCounter: 0
 --- !u!82 &1750798856463079464
 AudioSource:
   m_ObjectHideFlags: 0
