@@ -20,9 +20,10 @@ public class WallJump : MonoBehaviour
     public float jumpBufferTime = 0.18f;
     float jumpBufferCounter = 0;
 
-    // NEW: prevent sticky wall after jump
+    public bool justWallJumped;
+
     float noStickTime = 0.1f;
-    float noStickCounter = 0;
+    public float noStickCounter = 0;
 
     bool isOnWall;
     bool isWallGrab;
@@ -89,22 +90,19 @@ public class WallJump : MonoBehaviour
             jumpBufferCounter = 0;
             wallCoyoteCounter = 0;
 
-            // --- NEW: buộc detach khỏi tường ngay khi nhảy
             isWallGrab = false;
             isOnWall = false;
-            noStickCounter = noStickTime; // không cho bám lại tường trong 0.1s
+            noStickCounter = noStickTime;
 
-            // hướng tường
-            float dirToWall = wallCheck.position.x - transform.position.x;
-            int jumpDir = dirToWall > 0 ? -1 : 1;
+            float dir = transform.localScale.x > 0 ? -1 : 1;
 
             rb.gravityScale = 1f;
+            rb.velocity = Vector2.zero; // Fix lúc nào cũng reset
 
-            // lực nhảy qua tường
-            rb.velocity = new Vector2(
-                jumpDir * (wallJumpHorizontal + wallPushStrength),
+            rb.AddForce(new Vector2(
+                dir * (wallJumpHorizontal + wallPushStrength),
                 wallJumpForce
-            );
+            ), ForceMode2D.Impulse);
         }
     }
 

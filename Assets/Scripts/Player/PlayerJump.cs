@@ -23,7 +23,11 @@ public class PlayerJump : MonoBehaviour
     }
     void Player_Jump()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && isGrounded && !GetComponent<PlayerClimbing>().GetClimbStatus() && !GetComponent<WallJump>().GetWallJumpStatus())
+        if (Input.GetKeyDown(KeyCode.Space)
+            && isGrounded
+            && !GetComponent<PlayerClimbing>().GetClimbStatus()
+            && !GetComponent<WallJump>().GetWallJumpStatus()
+            && GetComponent<WallJump>().noStickCounter <= 0)
         {
             rb.AddForce(Player_Jump_Force * Vector2.up, ForceMode2D.Impulse);
             FindObjectOfType<PlaySound>().Play_Jump_Sound();
