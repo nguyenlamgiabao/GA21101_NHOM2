@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class PlayerOneWayPlatform : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class PlayerOneWayPlatform : MonoBehaviour
     [SerializeField] private CapsuleCollider2D playerCollider;
     public bool isOneWayPlatform;
     // Start is called before the first frame update
+    public int TileOrBox = 0;
     void Start()
     {
         playerCollider = FindAnyObjectByType<Player>().GetComponent<CapsuleCollider2D>();
@@ -44,9 +46,9 @@ public class PlayerOneWayPlatform : MonoBehaviour
 
     private IEnumerator DisableCollision()
     {
-        BoxCollider2D platformCollider = currentOneWayPlatform.GetComponent<BoxCollider2D>();
-        Physics2D.IgnoreCollision(playerCollider, platformCollider);
-        yield return new WaitForSeconds(0.25f);
+        Collider2D platformCollider = currentOneWayPlatform.GetComponent<Collider2D>();
+        Physics2D.IgnoreCollision(playerCollider, platformCollider, true);
+        yield return new WaitForSeconds(0.3f);
         Physics2D.IgnoreCollision(playerCollider, platformCollider, false);
 
     }

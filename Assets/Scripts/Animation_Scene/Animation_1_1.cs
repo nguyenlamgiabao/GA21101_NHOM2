@@ -100,15 +100,16 @@ public class Animation_1_1 : MonoBehaviour
         lines = new string[]
         {
             "Ồ... Cuối cùng ngươi cũng đã tỉnh dậy rồi..",
-            "Bạn: grr grr",
+            "Bạn: Grr grr.",
             ".....",
-            "Ngươi đang hỏi tên ta à? Ta tên là Elenor. Nhưng ta có chồng rồi!",
+            "Ngươi đang hỏi tên ta à? Ta tên là Elenor",
             "Elenor: Khụ khụ...",
             "Elenor: Ngươi có cảm thấy khác lạ không?",
             "(Bạn cảm thấy trống rỗng)",
             "Linh hồn của ngươi đã bị tước đoạt",
             "Giờ thì đứng lên đi...",
-            "Hãy chiến đấu... nếu không muốn biến mất hoàn toàn."
+            "Hãy chiến đấu... nếu không muốn biến mất hoàn toàn!"
+            //1 2 6
         };
 
         lineIndex = 0;
@@ -127,7 +128,7 @@ public class Animation_1_1 : MonoBehaviour
 
             subtitleText.text += c;
 
-            if (beepClip != null)
+            if (beepClip != null && lineIndex != 1 && lineIndex != 2 && lineIndex != 6)
                 beepSource.PlayOneShot(beepClip);
 
             yield return new WaitForSeconds(typeSpeed);
