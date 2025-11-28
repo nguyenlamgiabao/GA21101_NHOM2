@@ -316,7 +316,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDrag: 0
   m_AngularDrag: 0.05
-  m_GravityScale: 0
+  m_GravityScale: 1
   m_Material: {fileID: 6200000, guid: da0807885d47f74428198438ddc0181f, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -522,7 +522,7 @@ MonoBehaviour:
   RollingTime: 0.25
   currentRollingTime: 0
   RollCD: 1
-  RollForce: 8
+  RollForce: 4.5
 --- !u!114 &3891283226357473616
 MonoBehaviour:
   m_ObjectHideFlags: 0

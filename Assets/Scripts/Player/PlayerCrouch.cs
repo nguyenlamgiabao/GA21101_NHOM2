@@ -27,13 +27,13 @@ public class PlayerCrouch : MonoBehaviour
     void Player_Crouch()
     {
 
-        animator.SetBool("isCrouch", Input.GetKey(KeyCode.LeftShift));
-        if (Input.GetKeyDown(KeyCode.LeftShift) && !isClimbing && !isWallGrab)
+        animator.SetBool("isCrouch", Input.GetKey(KeyCode.C));
+        if (Input.GetKey(KeyCode.C) && !isClimbing && !isWallGrab)
         {
             isCrouch = true;
             GetComponent<Player>().SetPlayerSpeed(0f);
         }
-        else if (!Input.GetKey(KeyCode.LeftShift))
+        else if (!Input.GetKey(KeyCode.C))
         {
             isCrouch = false;
             GetComponent<Player>().SetPlayerSpeed(GetComponent<Player>().GetOldSpeed());
