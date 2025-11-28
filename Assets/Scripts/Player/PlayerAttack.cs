@@ -147,8 +147,8 @@ public class PlayerAttack : MonoBehaviour
     }
     public float GetDamage()
     {
-        float currentDamageBuff = FindObjectOfType<Chouse>().GetDamageBuff();
-        float Damage_Blessing_Root = GetComponent<PlayerPraying>().GetBelssingDamage();
+        float currentDamageBuff = FindObjectOfType<Chouse>()?.GetDamageBuff() ?? 0f;
+        float Damage_Blessing_Root = GetComponent<PlayerPraying>()?.GetBelssingDamage() ?? 0f;
         float WeaponDamage = FindAnyObjectByType<StatPlayer>()?.GetDamageWeapon() ?? 0f;
         return (Attack_Damage + WeaponDamage) * Damage_Blessing_Root * currentDamageBuff;
     }

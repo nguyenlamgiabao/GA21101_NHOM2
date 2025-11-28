@@ -25,6 +25,9 @@ public class cutSceneBossMap1 : MonoBehaviour
     public float oldCamSize;
     private Transform midpoint; // điểm giữa player & boss
 
+    public GameObject UI;
+
+    // tránh camera bị lỗi không rung được 
     void Start()
     {
         vcam.m_Lens.OrthographicSize = oldCamSize;
@@ -53,17 +56,17 @@ public class cutSceneBossMap1 : MonoBehaviour
         var movement = player.GetComponent<Player>();
         movement.enabled = false;
         player.GetComponent<Animator>().Play("player_idle");
+        UI.SetActive(false);
 
         // Set midpoint ngay trước zoom
-        Vector3 midPos = (player.transform.position + boss.transform.position) / 2f;
+        //Vector3 midPos = (player.transform.position + boss.transform.position) / 2f;
+        //midpoint.position = midPos;
+        Vector3 midPos = boss.transform.position;
         midpoint.position = midPos;
         vcam.Follow = midpoint;
 
         // Zoom camera
         StartCoroutine(CameraZoomIn(player));
-
-        // Rung màn hình
-        ScreenShake.Instance.ShakeCustom(shakeDuration, shakeMagnitude);
 
         // Âm sụp đổ
         collapseSFX.Play();
@@ -82,6 +85,14 @@ public class cutSceneBossMap1 : MonoBehaviour
         gate.SetActive(false);
         yield return new WaitForSeconds(0.4f);
 
+        yield return new WaitForSeconds(0.4f);
+
+        midPos = player.transform.position;
+        midpoint.position = midPos;
+        yield return new WaitForSeconds(0.4f);
+
+        CoinUIManager.instance.OnLevelComplete();
+        FindObjectOfType<PlayerHealth>().OnLevelComplete();
         SceneManager.LoadScene(nextSceneName);
     }
 
@@ -90,7 +101,10 @@ public class cutSceneBossMap1 : MonoBehaviour
         while (vcam.m_Lens.OrthographicSize > zoomInSize)
         {
             // Update điểm giữa liên tục
-            Vector3 midPos = (player.transform.position + boss.transform.position) / 2f;
+            //Vector3 midPos = (player.transform.position + boss.transform.position) / 2f;
+            //midpoint.position = midPos;
+
+            Vector3 midPos = boss.transform.position;
             midpoint.position = midPos;
 
             // Zoom

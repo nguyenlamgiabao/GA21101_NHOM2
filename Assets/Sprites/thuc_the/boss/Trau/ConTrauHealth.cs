@@ -73,6 +73,7 @@ public class ConTrauHealth : MonoBehaviour
         {
             ObjectToSpawn.transform.position = transform.position + new Vector3 (0f, SpawnHeight, 0f);
             ObjectToSpawn.SetActive(true);
+            GetComponent<SpawnCoin>().SpawnCoins(transform.position, 129);
         }
     }
 
