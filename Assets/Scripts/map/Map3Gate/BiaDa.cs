@@ -25,6 +25,11 @@ public class BiaDa : MonoBehaviour
     public float zoomSize = 3f;
     public float zoomDuration = 1.2f;
     private bool hasZoomed = false;
+
+    public GameObject ChuSauGiaiPhongAn;
+
+
+    public GameObject backGround; //tắt cái này khi đang zoom
     private void Start()
     {
         biaDaTextIndex_1 = new string[]
@@ -43,6 +48,7 @@ public class BiaDa : MonoBehaviour
             {
                 showTextTime -= Time.deltaTime;
                 BiaDaText.text = biaDaTextIndex_1[indexText];
+                ChuSauGiaiPhongAn.SetActive(true);
             }
             if (showTextTime <= 0f && indexText < biaDaTextIndex_1.Length -1)
             {
@@ -112,6 +118,10 @@ public class BiaDa : MonoBehaviour
         // Chuyển camera sang quái
         cam.Follow = TryToKillPlayerObject.transform;
 
+        // tắt background
+
+        backGround.SetActive(false);
+
         // Bắt đầu zoom
         float t = 0f;
         while (t < 1f)
@@ -133,6 +143,10 @@ public class BiaDa : MonoBehaviour
             yield return null;
         }
 
+
+        //bật lại background
+        backGround.SetActive(true);
+        
         cam.Follow = defaultTarget;
     }
     }
