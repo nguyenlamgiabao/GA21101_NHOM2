@@ -30,8 +30,8 @@ public class ElectricBoss : MonoBehaviour
     public float skillWarningTime = 2f;   // thời gian cảnh báo
 
     private float meleeTimer = 0f;
-    private float skillATimer = 0f;
-    private float skillBTimer = 0f;
+    public float skillATimer = 0f;
+    public float skillBTimer = 0f;
     private float warningTimer = 0f;
 
     private bool isUsingSkill = false;
@@ -86,16 +86,21 @@ public class ElectricBoss : MonoBehaviour
                 ChasePlayer();
             }
 
-            // boss chỉ chuẩn bị chiêu khi không bị cooldown và không đang dùng chiêu
+            // Boss chỉ chuẩn bị skill khi không dùng skill
             if (!isUsingSkill)
             {
-                if (nextSkill == 0 && skillATimer <= 0f)
-                {
-                    PrepareSkill(0); // skill A
-                }
-                else if (nextSkill == 1 && skillBTimer <= 0f)
+                // ƯU TIÊN SKILL B
+                if (skillBTimer <= 0f)
                 {
                     PrepareSkill(1); // skill B
+                    return;
+                }
+
+                // nếu B chưa xài được → xét skill A
+                if (skillATimer <= 0f)
+                {
+                    PrepareSkill(0); // skill A
+                    return;
                 }
             }
         }

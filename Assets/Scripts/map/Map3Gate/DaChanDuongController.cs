@@ -22,6 +22,8 @@ public class DaChanDuongController : MonoBehaviour
     public GameObject DaChangDuongTile;
 
 
+    public GameObject nextSceneObj;
+
     private void Start()
     {
         BiaDa = FindAnyObjectByType<BiaDa>();
@@ -38,7 +40,7 @@ public class DaChanDuongController : MonoBehaviour
 
         if (BiaDa.AllowIndex == 2 && isPlayerIn)
         {
-            isPlayerIn = false; 
+            isPlayerIn = false;
             audioSource.PlayOneShot(BreakSOunds[1]);
             DaChangDuongHP--;
         }
@@ -46,7 +48,7 @@ public class DaChanDuongController : MonoBehaviour
         {
             TimeShowTextPerHit -= Time.deltaTime;
         }
-        else
+        else if(BiaDa.AllowIndex < 2 && TimeShowTextPerHit <= 0f)
         {
             textChanDuong.text = "";
         }
@@ -54,7 +56,8 @@ public class DaChanDuongController : MonoBehaviour
         {
             gameObject.SetActive(false);
             DaChangDuongTile.SetActive(false);
-            audioSource.PlayOneShot(BreakSOunds[2]);
+            nextSceneObj.SetActive(true);
+            FindAnyObjectByType<Audio_Management>().Play_VFX_Sound(BreakSOunds[2], 1f);
         }
     }
     private void OnTriggerEnter2D(Collider2D collision)
@@ -63,7 +66,10 @@ public class DaChanDuongController : MonoBehaviour
         {
             isPlayerIn = true;
             TimeShowTextPerHit = 1f;
-            
+        }
+        if (collision.gameObject.CompareTag("Player") && BiaDa.AllowIndex == 2)
+        {
+            textChanDuong.text = "Hãy phá hủy nó!";
         }
     }
     private void OnTriggerExit2D(Collider2D collision)
