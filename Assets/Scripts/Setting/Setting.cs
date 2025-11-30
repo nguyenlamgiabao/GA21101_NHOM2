@@ -4,15 +4,31 @@ using UnityEngine;
 
 public class Setting : MonoBehaviour
 {
-    // Start is called before the first frame update
+    public GameObject isOpenSetting;
+    private bool isOpen = false;
     void Start()
     {
-        
+        if (isOpenSetting != null)
+        {
+            isOpenSetting.SetActive(isOpen);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public void openSetting()
     {
-        
+        isOpen = true;
+        if (isOpenSetting != null)
+        {
+            isOpenSetting.SetActive(isOpen);
+        }
+    }
+
+    public void closeSetting()
+    {
+        isOpen = false;
+        if (isOpenSetting != null)
+        {
+            isOpenSetting.SetActive(isOpen);
+        }
     }
 }
