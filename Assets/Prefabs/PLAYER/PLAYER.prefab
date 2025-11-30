@@ -351,7 +351,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1217959351
-  m_SortingLayer: 11
+  m_SortingLayer: 18
   m_SortingOrder: 0
   m_Sprite: {fileID: 452995442, guid: d5af3ca3af9ce0948be121d750937927, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -789,6 +789,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerCollider: {fileID: 0}
   isOneWayPlatform: 0
+  TileOrBox: 0
 --- !u!114 &4528453112094948583
 MonoBehaviour:
   m_ObjectHideFlags: 0

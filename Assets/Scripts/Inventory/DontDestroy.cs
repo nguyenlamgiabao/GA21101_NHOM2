@@ -16,8 +16,7 @@ public class DontDestroy : MonoBehaviour
         }
         else if (persistentObjects[objectIndex] != this.gameObject)
         {
-            Destroy(gameObject);  // Destroy ngay trong Awake
+            Destroy(gameObject);
         }
     }
 }
-
