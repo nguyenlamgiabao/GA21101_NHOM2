@@ -68,14 +68,16 @@ public class finalBossPhase2 : MonoBehaviour
             Vector2 attackPos = new Vector2(randX, bottomPoint.position.y);
 
             // cảnh báo
-            GameObject warn = warningPrefabs[Random.Range(0, warningPrefabs.Length)];
+
+            int randomNumber = Random.Range(0, warningPrefabs.Length);
+            GameObject warn = warningPrefabs[randomNumber];
             Instantiate(warn, warnPos, Quaternion.identity);
 
             // đợi cảnh báo lead time
             yield return new WaitForSeconds(warningLeadTime);
 
             // chiêu thật 
-            GameObject atk = attackPrefabs[Random.Range(0, attackPrefabs.Length)];
+            GameObject atk = attackPrefabs[randomNumber];
             Instantiate(atk, attackPos, Quaternion.identity);
 
             yield return new WaitForSeconds(0.25f);
