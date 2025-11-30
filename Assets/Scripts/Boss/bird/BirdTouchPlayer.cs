@@ -7,13 +7,13 @@ public class BirdTouchPlayer : MonoBehaviour
 {
     private void Start()
     {
-        Destroy(gameObject, 5f);
+        Destroy(gameObject, 8f);
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            collision.GetComponent<PlayerHealth>().PlayerTakeDamage(50f);
+            collision.GetComponent<PlayerHealth>().PlayerTakeDamage(100f);
         }
         if (collision.gameObject.CompareTag("SwordBox") || collision.gameObject.CompareTag("fireball"))
         {
