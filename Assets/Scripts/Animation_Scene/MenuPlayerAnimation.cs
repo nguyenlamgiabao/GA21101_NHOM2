@@ -9,12 +9,13 @@ public class MenuPlayerAnimation : MonoBehaviour
     // List animation hợp cho menu
     string[] menuAnimations = new string[]
     {
-        "idle",
-        "attack",
-        "jump",
-        "pray",
-        "crouch",
-        "health"
+        //"idle",
+        //"attack",
+        //"jump",
+        //"pray",
+        //"crouch",
+        //"health"
+        "pray"
     };
 
     float timer;

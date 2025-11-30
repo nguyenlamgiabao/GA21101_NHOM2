@@ -8,9 +8,14 @@ public class AllBossHealth : MonoBehaviour
     public GameObject ObjectToSpawnWhenDead;
     public string DeadAnimation = "Dead";
     private Animator animator;
+
+    public float deadTime = 1f;
+
+    Rigidbody2D rb;
     private void Start()
     {
         animator = GetComponent<Animator>();
+        rb = GetComponent<Rigidbody2D>();
     }
     private void Update()
     {
@@ -37,8 +42,12 @@ public class AllBossHealth : MonoBehaviour
             
             animator.SetTrigger(DeadAnimation);
 
+            if (rb != null)
+            {
+                rb.velocity = Vector2.zero;
+            }
             
-            Destroy(gameObject, 1f);
+            Destroy(gameObject, deadTime);
             
         }
     }
@@ -53,5 +62,10 @@ public class AllBossHealth : MonoBehaviour
         {
             TakeFireBallDamage();
         }
+    }
+
+    public bool GetDeadStatus()
+    {
+        return thisBossHealth <= 0f;
     }
 }

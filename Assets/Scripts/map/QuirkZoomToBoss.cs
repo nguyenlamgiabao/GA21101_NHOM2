@@ -10,6 +10,8 @@ public class QuirkZoomToBoss : MonoBehaviour
     public Transform player;
     public Transform boss;
 
+    public MonoBehaviour scriptToTurnOff;
+
     public float zoomSize = 3f;        // size khi zoom
     public float zoomSpeed = 2f;       // tốc độ blend zoom
     public float bossLookTime = 2f;    // nhìn boss bao lâu
@@ -37,6 +39,10 @@ public class QuirkZoomToBoss : MonoBehaviour
 
         // ========= 1. FOLLOW BOSS + ZOOM IN =========
         cam.Follow = boss;
+        if (scriptToTurnOff != null)
+        {
+            scriptToTurnOff.enabled = false;
+        }
         yield return StartCoroutine(ZoomTo(zoomSize));
 
         // Đứng nhìn boss tí
@@ -44,6 +50,10 @@ public class QuirkZoomToBoss : MonoBehaviour
 
         // ========= 2. FOLLOW PLAYER + ZOOM OUT =========
         cam.Follow = player;
+        if(scriptToTurnOff != null)
+        {
+            scriptToTurnOff.enabled = true;
+        }
         yield return StartCoroutine(ZoomTo(originalSize));
 
         triggered = false;
