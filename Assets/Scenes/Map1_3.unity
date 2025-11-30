@@ -7025,6 +7025,10 @@ PrefabInstance:
       propertyPath: DefenceText
       value: 
       objectReference: {fileID: 1804484020}
+    - target: {fileID: 5537328618615118957, guid: 9c5a41532163f0142b9389ae972655bd, type: 3}
+      propertyPath: CanvasInventory
+      value: 
+      objectReference: {fileID: 59421721}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -71153,11 +71157,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2061908548692506168, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.23
+      value: -8.219
       objectReference: {fileID: 0}
     - target: {fileID: 2061908548692506168, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.79
+      value: 2.626
       objectReference: {fileID: 0}
     - target: {fileID: 2061908548692506168, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: m_LocalPosition.z
@@ -308741,7 +308745,7 @@ Transform:
   m_GameObject: {fileID: 2030099955}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.110913, y: 2.78784, z: -10}
+  m_LocalPosition: {x: -6.1114287, y: 2.6238298, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -314665,11 +314669,11 @@ PrefabInstance:
       objectReference: {fileID: 825943394}
     - target: {fileID: 5948474294735837434, guid: e95cb532ec7ea2242b0081b8c00af2bd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.23
+      value: -8.219
       objectReference: {fileID: 0}
     - target: {fileID: 5948474294735837434, guid: e95cb532ec7ea2242b0081b8c00af2bd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.79
+      value: 2.626
       objectReference: {fileID: 0}
     - target: {fileID: 5948474294735837434, guid: e95cb532ec7ea2242b0081b8c00af2bd, type: 3}
       propertyPath: m_LocalPosition.z

@@ -99,7 +99,6 @@ GameObject:
   - component: {fileID: 5948474294735837434}
   - component: {fileID: 3936417874706816607}
   - component: {fileID: 5628790077279615409}
-  - component: {fileID: 6290769483031801812}
   m_Layer: 0
   m_Name: Virtual Camera
   m_TagString: Untagged
@@ -178,16 +177,3 @@ MonoBehaviour:
   m_Damping: 0.5
   m_MaxWindowSize: -1
   m_Padding: 0
---- !u!114 &6290769483031801812
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3358172984887619969}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 512850f3fe9ea3a4d822fa43a9416741, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  objectIndex: 5

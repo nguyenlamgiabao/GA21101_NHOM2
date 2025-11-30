@@ -4,10 +4,10 @@ using UnityEngine;
 
 public class DontDestroy : MonoBehaviour
 {
-    private static GameObject[] persistentObjects = new GameObject[6];
+    private static GameObject[] persistentObjects = new GameObject[10];
     public int objectIndex;
 
-    void Start()
+    void Awake()
     {
         if (persistentObjects[objectIndex] == null)
         {
@@ -16,7 +16,8 @@ public class DontDestroy : MonoBehaviour
         }
         else if (persistentObjects[objectIndex] != this.gameObject)
         {
-            Destroy(this.gameObject);
+            Destroy(gameObject);  // Destroy ngay trong Awake
         }
     }
 }
+

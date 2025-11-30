@@ -282,7 +282,6 @@ GameObject:
   - component: {fileID: 755650360053619538}
   - component: {fileID: 4528453112094948583}
   - component: {fileID: 8631072441888574424}
-  - component: {fileID: 7374892644294593719}
   - component: {fileID: 1016694031669907062}
   m_Layer: 0
   m_Name: PLAYER
@@ -797,7 +796,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6930588428822796614}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7f26104cc2b9ee4ea0dc7ca76ea318c, type: 3}
   m_Name: 
@@ -817,19 +816,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlayerDefence: 10
   TiLeGiuaDefenceVaDefencePercent: 0.5
---- !u!114 &7374892644294593719
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6930588428822796614}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 512850f3fe9ea3a4d822fa43a9416741, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  objectIndex: 0
 --- !u!114 &1016694031669907062
 MonoBehaviour:
   m_ObjectHideFlags: 0

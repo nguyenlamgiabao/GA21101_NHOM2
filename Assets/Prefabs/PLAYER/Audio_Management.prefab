@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 288571824452290587}
   - component: {fileID: 9033141145543072944}
   - component: {fileID: 3402332166987705465}
-  - component: {fileID: 3026724909604488321}
   m_Layer: 0
   m_Name: Audio_Management
   m_TagString: Untagged
@@ -142,16 +141,3 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &3026724909604488321
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6035348313063497069}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 512850f3fe9ea3a4d822fa43a9416741, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  objectIndex: 1
