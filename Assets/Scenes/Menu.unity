@@ -20646,7 +20646,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 300
+      scalar: 600
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -24759,8 +24759,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetLight: {fileID: 1317422305}
-  minIntensity: -0.5
-  maxIntensity: 1
+  minIntensity: -0.1
+  maxIntensity: 0.5
   flickerSpeed: 5
   lightningChance: 0.001
   lightningIntensity: 10
