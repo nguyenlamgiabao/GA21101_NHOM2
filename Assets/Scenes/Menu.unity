@@ -20757,7 +20757,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 3
       scalar: 0.001
-      minScalar: 0.01
+      minScalar: 0.002
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -37162,7 +37162,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   targetLight: {fileID: 1847124113}
   minIntensity: 0.1
-  maxIntensity: 1
+  maxIntensity: 2
   flickerSpeed: 5
 --- !u!114 &1847124113
 MonoBehaviour:
