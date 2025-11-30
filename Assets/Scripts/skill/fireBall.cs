@@ -16,7 +16,7 @@ public class fireBall : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!collision.gameObject.CompareTag("Player") && !collision.gameObject.CompareTag("fireball"))
+        if (!collision.gameObject.CompareTag("Player") && !collision.gameObject.CompareTag("fireball") && collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("Ground"))
         {
             rb.velocity = Vector3.zero;
             animator.SetTrigger("explosion");

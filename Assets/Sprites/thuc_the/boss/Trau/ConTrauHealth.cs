@@ -24,6 +24,8 @@ public class ConTrauHealth : MonoBehaviour
 
     public AudioClip MooingSound;
 
+    public bool isDead = false;
+
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -125,5 +127,9 @@ public class ConTrauHealth : MonoBehaviour
     public void PlayMooingSound()
     {
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(MooingSound, 1f);
+    }
+    public void SpawnCoins()
+    {
+        GetComponent<SpawnCoin>().SpawnCoins(transform.position, 100);
     }
 }

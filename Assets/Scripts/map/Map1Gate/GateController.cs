@@ -15,6 +15,8 @@ public class GateController : MonoBehaviour
     public GameObject warningText;      // UI cảnh báo
     public TextMeshProUGUI warningTextMeshProUI;
 
+
+    public float timeShowPhongAnDaDuocGiai;
     [Header("Trigger Area")]
     public Collider2D triggerArea;      // vùng để hiện text khi bước vào
 
@@ -31,6 +33,15 @@ public class GateController : MonoBehaviour
 
     void Update()
     {
+        if (timeShowPhongAnDaDuocGiai > 0f)
+        {
+            timeShowPhongAnDaDuocGiai -= Time.deltaTime;
+        }
+        if (gateOpened && timeShowPhongAnDaDuocGiai <= 0f)
+        {
+            warningTextMeshProUI.text = "";
+            if (warningText) warningText.SetActive(false);
+        }
         if (!gateOpened)
         {
             int aliveEnemies = GameObject.FindGameObjectsWithTag(enemyTag).Length;
@@ -68,6 +79,7 @@ public class GateController : MonoBehaviour
         if (warningText) warningText.SetActive(true);
 
         warningTextMeshProUI.text = "Phong ấn đã được giải! Hãy mau đi tìm lối ra.";
+        timeShowPhongAnDaDuocGiai = 1f;
         if (Portal) Portal.SetActive(true);
     }
 }

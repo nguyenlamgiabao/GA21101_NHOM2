@@ -162,7 +162,7 @@ MonoBehaviour:
   m_Follow: {fileID: 1749160450}
   m_Lens:
     FieldOfView: 60
-    OrthographicSize: 5.28
+    OrthographicSize: 2
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -432690,7 +432690,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5.28
+  orthographic size: 2
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -433777,6 +433777,10 @@ PrefabInstance:
       propertyPath: DefenceText
       value: 
       objectReference: {fileID: 1181709632}
+    - target: {fileID: 5537328618615118957, guid: 9c5a41532163f0142b9389ae972655bd, type: 3}
+      propertyPath: CanvasInventory
+      value: 
+      objectReference: {fileID: 1641016528}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,6 +6,7 @@ public class Setting : MonoBehaviour
 {
     public GameObject isOpenSetting;
     private bool isOpen = false;
+
     void Start()
     {
         if (isOpenSetting != null)
@@ -16,9 +17,9 @@ public class Setting : MonoBehaviour
 
     public void openSetting()
     {
-        isOpen = true;
         if (isOpenSetting != null)
         {
+            isOpen = !isOpen; // đảo trạng thái
             isOpenSetting.SetActive(isOpen);
         }
     }
