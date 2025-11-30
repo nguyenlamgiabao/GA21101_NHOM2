@@ -9,7 +9,7 @@ public class UseInventory : MonoBehaviour
     private bool isOpen = false;
     void Start()
     {
-        if (CanvasInventory! = null)
+        if (CanvasInventory != null)
         {
             CanvasInventory.SetActive(isOpen);
         }
