@@ -30,7 +30,7 @@ public class PlayerHealth : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
 
-        // Nếu chưa lưu máu => set full
+        // 3. Load máu từ GameData
         if (GameData.CurrentHealth < 0)
         {
             Health = maxHealth;
@@ -39,10 +39,15 @@ public class PlayerHealth : MonoBehaviour
         else
         {
             Health = GameData.CurrentHealth;
+
+            // nếu máu lưu > maxHealth mới → fix
+            if (Health > maxHealth)
+                Health = maxHealth;
         }
 
         GetComponent<PlayerHPBar>().SetAmountFill(Health, maxHealth);
     }
+
 
     // Update is called once per frame
     void Update()

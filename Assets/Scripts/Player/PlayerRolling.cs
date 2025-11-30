@@ -27,7 +27,7 @@ public class PlayerRolling : MonoBehaviour
     }
     void Player_Rolling()
     {
-        if (Input.GetKeyDown(KeyCode.R) && currentRollCD <= 0f && !GetComponent<PlayerClimbing>().GetClimbStatus() && !GetComponent<WallJump>().GetWallJumpStatus())
+        if (Input.GetKeyDown(KeyCode.LeftShift) && currentRollCD <= 0f && !GetComponent<PlayerClimbing>().GetClimbStatus() && !GetComponent<WallJump>().GetWallJumpStatus())
         {
             animator.SetTrigger("Roll");
             isRolling = true;
