@@ -8,11 +8,11 @@ public class SetCamSize : MonoBehaviour
     [Header("Camera Settings")]
     public float defaultOrthoSize = 1.5f;   // chỉnh theo ý bạn
 
-    CinemachineVirtualCamera vCam;
+    public CinemachineVirtualCamera vCam;
 
     void Awake()
     {
-        vCam = GetComponent<CinemachineVirtualCamera>();
+        //vCam = GetComponent<CinemachineVirtualCamera>();
         ResetCamera();
     }
 

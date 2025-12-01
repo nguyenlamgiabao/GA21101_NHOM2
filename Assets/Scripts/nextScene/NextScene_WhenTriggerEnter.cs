@@ -23,8 +23,16 @@ public class NextScene_WhenTriggerEnter : MonoBehaviour
         {
             CoinUIManager.instance.OnLevelComplete();
             FindObjectOfType<PlayerHealth>().OnLevelComplete();
-            SceneManager.LoadScene(SceneName);
+            NextSceneHolder.nextSceneName = SceneName;
+            SceneManager.LoadScene("RestScene");
+            //SceneManager.LoadScene(SceneName);
 
         }
+    }
+
+
+    public void OnSceneCompleted()
+    {
+        
     }
 }

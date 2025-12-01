@@ -327,9 +327,9 @@ MonoBehaviour:
   - {fileID: 2777124524833795774, guid: 5ca3e2ca6b2ce4b40bcde075782d47ac, type: 3}
   - {fileID: 8105420665011571515, guid: 298fcdfb741b73647af23ea94c62ad24, type: 3}
   bulletPrefabs:
-  - {fileID: 8733085297188583298, guid: 1811cc9f8b06cde41acabee4df1732c9, type: 3}
-  - {fileID: 5956271451878981429, guid: e3d6cab9000691445b6e889342bebe8c, type: 3}
-  - {fileID: 8797819500116996206, guid: 456180c3bf4a7114d911faafcb544829, type: 3}
+  - {fileID: 6645898814078913612, guid: 1146e0a86f7984d4a88e5518c3e1eea4, type: 3}
+  - {fileID: 3388082342202412473, guid: 97a71c313cb6255488b7ecd7894cd28f, type: 3}
+  - {fileID: 7149899571421178317, guid: 26448ac95e7a3a34eb541cddb18dada0, type: 3}
   - {fileID: 1223593744385553617, guid: 143362bc6a9883341aec8c1d70279214, type: 3}
   - {fileID: 5381488534327251220, guid: 47b00a3170f5b224dbf67ba7dd80c6da, type: 3}
   bulletWarningPrefab: {fileID: 744501089517324934, guid: 7ef21e557dd3e8e4882a5a3b68d770af, type: 3}
@@ -338,10 +338,10 @@ MonoBehaviour:
   flySpeed: 3
   prepareTime: 1
   afterAttackDelay: 1
-  attackCount: 5
+  attackCount: 10
   warningLeadTime: 0.5
-  bulletCount: 12
-  bulletSpeed: 8
+  bulletCount: 20
+  bulletSpeed: 20
 --- !u!212 &715184655
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -13022,6 +13022,10 @@ PrefabInstance:
       propertyPath: HealthBarImage
       value: 
       objectReference: {fileID: 53448498}
+    - target: {fileID: 2249217655097382846, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: GameOverUI
+      value: 
+      objectReference: {fileID: 1867327599}
     - target: {fileID: 6930588428822796614, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: m_Name
       value: PLAYER
@@ -13421,6 +13425,11 @@ PrefabInstance:
       addedObject: {fileID: 1121213158}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
+--- !u!1 &1867327599 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 238359512170373256, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
+  m_PrefabInstance: {fileID: 1867327598}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2113120313
 GameObject:
   m_ObjectHideFlags: 0

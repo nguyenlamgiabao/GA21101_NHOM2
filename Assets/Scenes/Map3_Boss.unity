@@ -29730,6 +29730,10 @@ PrefabInstance:
       propertyPath: maxHealth
       value: 1500
       objectReference: {fileID: 0}
+    - target: {fileID: 2249217655097382846, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: GameOverUI
+      value: 
+      objectReference: {fileID: 795367973}
     - target: {fileID: 6930588428822796614, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: m_Name
       value: PLAYER
@@ -29800,7 +29804,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5989142471275290730, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
+      insertIndex: 3
+      addedObject: {fileID: 1266473588}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
 --- !u!114 &795367971 stripped
@@ -29814,6 +29821,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!224 &795367972 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5989142471275290730, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
+  m_PrefabInstance: {fileID: 795367970}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &795367973 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 238359512170373256, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
+  m_PrefabInstance: {fileID: 795367970}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &812749775
 GameObject:
   m_ObjectHideFlags: 0
@@ -41906,17 +41923,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1266473587}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1032936211}
-  m_Father: {fileID: 1500904930}
+  m_Father: {fileID: 795367972}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0.83365, y: -121}
+  m_AnchoredPosition: {x: 0.83361816, y: -121}
   m_SizeDelta: {x: 475.6093, y: 227.3719}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1266473589
@@ -42748,7 +42765,6 @@ RectTransform:
   - {fileID: 419105948}
   - {fileID: 1646259962}
   - {fileID: 208370521}
-  - {fileID: 1266473588}
   - {fileID: 111935255}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

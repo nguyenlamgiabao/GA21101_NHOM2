@@ -141122,6 +141122,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2249217655097382846, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: GameOverUI
+      value: 
+      objectReference: {fileID: 1916644072}
     - target: {fileID: 4553106667386100481, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.31
@@ -147340,7 +147344,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 1.5
+  orthographic size: 2
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -147365,7 +147369,7 @@ Transform:
   m_GameObject: {fileID: 1584039411}
   serializedVersion: 2
   m_LocalRotation: {x: -0.000000001774282, y: 0.00000002193018, z: 3.8910325e-17, w: 1}
-  m_LocalPosition: {x: -21.999477, y: -5.52938, z: -10}
+  m_LocalPosition: {x: -23.9, y: -5.529, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -148214,7 +148218,7 @@ MonoBehaviour:
   m_Follow: {fileID: 433988488}
   m_Lens:
     FieldOfView: 60
-    OrthographicSize: 1.5
+    OrthographicSize: 2
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -148259,7 +148263,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f453f694addf4275988fac205bc91968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_BoundingShape2D: {fileID: 1775123535}
+  m_BoundingShape2D: {fileID: 0}
   m_Damping: 0.5
   m_MaxWindowSize: -1
   m_Padding: 0
@@ -148423,6 +148427,11 @@ PrefabInstance:
 --- !u!4 &1916644071 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5900247972301833119, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
+  m_PrefabInstance: {fileID: 1916644070}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1916644072 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 238359512170373256, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
   m_PrefabInstance: {fileID: 1916644070}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1958695263

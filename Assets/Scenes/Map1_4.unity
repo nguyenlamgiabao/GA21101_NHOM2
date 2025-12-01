@@ -430998,6 +430998,17 @@ PrefabInstance:
       addedObject: {fileID: 511921355}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
+--- !u!114 &1126706934 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5317631514010058729, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
+  m_PrefabInstance: {fileID: 1126706933}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1162285862
 GameObject:
   m_ObjectHideFlags: 0
@@ -432715,7 +432726,7 @@ Transform:
   m_GameObject: {fileID: 1382776440}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.4288926, y: -12.816259, z: -10}
+  m_LocalPosition: {x: -4.9629, y: -13.3064, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -433315,7 +433326,7 @@ PrefabInstance:
     - target: {fileID: 2241272370205246004, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: HealthBarImage
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1126706934}
     - target: {fileID: 4010787747459678368, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: mapLevel
       value: -1
