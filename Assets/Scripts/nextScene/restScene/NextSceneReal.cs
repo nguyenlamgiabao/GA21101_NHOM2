@@ -6,10 +6,12 @@ using UnityEngine.SceneManagement;
 
 public class NextSceneReal : MonoBehaviour
 {
-
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            FindAnyObjectByType<PlayerHealth>().OnLevelComplete();
-            SceneManager.LoadScene(NextSceneHolder.nextSceneName);
+            if (collision.gameObject.CompareTag("Player"))
+            {
+                FindAnyObjectByType<PlayerHealth>().OnLevelComplete();
+                SceneManager.LoadScene(NextSceneHolder.nextSceneName);
+            }
         }
 }

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class SpawnParticle : MonoBehaviour
 {
-    public GameObject FlamePrefabs;
+    public GameObject[] FlamePrefabs;
     public Transform FlamePoint;
 
     [Header("Dust control")]
@@ -12,9 +12,18 @@ public class SpawnParticle : MonoBehaviour
     public Transform dustPoint;
     public GameObject dustPrefab_Jump;
 
+    public PlayerAttack PlayerAttack;
+    
     public int skillChoice;
 
     public float ChiSoGiamKhiSpawn = 1f;
+
+
+    private void Start()
+    {
+        PlayerAttack = GetComponent<PlayerAttack>();
+
+    }
     public void SpawnFlame()
     {
         if (FindObjectOfType<Chouse>() != null)
@@ -23,8 +32,32 @@ public class SpawnParticle : MonoBehaviour
         }
         if (skillChoice == 1)
         {
-            GameObject dust = Instantiate(FlamePrefabs, FlamePoint.position, Quaternion.identity);
-            Destroy(dust, 0.6f);
+            if (PlayerAttack.GetAttackCount() != 3 && PlayerAttack.GetAttackCount() == 1)
+            {
+                GameObject dust = Instantiate(FlamePrefabs[0], FlamePoint.position, Quaternion.identity);
+                if (transform.localScale.x > 0)
+                {
+                    dust.transform.localScale = new Vector3(1f, 1f, 1f);
+                }
+                else if (transform.localScale.x < 0)
+                {
+                    dust.transform.localScale = new Vector3(-1f, 1f, 1f);
+                }
+                Destroy(dust, 0.1f);
+            }
+            else if( PlayerAttack.GetAttackCount() != 3 && PlayerAttack.GetAttackCount() != 1)
+            {
+                GameObject dust = Instantiate(FlamePrefabs[1], FlamePoint.position, Quaternion.identity);
+                if (transform.localScale.x > 0)
+                {
+                    dust.transform.localScale = new Vector3(1f, 1f, 1f);
+                }
+                else if (transform.localScale.x < 0)
+                {
+                    dust.transform.localScale = new Vector3(-1f, 1f, 1f);
+                }
+                Destroy(dust, 0.1f);
+            }
         }
     }
     public void SpawnDust()
