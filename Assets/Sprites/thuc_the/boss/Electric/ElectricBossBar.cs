@@ -15,6 +15,8 @@ public class ElectricBossBar : MonoBehaviour
     public AudioClip ElectricExplosionSound;
 
     private Animator Animator;
+
+    public GameObject objToTurnOn;
     private void Start()
     {
         Animator = GetComponent<Animator>();
@@ -53,6 +55,7 @@ public class ElectricBossBar : MonoBehaviour
         Health -= DamageTaken;
         if (Health <= 0f)
         {
+            objToTurnOn.SetActive(true);
             Dead();
         }
         ChangeFillAmount();

@@ -24,6 +24,8 @@ public class DaChanDuongController : MonoBehaviour
 
     public GameObject nextSceneObj;
 
+    public float TimeShowBreakIt = 0f;
+
     private void Start()
     {
         BiaDa = FindAnyObjectByType<BiaDa>();
@@ -31,6 +33,14 @@ public class DaChanDuongController : MonoBehaviour
     }
     private void Update()
     {
+        if ( TimeShowBreakIt> 0f)
+        {
+            TimeShowBreakIt -= Time.deltaTime;
+        }
+        if (BiaDa.AllowIndex == 2 && TimeShowBreakIt <= 0f)
+        {
+            textChanDuong.text = "";
+        }
         if (BiaDa.AllowIndex < 2 && isPlayerIn)
         {
             isPlayerIn = false;
@@ -70,6 +80,7 @@ public class DaChanDuongController : MonoBehaviour
         if (collision.gameObject.CompareTag("Player") && BiaDa.AllowIndex == 2)
         {
             textChanDuong.text = "Hãy phá hủy nó!";
+            TimeShowBreakIt = 1f;
         }
     }
     private void OnTriggerExit2D(Collider2D collision)

@@ -2827,7 +2827,6 @@ GameObject:
   - component: {fileID: 7785527914603145440}
   - component: {fileID: 5649011409805140098}
   - component: {fileID: 4551627995044824934}
-  - component: {fileID: 1801497415154939001}
   m_Layer: 5
   m_Name: InventoryCanvas
   m_TagString: Untagged
@@ -2919,19 +2918,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &1801497415154939001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5462592122376369812}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 512850f3fe9ea3a4d822fa43a9416741, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  objectIndex: 3
 --- !u!1 &5475149744062065365
 GameObject:
   m_ObjectHideFlags: 0

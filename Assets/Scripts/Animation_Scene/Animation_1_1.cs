@@ -40,6 +40,9 @@ public class Animation_1_1 : MonoBehaviour
 
     private bool ended = false;
 
+
+    public GameObject Thoai;
+    public GameObject enterText;
     private void Start()
     {
         if (blackFade) blackFade.alpha = 1f;
@@ -76,6 +79,8 @@ public class Animation_1_1 : MonoBehaviour
         // Bắt đầu thoại
         if (timer >= voiceStartTime && step == 0)
         {
+            Thoai.SetActive(true);
+            enterText.SetActive(true);
             step = 1;
             StartDialogue();
             timer = 0f;
@@ -102,13 +107,17 @@ public class Animation_1_1 : MonoBehaviour
             "Ồ... Cuối cùng ngươi cũng đã tỉnh dậy rồi..",
             "Bạn: Grr grr.",
             ".....",
-            "Ngươi đang hỏi tên ta à? Ta tên là Elenor",
+            "Ngươi đang hỏi tên ta à? Ta tên là Elenor.",
             "Elenor: Khụ khụ...",
             "Elenor: Ngươi có cảm thấy khác lạ không?",
             "(Bạn cảm thấy trống rỗng)",
-            "Linh hồn của ngươi đã bị tước đoạt",
-            "Giờ thì đứng lên đi...",
-            "Hãy chiến đấu... nếu không muốn biến mất hoàn toàn!"
+            "Linh hồn của ngươi đã bị tước đoạt.",
+            "Bạn: A...i...Ai?",
+            "Elenor: Đã từ rất lâu rồi.",
+            "Elenor: Ngày xửa ngày xưa.",
+            "Bạn: Zzzz",
+            "Elenor: Nói chung là ta bị hắn phong ấn ở đây vào nhiều năm trước. Giờ ta sẽ đưa 1 phần linh hồn của ta cho ngươi.",
+            "Elenor: Chỉ cần ngươi tiêu diệt hắn là được."
             //1 2 6
         };
 

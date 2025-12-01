@@ -7560,6 +7560,10 @@ PrefabInstance:
       value: SetCamSize
       objectReference: {fileID: 0}
     - target: {fileID: 1903377425353490924, guid: c3d9d02f9705e2b4581aadc065f0eda8, type: 3}
+      propertyPath: vCam
+      value: 
+      objectReference: {fileID: 1560373922}
+    - target: {fileID: 1903377425353490924, guid: c3d9d02f9705e2b4581aadc065f0eda8, type: 3}
       propertyPath: defaultOrthoSize
       value: 1.5
       objectReference: {fileID: 0}
@@ -14671,6 +14675,7 @@ MonoBehaviour:
   sealEffect: {fileID: 1025481220}
   warningText: {fileID: 1833676145}
   warningTextMeshProUI: {fileID: 1819359283}
+  timeShowPhongAnDaDuocGiai: 0
   triggerArea: {fileID: 1211016231}
 --- !u!4 &1211016234
 Transform:

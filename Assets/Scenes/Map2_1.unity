@@ -1757,6 +1757,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
+--- !u!1 &514113972 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 238359512170373256, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
+  m_PrefabInstance: {fileID: 514113971}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &523154495
 GameObject:
   m_ObjectHideFlags: 0
@@ -3532,6 +3537,7 @@ MonoBehaviour:
   lightningChance: 0
   lightningIntensity: 3
   lightningDuration: 0.2
+  audioSource: {fileID: 0}
   lightningSound: {fileID: 0}
 --- !u!114 &1177281404
 MonoBehaviour:
@@ -314324,6 +314330,10 @@ PrefabInstance:
       propertyPath: HealthBarImage
       value: 
       objectReference: {fileID: 663901674}
+    - target: {fileID: 2249217655097382846, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: GameOverUI
+      value: 
+      objectReference: {fileID: 514113972}
     - target: {fileID: 3891283226357473616, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: wallJumpForce
       value: 5
