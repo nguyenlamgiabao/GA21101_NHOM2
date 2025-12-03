@@ -133,7 +133,7 @@ public class PlayerAttack : MonoBehaviour
     }
     void PlayerJumpAttack()
     {
-        if (Input.GetKey(KeyCode.S) && !isGrounded && Input.GetMouseButtonDown(0) && !isClimbing)
+        if (Input.GetKey(KeyCode.S) && !isGrounded && Input.GetKey(KeyCode.Space) && !isClimbing)
         {
             Attack_Damage = JumpAttack_Damage;
             animator.SetTrigger("jumpAttack");

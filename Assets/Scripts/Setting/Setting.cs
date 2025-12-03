@@ -1,10 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.SearchService;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Setting : MonoBehaviour
 {
     public GameObject isOpenSetting;
+    private SceneManager scene;
     private bool isOpen = false;
 
     void Start()
@@ -17,6 +20,9 @@ public class Setting : MonoBehaviour
 
     void Update()
     {
+
+
+
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (isOpen)
@@ -35,6 +41,9 @@ public class Setting : MonoBehaviour
         isOpen = true;
         if (isOpenSetting != null)
         {
+            Time.timeScale = 0f;
+            if (SceneManager.GetActiveScene().name == "Menu")
+                Time.timeScale = 1f;
             isOpenSetting.SetActive(isOpen);
         }
     }
@@ -44,6 +53,7 @@ public class Setting : MonoBehaviour
         isOpen = false;
         if (isOpenSetting != null)
         {
+            Time.timeScale = 1f;
             isOpenSetting.SetActive(isOpen);
         }
     }

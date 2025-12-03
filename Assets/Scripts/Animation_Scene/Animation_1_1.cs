@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class Animation_1_1 : MonoBehaviour
 {
@@ -30,6 +31,8 @@ public class Animation_1_1 : MonoBehaviour
     private bool stoodUp;
 
     // Typewriter state
+    public RectTransform dialogueBox;
+    public float maxWidth = 600f;
     private string[] lines;
     private int lineIndex = 0;
     private bool isTyping = false;
@@ -43,6 +46,7 @@ public class Animation_1_1 : MonoBehaviour
 
     public GameObject Thoai;
     public GameObject enterText;
+    public GameObject spaceText;
     private void Start()
     {
         if (blackFade) blackFade.alpha = 1f;
@@ -81,6 +85,7 @@ public class Animation_1_1 : MonoBehaviour
         {
             Thoai.SetActive(true);
             enterText.SetActive(true);
+            spaceText.SetActive(true);
             step = 1;
             StartDialogue();
             timer = 0f;
@@ -104,21 +109,21 @@ public class Animation_1_1 : MonoBehaviour
         // Thoại mới – vibe dark fantasy
         lines = new string[]
         {
-            "Ồ... Cuối cùng ngươi cũng đã tỉnh dậy rồi..",
-            "Bạn: Grr grr.",
-            ".....",
-            "Ngươi đang hỏi tên ta à? Ta tên là Elenor.",
-            "Elenor: Khụ khụ...",
-            "Elenor: Ngươi có cảm thấy khác lạ không?",
-            "(Bạn cảm thấy trống rỗng)",
-            "Linh hồn của ngươi đã bị tước đoạt.",
-            "Bạn: A...i...Ai?",
-            "Elenor: Đã từ rất lâu rồi.",
-            "Elenor: Ngày xửa ngày xưa.",
-            "Bạn: Zzzz",
-            "Elenor: Nói chung là ta bị hắn phong ấn ở đây vào nhiều năm trước. Giờ ta sẽ đưa 1 phần linh hồn của ta cho ngươi.",
-            "Elenor: Chỉ cần ngươi tiêu diệt hắn là được."
-            //1 2 6
+                "???: Ồ... Cuối cùng ngươi cũng đã tỉnh dậy rồi.",
+                "Bạn: Grr grr.",
+                "Bạn: ...",
+                "???: Ngươi đang hỏi tên ta à? Ta tên là Elenor.",
+                "Elenor: Ngươi có cảm thấy khác lạ không?",
+                "(Bạn cảm thấy trống rỗng)",
+                "Elenor: Linh hồn của ngươi đã bị tước đoạt.",
+                "Bạn: A...i...Ai?",
+                "Elenor: Đã từ rất lâu rồi.",
+                "Elenor: Ngày xửa ngày xưa.",
+                "Bạn: Zzzz",
+                "Elenor: Nói chung là ta bị hắn phong ấn ở đây vào nhiều năm trước." +
+                "Giờ ta sẽ đưa 1 phần linh hồn của ta cho ngươi.",
+                "Elenor: Chỉ cần ngươi tiêu diệt hắn là được."
+            //1 2 7
         };
 
         lineIndex = 0;
@@ -133,17 +138,34 @@ public class Animation_1_1 : MonoBehaviour
 
         foreach (char c in lines[lineIndex])
         {
-            if (skipAll) yield break;
-
             subtitleText.text += c;
 
-            if (beepClip != null && lineIndex != 1 && lineIndex != 2 && lineIndex != 6)
+            yield return null; // chờ TMP tính wrap
+
+            ResizeBoxToText();
+
+            if (beepClip != null && lineIndex != 1 && lineIndex != 2 && lineIndex != 5)
                 beepSource.PlayOneShot(beepClip);
 
             yield return new WaitForSeconds(typeSpeed);
         }
 
         isTyping = false;
+    }
+
+
+    void ResizeBoxToText()
+    {
+        // bắt TMP update
+        LayoutRebuilder.ForceRebuildLayoutImmediate(subtitleText.rectTransform);
+
+        // Tính chiều cao cần thiết
+        Vector2 preferred = subtitleText.GetPreferredValues(subtitleText.text, maxWidth, 0f);
+
+        float height = preferred.y + 150f; // padding 20 top/bot
+
+        // Chỉ chỉnh chiều cao, không chỉnh chiều rộng
+        dialogueBox.sizeDelta = new Vector2(maxWidth, height);
     }
 
     void HandleDialogueInput()
@@ -170,8 +192,16 @@ public class Animation_1_1 : MonoBehaviour
             if (isTyping)
             {
                 StopAllCoroutines();
+
+                // In toàn bộ text ngay lập tức
                 subtitleText.text = lines[lineIndex];
                 isTyping = false;
+
+                // FIX QUAN TRỌNG: Rebuild lại layout
+                ResizeBoxToText();
+                StartCoroutine(ForceRebuildNextFrame());
+
+                return;
             }
             else
             {
@@ -185,6 +215,12 @@ public class Animation_1_1 : MonoBehaviour
                 StartCoroutine(TypeLine());
             }
         }
+    }
+
+    IEnumerator ForceRebuildNextFrame()
+    {
+        yield return null; // chờ 1 frame để TMP tính lại wrap
+        ResizeBoxToText();
     }
 
     void DialogueFinished()

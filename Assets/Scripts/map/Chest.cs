@@ -39,7 +39,7 @@ public class Chest : MonoBehaviour
     {
         opened = true;
         anim.Play("ChestOpen");    // chạy animation mở 1 lần
-        SpawnMoney();              // gọi hàm spawn tiền
+        SpawnMoney();        // vẫn rơi vàng
 
 
         Destroy(gameObject, 0.8f);
@@ -50,6 +50,7 @@ public class Chest : MonoBehaviour
         int randomCoins = Random.Range(minAward, maxAward);
         FindObjectOfType<SpawnCoin>().SpawnCoins(transform.position, randomCoins);
     }
+
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
