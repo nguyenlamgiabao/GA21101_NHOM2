@@ -21,7 +21,12 @@ public class MoDau : MonoBehaviour
     public DialogueUI dialogue;
 
     public CinemachineVirtualCamera cam;
+    public bool isDoneTalk= false;
 
+    public GameObject PlayerHealthBar;
+    public GameObject bossBar;
+
+    public float oldCamSize;
     [Header("Soul Prefabs")]
     //public GameObject playerSoul;
     //public GameObject elenorSoul;
@@ -31,14 +36,41 @@ public class MoDau : MonoBehaviour
     public string nextScene;
 
     bool isCutsceneStarted = false;
-
+    public CinemachineConfiner2D confiner;
+    float t = 0f;
+    bool startZoom = false;
     private void Start()
     {
+        oldCamSize  = cam.m_Lens.OrthographicSize;
         player = FindAnyObjectByType<Player>();
         PlayerAttack = FindAnyObjectByType<PlayerAttack>();
         playerRolling = FindAnyObjectByType<PlayerRolling>();
         PlayerJump = FindAnyObjectByType<PlayerJump>();
         PlayerHealth = FindAnyObjectByType<PlayerHealth>();
+    }
+    private void Update()
+    {
+        if (isDoneTalk)
+        {
+            startZoom = true;
+            isDoneTalk = false; // để nó không reset t hoài
+            t = 0f;
+        }
+
+        if (startZoom)
+        {
+            float duration = 3f;
+            t += Time.deltaTime;
+
+            cam.m_Lens.OrthographicSize =
+                Mathf.Lerp(cam.m_Lens.OrthographicSize, 2f, t / duration);
+
+            confiner.InvalidateCache();
+
+            if (t >= duration)
+                startZoom = false;
+        }
+
     }
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -56,13 +88,17 @@ public class MoDau : MonoBehaviour
 
         // Dialogue
         cam.Follow = player.transform;
+        cam.m_Lens.OrthographicSize = 0.5f;
+        confiner.InvalidateCache();
         yield return dialogue.Show("Bạn", "Ta… ta không ngờ lại có một người anh như ngươi…");
         cam.Follow = boss.transform;
-        yield return dialogue.Show("Boss", "Mày không còn là em tao nữa...");
-        yield return dialogue.Show("Boss", "Chỉ cần hấp thụ linh hồn mày tao sẽ bất bại!");
+        yield return dialogue.Show("Anh trai", "Mày không còn là em tao nữa...");
+        yield return dialogue.Show("Anh trai", "Chỉ cần hấp thụ linh hồn mày tao sẽ bất bại!");
         cam.Follow = elenor.transform;
         yield return dialogue.Show("Elenor", "Không được! Chúng ta sẽ ngăn cản ngươi!");
         cam.Follow = player.transform;
+        isDoneTalk = true;
+        confiner.InvalidateCache();
         yield return dialogue.Show("Chỉ dẫn", "Ấn chuột để tấn công. A D di chuyển.");
 
         // Unlock controls
@@ -87,7 +123,12 @@ public class MoDau : MonoBehaviour
         boss.EnableAI(false);
 
         elenor.enabled = false;
+        elenor.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
+
+        bossBar.SetActive(false);
+        PlayerHealthBar.SetActive(false);
     }
+
 
     void UnlockAll()
     {
@@ -98,6 +139,9 @@ public class MoDau : MonoBehaviour
         PlayerHealth.enabled = true;
         boss.enabled = true;
         elenor.enabled = true;
+
+        bossBar.SetActive(true);
+        PlayerHealthBar.SetActive(true);
     }
 
 
@@ -108,9 +152,17 @@ public class MoDau : MonoBehaviour
         LockAll();
 
         // Dialogue
-        yield return dialogue.Show("Boss", "Đợi! Đợi đã… tha cho ta! Chúng ta vẫn là gia đình…");
+        cam.Follow = boss.transform;
+        cam.m_Lens.OrthographicSize = 0.5f;
+        confiner.InvalidateCache();
+        yield return dialogue.Show("Anh trai", "Đợi! Đợi đã… tha cho ta! Chúng ta vẫn là gia đình…");
+        cam.Follow = elenor.transform;
         yield return dialogue.Show("Elenor", "Đừng tin hắn! Hắn lừa đấy!");
-
+        cam.Follow = player.transform;
+        yield return dialogue.Show("Bạn", "Được! Đi đi!...");
+        cam.Follow = boss.transform;
+        yield return dialogue.Show("Anh trai", "Hehe ta đùa thôi.");
+        isDoneTalk = true;
         yield return new WaitForSeconds(1.5f);
 
         // Boss đâm Elenor
@@ -118,11 +170,13 @@ public class MoDau : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
 
         // Elenor chết
+        elenor.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
         elenor.GetComponent<Animator>().Play("dead");
         elenor.enabled = false;
 
         yield return new WaitForSeconds(0.5f);
 
+        cam.Follow = player.transform;
         // Boss chạy ra khỏi khung hình
         boss.EnableAI(false);
         Vector3 offscreenPos = boss.transform.position + new Vector3(10f, 0, 0);
@@ -151,14 +205,14 @@ public class MoDau : MonoBehaviour
 
         yield return new WaitForSeconds(0.5f);
 
-        // Fade to black kiểu chớp tắt (nhắm mắt)
+        // Fade to black 
         if (fadeCanvas != null)
         {
             float fadeDuration = 1f;
             float timer = 0f;
             while (timer < fadeDuration)
             {
-                fadeCanvas.alpha = Mathf.Sin(timer / fadeDuration * Mathf.PI); // nhấp nháy kiểu chớp
+                fadeCanvas.alpha = timer / fadeDuration;
                 timer += Time.deltaTime;
                 yield return null;
             }

@@ -190,7 +190,44 @@ public class BossCutScene : MonoBehaviour
             yield return new WaitForSeconds(0.1f);
             rb.simulated = true;
         }
+        StartCoroutine(DashDanStabPlayer());
         player.GetComponent<Animator>().SetBool("isCrouch", true);
+    }
+    IEnumerator DashDanStabPlayer()
+    {
+        GameObject el = GameObject.FindWithTag("Player");
+        if (el == null) { Debug.LogWarning("[Boss] Player not found"); yield break; }
+
+        Transform target = el.transform;
+
+        // If using physics, temporarily disable simulation so animator/physics don't fight
+        bool usingPhysics = (moveMode == Mode.Physics && rb != null);
+        if (usingPhysics)
+        {
+            rb.simulated = false;
+        }
+
+        float t = 0f;
+        Vector3 start = transform.position;
+        Flip(Mathf.Sign(target.position.x - transform.position.x));
+        while (t < dashDuration)
+        {
+            t += Time.deltaTime;
+            transform.position = Vector3.Lerp(start, target.position, t / dashDuration);
+            yield return null;
+        }
+
+        // ensure exactly on target
+        transform.position = target.position;
+        PlayAnimOnce("attack");   // dùng anim.Play bằng tên clip "attack"
+        yield return null;
+
+        // re-enable physics after small delay
+        if (usingPhysics)
+        {
+            yield return new WaitForSeconds(0.1f);
+            rb.simulated = true;
+        }
     }
 
     // ---------------- Animation-safe play helper ----------------
@@ -222,8 +259,8 @@ public class BossCutScene : MonoBehaviour
     void Flip(float dirX)
     {
         if (dirX == 0) return;
-        float sx = dirX > 0 ? 1f : -1f;
-        transform.localScale = new Vector3(sx, 1f, 1f);
+        float sx = dirX > 0 ? Mathf.Abs(transform.localScale.x) : -Mathf.Abs(transform.localScale.x);
+        transform.localScale = new Vector3(sx, transform.localScale.y, transform.localScale.z);
     }
 
     // ---------------- Animation events ----------------
