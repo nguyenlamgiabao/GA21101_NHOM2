@@ -1,0 +1,774 @@
+fileFormatVersion: 2
+guid: d52aebf66b229564c89ce878a98f0508
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1370
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3504b61cacbd3354e8839392182d9694
+      internalID: 783019114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_1
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 1370
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c3fd680f5fa24a49b0112cf505b2df9
+      internalID: -1421351011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_2
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 1370
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a68879b58ec0b849b1071cd97935c90
+      internalID: -2075141465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_3
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 1370
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a287798aee288954f80f1c62bb9fd656
+      internalID: 324145036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_4
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 1370
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2f07278a24daf545a2f596065c3f995
+      internalID: -1200824980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1096
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5673812ca13f5684f800b9eae8389727
+      internalID: -320303810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_6
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 1096
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26103d6f0e9825a469c33d9892d1e0dc
+      internalID: 1401849309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_7
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 1096
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a207f85e1854c80489df724f8359c1a1
+      internalID: 1067637099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_8
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 1096
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d5828b554c26bb41a158a604e0d410b
+      internalID: -1750948341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_9
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 1096
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c91dd3682297b44eaa433b00deea616
+      internalID: -741613777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 822
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8bb93e6ae562f84bb59b13c3922bf08
+      internalID: 601553426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_11
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 822
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24011f834b8d83a44a1148befefad58f
+      internalID: 2044206565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_12
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 822
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07199a269cabaaf4cbc99bdddf9e970b
+      internalID: 1718097976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_13
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 822
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3ce9acff4547784b9b85311575a2bfe
+      internalID: -1488347847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_14
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 822
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc7162b3fe26520439efb4f47be44bd1
+      internalID: -580187890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 548
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a10263bd1fb45b049b2ef1cfd583138b
+      internalID: 2143823931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_16
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 548
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 892693a71258ad9489a4b5e9ccd1b1c7
+      internalID: 456830069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_17
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 548
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00dc91b86142a8e41a7eb207d35e55f7
+      internalID: -171065074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_18
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 548
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a7d20ea3fec2864da9a3529a96033f9
+      internalID: -1018824098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_19
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 548
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e36f6855fa17e854e910f3bb34e30343
+      internalID: -669314004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 274
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbfc08f1f5ad6874dad54b2b16f1a3d7
+      internalID: 1378203260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_21
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 274
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbc033d9e1bb23a4f8a4cdf66672d969
+      internalID: 285003932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_22
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 274
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 052deb9c304bd6c47bc18c6fce330964
+      internalID: 368884524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_23
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 274
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19447e554e41f4b468d1cd7a5cfd4932
+      internalID: -1652523326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_24
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 274
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c0fb58559ee7a34aae6199a11c47b8e
+      internalID: 199195539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1565e9464e2eea4ba5fb6bcaa1c3e2a
+      internalID: 1547439071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_26
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 0
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02f5866c45f212347b377ac56925e533
+      internalID: 1684802465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_27
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 0
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e74d913fd5f71e24cafcb3151a3bf4be
+      internalID: -1160126314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_28
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 0
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ee5df21dc6d9044c9c83f245a7680b2
+      internalID: 1426923235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow blizzard sheet frame size 484x274_29
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 0
+        width: 484
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21f91e997d7e7fd4ca3fddd6dec00c43
+      internalID: 1558003420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Snow blizzard sheet frame size 484x274_0: 783019114
+      Snow blizzard sheet frame size 484x274_1: -1421351011
+      Snow blizzard sheet frame size 484x274_10: 601553426
+      Snow blizzard sheet frame size 484x274_11: 2044206565
+      Snow blizzard sheet frame size 484x274_12: 1718097976
+      Snow blizzard sheet frame size 484x274_13: -1488347847
+      Snow blizzard sheet frame size 484x274_14: -580187890
+      Snow blizzard sheet frame size 484x274_15: 2143823931
+      Snow blizzard sheet frame size 484x274_16: 456830069
+      Snow blizzard sheet frame size 484x274_17: -171065074
+      Snow blizzard sheet frame size 484x274_18: -1018824098
+      Snow blizzard sheet frame size 484x274_19: -669314004
+      Snow blizzard sheet frame size 484x274_2: -2075141465
+      Snow blizzard sheet frame size 484x274_20: 1378203260
+      Snow blizzard sheet frame size 484x274_21: 285003932
+      Snow blizzard sheet frame size 484x274_22: 368884524
+      Snow blizzard sheet frame size 484x274_23: -1652523326
+      Snow blizzard sheet frame size 484x274_24: 199195539
+      Snow blizzard sheet frame size 484x274_25: 1547439071
+      Snow blizzard sheet frame size 484x274_26: 1684802465
+      Snow blizzard sheet frame size 484x274_27: -1160126314
+      Snow blizzard sheet frame size 484x274_28: 1426923235
+      Snow blizzard sheet frame size 484x274_29: 1558003420
+      Snow blizzard sheet frame size 484x274_3: 324145036
+      Snow blizzard sheet frame size 484x274_4: -1200824980
+      Snow blizzard sheet frame size 484x274_5: -320303810
+      Snow blizzard sheet frame size 484x274_6: 1401849309
+      Snow blizzard sheet frame size 484x274_7: 1067637099
+      Snow blizzard sheet frame size 484x274_8: -1750948341
+      Snow blizzard sheet frame size 484x274_9: -741613777
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -8680,18 +8680,6 @@ PrefabInstance:
       propertyPath: FlamePrefabs
       value: 
       objectReference: {fileID: 2905285692514028487, guid: 17820851a2abc3946be0b1735685c85b, type: 3}
-    - target: {fileID: 1485818777651392665, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
-      propertyPath: FlamePrefabs.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1485818777651392665, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
-      propertyPath: FlamePrefabs.Array.data[0]
-      value: 
-      objectReference: {fileID: 3246848289985511452, guid: aa1d2deca3a15fb4685a82d0304a653e, type: 3}
-    - target: {fileID: 1485818777651392665, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
-      propertyPath: FlamePrefabs.Array.data[1]
-      value: 
-      objectReference: {fileID: 2905285692514028487, guid: 17820851a2abc3946be0b1735685c85b, type: 3}
     - target: {fileID: 2061908548692506168, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.26
@@ -8747,10 +8735,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6930588428822796614, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1611373791}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
 --- !u!1 &545281565
 GameObject:
@@ -45460,24 +45445,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!1 &1611373790 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6930588428822796614, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
-  m_PrefabInstance: {fileID: 536774362}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1611373791
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1611373790}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad27bf5e5675c6540a81384de141854f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ghostPrefab: {fileID: 3003977764262204279, guid: 68b51d40b08cc3544927d60f65bcbfee, type: 3}
 --- !u!1001 &1646383018
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45489,6 +45456,10 @@ PrefabInstance:
     - target: {fileID: 869381869352037239, guid: f5b7c2c722a0f3142bebc092484affc9, type: 3}
       propertyPath: m_Name
       value: FlameSkills
+      objectReference: {fileID: 0}
+    - target: {fileID: 869381869352037239, guid: f5b7c2c722a0f3142bebc092484affc9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8392814972895822877, guid: f5b7c2c722a0f3142bebc092484affc9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -48701,6 +48672,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: fireSlashup
       objectReference: {fileID: 0}
+    - target: {fileID: 2905285692514028487, guid: 17820851a2abc3946be0b1735685c85b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -48778,6 +48753,10 @@ PrefabInstance:
     - target: {fileID: 3246848289985511452, guid: aa1d2deca3a15fb4685a82d0304a653e, type: 3}
       propertyPath: m_Name
       value: fireSlashDown
+      objectReference: {fileID: 0}
+    - target: {fileID: 3246848289985511452, guid: aa1d2deca3a15fb4685a82d0304a653e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5765600707924579434, guid: aa1d2deca3a15fb4685a82d0304a653e, type: 3}
       propertyPath: m_LocalPosition.x
