@@ -283,6 +283,7 @@ GameObject:
   - component: {fileID: 4528453112094948583}
   - component: {fileID: 8631072441888574424}
   - component: {fileID: 1016694031669907062}
+  - component: {fileID: 5360648108119932449}
   m_Layer: 0
   m_Name: PLAYER
   m_TagString: Player
@@ -424,11 +425,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb85331b082d11445a6a8e2958b6f97c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  FlamePrefabs: {fileID: 869381869352037239, guid: f5b7c2c722a0f3142bebc092484affc9, type: 3}
+  FlamePrefabs:
+  - {fileID: 3246848289985511452, guid: aa1d2deca3a15fb4685a82d0304a653e, type: 3}
+  - {fileID: 2905285692514028487, guid: 17820851a2abc3946be0b1735685c85b, type: 3}
   FlamePoint: {fileID: 6540664991198649836}
   dustPrefab_Run: {fileID: 8419532418580950019, guid: 15f7330678ec9ad42994f5d8749208f0, type: 3}
   dustPoint: {fileID: 1606403684117999656}
   dustPrefab_Jump: {fileID: 8090146184994117142, guid: 35da473d21cbdae488ca3b59c3fb2d73, type: 3}
+  PlayerAttack: {fileID: 0}
   skillChoice: 0
   ChiSoGiamKhiSpawn: 3
 --- !u!114 &1744981523743176816
@@ -830,6 +834,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   checkpoint: {fileID: 0}
+--- !u!114 &5360648108119932449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930588428822796614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad27bf5e5675c6540a81384de141854f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ghostPrefab: {fileID: 3003977764262204279, guid: 68b51d40b08cc3544927d60f65bcbfee, type: 3}
 --- !u!1 &8634305391281267909
 GameObject:
   m_ObjectHideFlags: 0

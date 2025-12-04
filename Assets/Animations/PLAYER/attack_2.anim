@@ -54,7 +54,7 @@ AnimationClip:
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.11666667
-        value: {x: 0.356, y: -0.138, z: 0}
+        value: {x: 0.3, y: -0.138, z: 0}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -611,7 +611,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.11666667
-        value: 0.356
+        value: 0.3
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -713,6 +713,13 @@ AnimationClip:
     messageOptions: 0
   - time: 0.11666667
     functionName: Skill3_Spawn_ByAnimEvent
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0.11666667
+    functionName: RequestGhost
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
