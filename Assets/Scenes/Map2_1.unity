@@ -4702,8 +4702,12 @@ PrefabInstance:
       value: SetCamSize
       objectReference: {fileID: 0}
     - target: {fileID: 1903377425353490924, guid: c3d9d02f9705e2b4581aadc065f0eda8, type: 3}
+      propertyPath: vCam
+      value: 
+      objectReference: {fileID: 1297390763}
+    - target: {fileID: 1903377425353490924, guid: c3d9d02f9705e2b4581aadc065f0eda8, type: 3}
       propertyPath: defaultOrthoSize
-      value: 1.5
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -314341,6 +314345,10 @@ PrefabInstance:
     - target: {fileID: 3891283226357473616, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: wallJumpHorizontal
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4010787747459678368, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: mapLevel
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6930588428822796614, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: m_Name

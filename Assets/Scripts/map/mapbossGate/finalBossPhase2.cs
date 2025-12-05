@@ -33,8 +33,10 @@ public class finalBossPhase2 : MonoBehaviour
 
     private bool isAttacking = false;
 
+    public camerasize camerasize;
     private void Start()
     {
+        camerasize =  FindAnyObjectByType<camerasize>();
         StartCoroutine(AttackLoop());
     }
 
@@ -53,6 +55,7 @@ public class finalBossPhase2 : MonoBehaviour
         isAttacking = true;
 
         // Boss bay lên chuẩn bị
+        camerasize.ZoomOut();
         yield return StartCoroutine(FlyTo(topPoint.position));
         yield return new WaitForSeconds(prepareTime);
 
@@ -80,7 +83,7 @@ public class finalBossPhase2 : MonoBehaviour
             GameObject atk = attackPrefabs[randomNumber];
             Instantiate(atk, attackPos, Quaternion.identity);
 
-            yield return new WaitForSeconds(0.25f);
+            yield return new WaitForSeconds(0.1f);
         }
 
         // ===============================
@@ -93,14 +96,18 @@ public class finalBossPhase2 : MonoBehaviour
         // đợi cảnh báo
         yield return new WaitForSeconds(warningLeadTime);
 
-        // bắn bulletCount viên đạn xuống random A–B
-        ShootBulletsRandom();
-
+        for (int i = 0; i < attackCount; i++)
+        {
+            // bắn bulletCount viên đạn xuống random A–B
+            ShootBulletsRandom();
+            yield return new WaitForSeconds(1.5f);
+        }
         // ===============================
 
         yield return new WaitForSeconds(afterAttackDelay);
 
         // boss bay xuống
+        camerasize.ZoomIn();
         yield return StartCoroutine(FlyTo(bottomPoint.position));
         isAttacking = false;
     }

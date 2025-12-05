@@ -43,11 +43,18 @@ public class Animation_1_1 : MonoBehaviour
 
     public GameObject Thoai;
     public GameObject enterText;
+
+    [Header("Choice Buttons")]
+    public GameObject buttonHome;
+    public GameObject buttonFight;
+    private bool waitingForChoice = false;
     private void Start()
     {
         if (blackFade) blackFade.alpha = 1f;
         subtitleText.text = "";
         timer = 0f;
+        buttonHome.SetActive(false);
+        buttonFight.SetActive(false);
     }
 
     private void Update()
@@ -104,25 +111,21 @@ public class Animation_1_1 : MonoBehaviour
         // Thoại mới – vibe dark fantasy
         lines = new string[]
         {
-            "Ồ... Cuối cùng ngươi cũng đã tỉnh dậy rồi..",
-            "Bạn: Grr grr.",
-            ".....",
-            "Ngươi đang hỏi tên ta à? Ta tên là Elenor.",
-            "Elenor: Khụ khụ...",
-            "Elenor: Ngươi có cảm thấy khác lạ không?",
-            "(Bạn cảm thấy trống rỗng)",
-            "Linh hồn của ngươi đã bị tước đoạt.",
-            "Bạn: A...i...Ai?",
-            "Elenor: Đã từ rất lâu rồi.",
-            "Elenor: Ngày xửa ngày xưa.",
-            "Bạn: Zzzz",
-            "Elenor: Nói chung là ta bị hắn phong ấn ở đây vào nhiều năm trước. Giờ ta sẽ đưa 1 phần linh hồn của ta cho ngươi.",
-            "Elenor: Chỉ cần ngươi tiêu diệt hắn là được."
-            //1 2 6
+            "Elenor: Cậu tỉnh rồi à...",
+            "Bạn: Cô....cô đã...",
+            "Elenor: Tôi chết rồi...",
+            "Elenor: Cậu năng thật đấy, mang cậu vào đây tốn không ít sức của tôi đâu.",
+            "Elenor: Giờ tôi không còn nhiều thời gian nữa.",
+            "Elenor: Cậu sẽ trả thù cho tôi chứ?",
+            "Bạn: Đây là việc tôi phải làm!",
+            "Elenor: Hehe.....Cậu bị rút mất 3 phần linh hồn rồi. May là vẫn còn 1 mảnh ở lại nếu không cậu cũng đã chết.",
+            "Elenor: Cảm ơn vì quyết tâm của cậu. Nhưng nếu không được thì hãy rời đi đi.",
+            "Elenor: Tạm biệt!"
         };
 
         lineIndex = 0;
         subtitleText.text = "";
+        
         StartCoroutine(TypeLine());
     }
 
@@ -137,18 +140,33 @@ public class Animation_1_1 : MonoBehaviour
 
             subtitleText.text += c;
 
-            if (beepClip != null && lineIndex != 1 && lineIndex != 2 && lineIndex != 6)
+            if (beepClip != null)
                 beepSource.PlayOneShot(beepClip);
 
             yield return new WaitForSeconds(typeSpeed);
         }
 
         isTyping = false;
+
+
+        // Khi đến dòng lựa chọn
+        if (lineIndex == 8 && !waitingForChoice && !skipAll)
+        {
+            waitingForChoice = true;
+            ShowChoiceButtons();
+            yield break; // dừng không cho type tiếp
+        }
     }
 
     void HandleDialogueInput()
     {
         if (step != 1 || lines == null || skipAll) return;
+
+        // Khóa Enter khi đang ở dòng lựa chọn
+        if (lineIndex == 8) return;
+
+        // Nếu đang chờ lựa chọn, không nhận input Enter nữa
+        if (waitingForChoice) return;
 
         // Giữ Space để skip toàn bộ
         if (Input.GetKey(KeyCode.Space))
@@ -186,7 +204,6 @@ public class Animation_1_1 : MonoBehaviour
             }
         }
     }
-
     void DialogueFinished()
     {
         subtitleText.text = "";
@@ -207,5 +224,31 @@ public class Animation_1_1 : MonoBehaviour
             if (!string.IsNullOrEmpty(nextSceneName))
                 SceneManager.LoadScene(nextSceneName);
         }
+    }
+
+    public void OnHomeButton()
+    {
+        // Tắt UI thoại
+        Thoai.SetActive(false);
+        enterText.SetActive(false);
+
+        // Chuyển scene
+            SceneManager.LoadScene("Menu");
+    }
+
+    void ShowChoiceButtons()
+    {
+        buttonHome.SetActive(true);
+        buttonFight.SetActive(true);
+    }
+
+    public void OnFightButton()
+    {
+        buttonHome.SetActive(false);
+        buttonFight.SetActive(false);
+
+        waitingForChoice = false; // cho phép tiếp tục input
+        lineIndex++; // nhảy sang dòng "Tạm biệt!"
+        StartCoroutine(TypeLine());
     }
 }
