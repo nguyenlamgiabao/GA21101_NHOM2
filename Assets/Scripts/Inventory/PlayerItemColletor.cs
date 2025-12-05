@@ -19,7 +19,14 @@ public class PlayerItemColletor : MonoBehaviour
             Item item = collision.GetComponent<Item>();
             if (item != null)
             {
+                // Thử thêm vật phẩm vào kho
+                bool itemadded = inventoryController.AddItem(collision.gameObject);
 
+                if (itemadded)
+                {
+                    // Nếu thêm thành công, hủy vật phẩm trong thế giới
+                    Destroy(collision.gameObject);
+                }
             }
         }
     }

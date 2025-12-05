@@ -4,84 +4,133 @@ using UnityEngine;
 
 public class InventoryController : MonoBehaviour
 {
-
     private ItemDictionary itemDictionary;
 
     [Header("Inventory Settings")]
-    public GameObject inventoryPanel;   // Bảng điều khiển kho hàng
-    public GameObject slotPrefab;       // Prefab của ô kho hàng
+    public GameObject inventoryPanel;
+    public GameObject slotPrefab;
     public int slotcount;
-    public GameObject[] itemPriefabs; // Mảng các prefab của vật phẩm
 
-
-    // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         itemDictionary = FindObjectOfType<ItemDictionary>();
+    }
+
+    void Start()
+    {
         SpawnSlots();
     }
 
     private void SpawnSlots()
     {
-        // Xóa sạch slot cũ (nếu load lại hoặc mở inventory nhiều lần)
+        if (inventoryPanel == null) return;
+
         foreach (Transform child in inventoryPanel.transform)
-        {
             Destroy(child.gameObject);
+
+        for (int i = 0; i < slotcount; i++)
+            Instantiate(slotPrefab, inventoryPanel.transform);
+    }
+
+    public bool AddItem(GameObject itemPrefab)
+    {
+        if (itemPrefab.GetComponent<Item>() == null)
+        {
+            Debug.LogError("Prefab này chưa gắn component Item!");
+            return false;
         }
 
-        // Tạo slot mới
-        for (int i = 0; i < slotcount; i++)
+        foreach (Transform slotTransform in inventoryPanel.transform)
         {
-            Instantiate(slotPrefab, inventoryPanel.transform);
+            Slot slot = slotTransform.GetComponent<Slot>();
+            if (slot != null && slot.currentItem == null)
+            {
+                GameObject newItem = Instantiate(itemPrefab, slotTransform);
+                newItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+                slot.currentItem = newItem;
+                return true;
+            }
         }
+
+        Debug.Log("Kho đầy, không thể thêm vật phẩm mới.");
+        return false;
     }
 
     public List<InventorySaveData> GetInventoryItems()
     {
-        List<InventorySaveData> saveData = new List<InventorySaveData>(); // luôn tạo list mới
+        List<InventorySaveData> invData = new List<InventorySaveData>();
+
+        if (inventoryPanel == null)
+        {
+            Debug.LogWarning("InventoryPanel chưa gán!");
+            return invData;
+        }
 
         for (int i = 0; i < inventoryPanel.transform.childCount; i++)
         {
-            Slot slot = inventoryPanel.transform.GetChild(i).GetComponent<Slot>();
+            Transform slotTransform = inventoryPanel.transform.GetChild(i);
+            Slot slot = slotTransform.GetComponent<Slot>();
+            if (slot == null) continue;
 
-            if (slot.currentItem != null)
+            if (slot.currentItem == null) continue;
+
+            Item item = slot.currentItem.GetComponent<Item>();
+            if (item == null)
             {
-                Item item = slot.currentItem.GetComponent<Item>();
-
-                saveData.Add(new InventorySaveData
-                {
-                    itemID = item.itemID,
-                    slotIndex = i
-                });
+                Debug.LogWarning($"Slot {i}: currentItem không có component Item");
+                continue;
             }
+
+            invData.Add(new InventorySaveData
+            {
+                itemID = item.itemID,
+                slotIndex = i
+            });
         }
 
-        return saveData;
+        return invData;
     }
-
 
     public void SetInventoryItems(List<InventorySaveData> loadedData)
     {
-        // Xóa item cũ nếu có
+        if (inventoryPanel == null || itemDictionary == null)
+        {
+            Debug.LogError("InventoryPanel hoặc ItemDictionary chưa gán!");
+            return;
+        }
+
+        // Xóa item cũ
         foreach (Transform slot in inventoryPanel.transform)
         {
             Slot s = slot.GetComponent<Slot>();
-            if (s.currentItem != null)
+            if (s?.currentItem != null)
             {
                 Destroy(s.currentItem);
                 s.currentItem = null;
             }
         }
 
-        // Load item vào slot
+        // Load item mới
         foreach (var data in loadedData)
         {
+            if (data.slotIndex < 0 || data.slotIndex >= inventoryPanel.transform.childCount)
+            {
+                Debug.LogWarning("Slot index không hợp lệ: " + data.slotIndex);
+                continue;
+            }
+
             Transform slotTransform = inventoryPanel.transform.GetChild(data.slotIndex);
             Slot slot = slotTransform.GetComponent<Slot>();
-
             GameObject prefab = itemDictionary.GetItemPrefab(data.itemID);
-            GameObject newItem = Instantiate(prefab, slotTransform);
 
+            if (prefab == null)
+            {
+                Debug.LogError("Không tìm thấy prefab cho itemID: " + data.itemID);
+                continue;
+            }
+
+            GameObject newItem = Instantiate(prefab, slotTransform);
+            newItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
             slot.currentItem = newItem;
         }
     }

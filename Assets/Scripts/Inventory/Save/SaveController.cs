@@ -1,6 +1,6 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,10 +10,12 @@ public class SaveController : MonoBehaviour
     private InventoryController inventoryController;
 
     private static SaveController instance;
+    public static SaveController Instance { get { return instance; } }
+
+    private SaveData loadedData; // lưu dữ liệu load trước
 
     void Awake()
     {
-        // Singleton để không tạo thêm
         if (instance == null)
         {
             instance = this;
@@ -23,6 +25,26 @@ public class SaveController : MonoBehaviour
         {
             Destroy(this.gameObject);
             return;
+        }
+
+        string folderPath = @"E:\Unity\Unity Project\GA21101_NHOM2\Assets\Data\SaveData";
+        if (!Directory.Exists(folderPath)) Directory.CreateDirectory(folderPath);
+        saveLocation = Path.Combine(folderPath, "saveData.json");
+
+        // đọc JSON trước
+        if (File.Exists(saveLocation))
+        {
+            string json = File.ReadAllText(saveLocation);
+            loadedData = JsonUtility.FromJson<SaveData>(json);
+
+            // load scene lưu trong JSON
+            if (!string.IsNullOrEmpty(loadedData.sceneName))
+            {
+                if (SceneManager.GetActiveScene().name != loadedData.sceneName)
+                {
+                    SceneManager.LoadScene(loadedData.sceneName);
+                }
+            }
         }
     }
 
@@ -36,66 +58,45 @@ public class SaveController : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
-    void Start()
-    {
-        string folderPath = @"E:\Unity\Unity Project\GA21101_NHOM2\Assets\Data\SaveData";
-
-        if (!Directory.Exists(folderPath))
-            Directory.CreateDirectory(folderPath);
-
-        saveLocation = Path.Combine(folderPath, "saveData.json");
-
-        Debug.Log("Save Path: " + saveLocation);
-
-        LoadGame(); // load lần đầu
-    }
-
-    // Gọi khi scene mới load xong
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        Debug.Log("Đã load scene: " + scene.name);
-
-        // Lấy lại InventoryController của scene mới
+        // InventoryController UI đã sẵn sàng
         inventoryController = FindObjectOfType<InventoryController>();
 
-        LoadGame(); // load lại dữ liệu
+        // áp dụng dữ liệu player + inventory
+        if (loadedData != null)
+        {
+            StartCoroutine(ApplyLoadedData());
+        }
+    }
+
+    private IEnumerator ApplyLoadedData()
+    {
+        yield return null; // chờ frame để inventory UI spawn xong
+
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+            player.transform.position = loadedData.playerPosition;
+
+        if (inventoryController != null && loadedData.inventorySaveData != null)
+        {
+            inventoryController.SetInventoryItems(loadedData.inventorySaveData);
+        }
     }
 
     public void SaveGame()
     {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        List<InventorySaveData> invData = inventoryController != null ? inventoryController.GetInventoryItems() : new List<InventorySaveData>();
+
         SaveData saveData = new SaveData
         {
-            playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position,
+            playerPosition = player != null ? player.transform.position : Vector3.zero,
             sceneName = SceneManager.GetActiveScene().name,
-            inventorySaveData = inventoryController.GetInventoryItems()
+            inventorySaveData = invData
         };
 
-        File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData));
+        File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData, true));
         Debug.Log("Đã save game");
-    }
-
-    public void LoadGame()
-    {
-        if (!File.Exists(saveLocation))
-        {
-            SaveGame();
-            return;
-        }
-
-        string json = File.ReadAllText(saveLocation);
-        SaveData saveData = JsonUtility.FromJson<SaveData>(json);
-
-        // Khôi phục vị trí player
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if (player != null)
-            player.transform.position = saveData.playerPosition;
-
-        // Load inventory
-        if (inventoryController == null)
-            inventoryController = FindObjectOfType<InventoryController>();
-
-        inventoryController.SetInventoryItems(saveData.inventorySaveData);
-
-        Debug.Log("Đã load dữ liệu game");
     }
 }
