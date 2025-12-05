@@ -95,6 +95,7 @@ GameObject:
   - component: {fileID: 2886297205814443787}
   - component: {fileID: 6883623770384206050}
   - component: {fileID: 1358668724253752233}
+  - component: {fileID: -9146366961254802480}
   m_Layer: 0
   m_Name: fireSlash
   m_TagString: Untagged
@@ -250,3 +251,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   LifeTime: 0.1
   Damage: 20
+--- !u!50 &-9146366961254802480
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2905285692514028487}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 0

@@ -38181,7 +38181,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 511879217071592197, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5900247972301833119, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
       propertyPath: m_LocalPosition.x
@@ -38228,6 +38228,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
+--- !u!1 &1324579791 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4049568135681102689, guid: af9bbed3caa4a1f4db5101816842e701, type: 3}
+  m_PrefabInstance: {fileID: 1324579790}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1392909166
 GameObject:
   m_ObjectHideFlags: 0
@@ -45517,6 +45522,7 @@ GameObject:
   - component: {fileID: 1716482506}
   - component: {fileID: 1716482505}
   - component: {fileID: 1716482504}
+  - component: {fileID: 1716482507}
   m_Layer: 0
   m_Name: nextSceneReal
   m_TagString: Untagged
@@ -45596,6 +45602,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1716482507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1716482503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68a56c8b87cf7fa498c6ee92f4681886, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  loadingUI: {fileID: 1324579791}
 --- !u!1001 &1756521623
 PrefabInstance:
   m_ObjectHideFlags: 0

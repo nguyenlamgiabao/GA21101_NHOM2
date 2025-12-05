@@ -4,7 +4,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class Animation_1_1 : MonoBehaviour
 {
@@ -31,8 +30,6 @@ public class Animation_1_1 : MonoBehaviour
     private bool stoodUp;
 
     // Typewriter state
-    public RectTransform dialogueBox;
-    public float maxWidth = 600f;
     private string[] lines;
     private int lineIndex = 0;
     private bool isTyping = false;
@@ -46,12 +43,18 @@ public class Animation_1_1 : MonoBehaviour
 
     public GameObject Thoai;
     public GameObject enterText;
-    public GameObject spaceText;
+
+    [Header("Choice Buttons")]
+    public GameObject buttonHome;
+    public GameObject buttonFight;
+    private bool waitingForChoice = false;
     private void Start()
     {
         if (blackFade) blackFade.alpha = 1f;
         subtitleText.text = "";
         timer = 0f;
+        buttonHome.SetActive(false);
+        buttonFight.SetActive(false);
     }
 
     private void Update()
@@ -85,7 +88,6 @@ public class Animation_1_1 : MonoBehaviour
         {
             Thoai.SetActive(true);
             enterText.SetActive(true);
-            spaceText.SetActive(true);
             step = 1;
             StartDialogue();
             timer = 0f;
@@ -109,25 +111,21 @@ public class Animation_1_1 : MonoBehaviour
         // Thoại mới – vibe dark fantasy
         lines = new string[]
         {
-                "???: Ồ... Cuối cùng ngươi cũng đã tỉnh dậy rồi.",
-                "Bạn: Grr grr.",
-                "Bạn: ...",
-                "???: Ngươi đang hỏi tên ta à? Ta tên là Elenor.",
-                "Elenor: Ngươi có cảm thấy khác lạ không?",
-                "(Bạn cảm thấy trống rỗng)",
-                "Elenor: Linh hồn của ngươi đã bị tước đoạt.",
-                "Bạn: A...i...Ai?",
-                "Elenor: Đã từ rất lâu rồi.",
-                "Elenor: Ngày xửa ngày xưa.",
-                "Bạn: Zzzz",
-                "Elenor: Nói chung là ta bị hắn phong ấn ở đây vào nhiều năm trước." +
-                "Giờ ta sẽ đưa 1 phần linh hồn của ta cho ngươi.",
-                "Elenor: Chỉ cần ngươi tiêu diệt hắn là được."
-            //1 2 7
+            "Elenor: Cậu tỉnh rồi à...",
+            "Bạn: Cô....cô đã...",
+            "Elenor: Tôi chết rồi...",
+            "Elenor: Cậu năng thật đấy, mang cậu vào đây tốn không ít sức của tôi đâu.",
+            "Elenor: Giờ tôi không còn nhiều thời gian nữa.",
+            "Elenor: Cậu sẽ trả thù cho tôi chứ?",
+            "Bạn: Đây là việc tôi phải làm!",
+            "Elenor: Hehe.....Cậu bị rút mất 3 phần linh hồn rồi. May là vẫn còn 1 mảnh ở lại nếu không cậu cũng đã chết.",
+            "Elenor: Cảm ơn vì quyết tâm của cậu. Nhưng nếu không được thì hãy rời đi đi.",
+            "Elenor: Tạm biệt!"
         };
 
         lineIndex = 0;
         subtitleText.text = "";
+        
         StartCoroutine(TypeLine());
     }
 
@@ -138,39 +136,37 @@ public class Animation_1_1 : MonoBehaviour
 
         foreach (char c in lines[lineIndex])
         {
+            if (skipAll) yield break;
+
             subtitleText.text += c;
 
-            yield return null; // chờ TMP tính wrap
-
-            ResizeBoxToText();
-
-            if (beepClip != null && lineIndex != 1 && lineIndex != 2 && lineIndex != 5)
+            if (beepClip != null)
                 beepSource.PlayOneShot(beepClip);
 
             yield return new WaitForSeconds(typeSpeed);
         }
 
         isTyping = false;
-    }
 
 
-    void ResizeBoxToText()
-    {
-        // bắt TMP update
-        LayoutRebuilder.ForceRebuildLayoutImmediate(subtitleText.rectTransform);
-
-        // Tính chiều cao cần thiết
-        Vector2 preferred = subtitleText.GetPreferredValues(subtitleText.text, maxWidth, 0f);
-
-        float height = preferred.y + 150f; // padding 20 top/bot
-
-        // Chỉ chỉnh chiều cao, không chỉnh chiều rộng
-        dialogueBox.sizeDelta = new Vector2(maxWidth, height);
+        // Khi đến dòng lựa chọn
+        if (lineIndex == 8 && !waitingForChoice && !skipAll)
+        {
+            waitingForChoice = true;
+            ShowChoiceButtons();
+            yield break; // dừng không cho type tiếp
+        }
     }
 
     void HandleDialogueInput()
     {
         if (step != 1 || lines == null || skipAll) return;
+
+        // Khóa Enter khi đang ở dòng lựa chọn
+        if (lineIndex == 8) return;
+
+        // Nếu đang chờ lựa chọn, không nhận input Enter nữa
+        if (waitingForChoice) return;
 
         // Giữ Space để skip toàn bộ
         if (Input.GetKey(KeyCode.Space))
@@ -192,16 +188,8 @@ public class Animation_1_1 : MonoBehaviour
             if (isTyping)
             {
                 StopAllCoroutines();
-
-                // In toàn bộ text ngay lập tức
                 subtitleText.text = lines[lineIndex];
                 isTyping = false;
-
-                // FIX QUAN TRỌNG: Rebuild lại layout
-                ResizeBoxToText();
-                StartCoroutine(ForceRebuildNextFrame());
-
-                return;
             }
             else
             {
@@ -216,13 +204,6 @@ public class Animation_1_1 : MonoBehaviour
             }
         }
     }
-
-    IEnumerator ForceRebuildNextFrame()
-    {
-        yield return null; // chờ 1 frame để TMP tính lại wrap
-        ResizeBoxToText();
-    }
-
     void DialogueFinished()
     {
         subtitleText.text = "";
@@ -243,5 +224,31 @@ public class Animation_1_1 : MonoBehaviour
             if (!string.IsNullOrEmpty(nextSceneName))
                 SceneManager.LoadScene(nextSceneName);
         }
+    }
+
+    public void OnHomeButton()
+    {
+        // Tắt UI thoại
+        Thoai.SetActive(false);
+        enterText.SetActive(false);
+
+        // Chuyển scene
+            SceneManager.LoadScene("Menu");
+    }
+
+    void ShowChoiceButtons()
+    {
+        buttonHome.SetActive(true);
+        buttonFight.SetActive(true);
+    }
+
+    public void OnFightButton()
+    {
+        buttonHome.SetActive(false);
+        buttonFight.SetActive(false);
+
+        waitingForChoice = false; // cho phép tiếp tục input
+        lineIndex++; // nhảy sang dòng "Tạm biệt!"
+        StartCoroutine(TypeLine());
     }
 }

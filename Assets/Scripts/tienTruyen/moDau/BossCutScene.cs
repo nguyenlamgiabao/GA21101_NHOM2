@@ -298,5 +298,9 @@ public class BossCutScene : MonoBehaviour
         {
             TakeDamage(collision.GetComponentInParent<PlayerAttack>().GetDamage());
         }
+        if (collision.gameObject.CompareTag("fireball"))
+        {
+            TakeDamage(collision.GetComponent<fireBall>().GetDamage());
+        }
     }
 }

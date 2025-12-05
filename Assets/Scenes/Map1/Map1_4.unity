@@ -162,7 +162,7 @@ MonoBehaviour:
   m_Follow: {fileID: 1749160450}
   m_Lens:
     FieldOfView: 60
-    OrthographicSize: 2
+    OrthographicSize: 5.28
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -432701,7 +432701,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 2
+  orthographic size: 5.28
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -432726,7 +432726,7 @@ Transform:
   m_GameObject: {fileID: 1382776440}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.9629, y: -13.3064, z: -10}
+  m_LocalPosition: {x: 0.4288926, y: -12.816259, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -433865,6 +433865,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: SetCamSize
       objectReference: {fileID: 0}
+    - target: {fileID: 1903377425353490924, guid: c3d9d02f9705e2b4581aadc065f0eda8, type: 3}
+      propertyPath: vCam
+      value: 
+      objectReference: {fileID: 3993671}
+    - target: {fileID: 1903377425353490924, guid: c3d9d02f9705e2b4581aadc065f0eda8, type: 3}
+      propertyPath: confinerShape
+      value: 
+      objectReference: {fileID: 402756047}
     - target: {fileID: 1903377425353490924, guid: c3d9d02f9705e2b4581aadc065f0eda8, type: 3}
       propertyPath: defaultOrthoSize
       value: 5.28

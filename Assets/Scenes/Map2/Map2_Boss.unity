@@ -178,6 +178,10 @@ PrefabInstance:
       propertyPath: GameOverUI
       value: 
       objectReference: {fileID: 590532742}
+    - target: {fileID: 4010787747459678368, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: mapLevel
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4528453112094948583, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: CanvasInventory
       value: 
@@ -38113,7 +38117,7 @@ MonoBehaviour:
   m_Follow: {fileID: 1617395595}
   m_Lens:
     FieldOfView: 60
-    OrthographicSize: 1.862186
+    OrthographicSize: 2
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -38615,7 +38619,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 1.862186
+  orthographic size: 2
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -40415,6 +40419,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1903377425353490924, guid: c3d9d02f9705e2b4581aadc065f0eda8, type: 3}
+      propertyPath: vCam
+      value: 
+      objectReference: {fileID: 753004232}
+    - target: {fileID: 1903377425353490924, guid: c3d9d02f9705e2b4581aadc065f0eda8, type: 3}
       propertyPath: defaultOrthoSize
       value: 2
       objectReference: {fileID: 0}
@@ -41595,7 +41603,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1364186663
 RectTransform:
   m_ObjectHideFlags: 0
