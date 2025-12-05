@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BossCutScene : MonoBehaviour
 {
@@ -26,6 +27,7 @@ public class BossCutScene : MonoBehaviour
     public float moveSpeed = 3f;                 // horizontal speed
     public float attackRange = 1.5f;
     public float attackCooldown = 1f;
+    public Image bossHealthBar;
 
     [Header("Dash to Elenor (cutscene)")]
     public float dashDuration = 0.12f;
@@ -130,6 +132,7 @@ public class BossCutScene : MonoBehaviour
         Debug.Log($"[Boss] Took {real} dmg, hp {currentHP}/{maxHP}");
         PlayAnimOnce("hit");
 
+        changeHealthBar();
         if (currentHP <= 0)
         {
             StartCoroutine(DeathSequence());
@@ -291,6 +294,10 @@ public class BossCutScene : MonoBehaviour
         //// debug key: K để bật AI thủ công, L để tắt
         //if (Input.GetKeyDown(KeyCode.K)) EnableAI(true);
         //if (Input.GetKeyDown(KeyCode.L)) EnableAI(false);
+    }
+    void changeHealthBar()
+    {
+        bossHealthBar.fillAmount = currentHP / maxHP;
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
