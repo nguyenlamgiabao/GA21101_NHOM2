@@ -16,4 +16,5 @@ public class TutorialStep
     [HideInInspector] public bool pressedKey2;
 
     public bool mustEnterZone;   // phải vào vùng để mở khóa step tiếp theo
+
 }

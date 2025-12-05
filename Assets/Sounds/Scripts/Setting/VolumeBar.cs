@@ -22,6 +22,19 @@ public class VolumeBar : MonoBehaviour
         UpdateMixer();
     }
 
+    void OnEnable()
+    {
+        float savedValue = 1f;
+
+        if (mixerParameter == "Âm thanh") savedValue = AudioManager.Instance.masterValue;
+        if (mixerParameter == "Nhạc") savedValue = AudioManager.Instance.musicValue;
+        if (mixerParameter == "Hiệu ứng") savedValue = AudioManager.Instance.sfxValue;
+
+        currentValue = Mathf.RoundToInt(savedValue * maxValue);
+
+        RefreshSlots();
+    }
+
     public void Increase()
     {
         if (currentValue < maxValue)
@@ -68,8 +81,8 @@ public class VolumeBar : MonoBehaviour
 
     private void UpdateMixer()
     {
-        float dB = ToDecibel((float)currentValue / maxValue);
-        audioMixer.SetFloat(mixerParameter, dB);
+        float value = (float)currentValue / maxValue;
+        AudioManager.Instance.SetVolume(mixerParameter, value);
     }
 
     private float ToDecibel(float value)

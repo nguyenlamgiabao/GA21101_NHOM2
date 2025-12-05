@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class Music : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class Music : MonoBehaviour
     public AudioClip[] adventureClips; // nhạc phiêu lưu
     public AudioClip[] intenseClips;   // nhạc kịch tính
 
+    public AudioMixerGroup sfxGroup;   // <-- Quan trọng
     private AudioSource audioSource;
 
     void Start()
@@ -17,6 +19,10 @@ public class Music : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
             audioSource = gameObject.AddComponent<AudioSource>();
+
+        // Gán vào AudioMixer group SFX
+        if (sfxGroup != null)
+            audioSource.outputAudioMixerGroup = sfxGroup;
 
         PlayRandomMusic();
     }
