@@ -867,8 +867,8 @@ MonoBehaviour:
   subtitleText: {fileID: 625553239}
   playerAnim: {fileID: 574844959}
   beepSource: {fileID: 574844962}
-  beepClip: {fileID: 8300000, guid: d97400413c89f2c44a12bd03ab4d4981, type: 3}
-  typeSpeed: 0.09
+  beepClip: {fileID: 8300000, guid: 0cb57c7a89b677445b96f85f9ef01e6f, type: 3}
+  typeSpeed: 0.02
   skipHoldTime: 1.2
   fadeInDuration: 1
   sitUpTime: 0
@@ -1283,7 +1283,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5302535af1044152a457ed104f1f4b91, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -1347,7 +1347,7 @@ MonoBehaviour:
   m_margin: {x: -0.61260986, y: 0, z: 4.571747, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &625553240
@@ -2118,9 +2118,9 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1985536722}
   - {fileID: 875587304}
   - {fileID: 718695780}
+  - {fileID: 1985536722}
   - {fileID: 273832243}
   - {fileID: 831192335}
   m_Father: {fileID: 0}
