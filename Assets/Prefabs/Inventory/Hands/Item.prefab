@@ -12,12 +12,13 @@ GameObject:
   - component: {fileID: 5539232795269151260}
   - component: {fileID: 3673027011851343900}
   - component: {fileID: 7299979586451508398}
-  - component: {fileID: 8253054002166199826}
   - component: {fileID: 1540385913407806110}
   - component: {fileID: -4928526748379441133}
+  - component: {fileID: 1800007099818847798}
+  - component: {fileID: 5478667187343009591}
   m_Layer: 5
   m_Name: Item
-  m_TagString: Untagged
+  m_TagString: Item
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -91,18 +92,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &8253054002166199826
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 791251722841799228}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 65db4b7936c76724888e4e4d51044402, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1540385913407806110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130,4 +119,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   WeaponDamage: 10
+  HealthAmount: 0
   ArmorAmount: 0
+  isEquipped: 0
+--- !u!114 &1800007099818847798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 791251722841799228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3818d1f751d2a454685149594d75593d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemID: 1
+--- !u!114 &5478667187343009591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 791251722841799228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65db4b7936c76724888e4e4d51044402, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
