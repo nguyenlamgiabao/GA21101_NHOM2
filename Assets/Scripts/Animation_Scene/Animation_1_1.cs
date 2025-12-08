@@ -71,7 +71,7 @@ public class Animation_1_1 : MonoBehaviour
         // Kỵ sĩ ngồi dậy
         if (timer >= sitUpTime && !satUp)
         {
-            playerAnim.SetBool("isCrouch", true);
+            playerAnim.Play("crouch");
             satUp = true;
         }
 
@@ -79,8 +79,8 @@ public class Animation_1_1 : MonoBehaviour
         if (timer >= standTime && !stoodUp)
         {
             stoodUp = true;
-            playerAnim.SetBool("isCrouch", false);
             playerAnim.SetTrigger("jump");
+            playerAnim.Play("idle");
         }
 
         // Bắt đầu thoại

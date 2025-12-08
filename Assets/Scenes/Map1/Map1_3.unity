@@ -6741,7 +6741,8 @@ PrefabInstance:
       propertyPath: defaultOrthoSize
       value: 1.5
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1903377425353490924, guid: c3d9d02f9705e2b4581aadc065f0eda8, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -70071,6 +70072,7 @@ GameObject:
   - component: {fileID: 1560373923}
   - component: {fileID: 1560373922}
   - component: {fileID: 1560373924}
+  - component: {fileID: 1560373925}
   m_Layer: 0
   m_Name: Virtual Camera
   m_TagString: Untagged
@@ -70149,6 +70151,21 @@ MonoBehaviour:
   m_Damping: 0.5
   m_MaxWindowSize: -1
   m_Padding: 0
+--- !u!114 &1560373925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1560373921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 297e8171be246734a9c5e555a95ed419, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultOrthoSize: 1.5
+  confinerShape: {fileID: 825943394}
+  vCam: {fileID: 1560373922}
 --- !u!4 &1579379649 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6738593234918140499, guid: b8fc7df7efd8c6e4f845c075f5564ff7, type: 3}
