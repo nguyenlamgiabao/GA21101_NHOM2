@@ -79,6 +79,29 @@ public class CoinUIManager : MonoBehaviour
         coinText.text = GetTotal().ToString();
     }
 
+    public bool SpendCoinsPublic(int amount)
+    {
+        int total = GetTotal();
+        if (amount > total) return false;
+
+        if (GameData.prevCoins >= amount)
+        {
+            GameData.prevCoins -= amount;
+        }
+        else
+        {
+            amount -= GameData.prevCoins;
+            GameData.prevCoins = 0;
+            currentCoins -= amount;
+        }
+
+        coinText.text = GetTotal().ToString();
+        PlayerStatsData.instance.coins = GetTotal();
+        PlayerStatsData.instance.Save();
+        return true;
+    }
+
+
     public int GetTotal()
     {
         return GameData.prevCoins + currentCoins;

@@ -280,7 +280,6 @@ GameObject:
   - component: {fileID: 2241272370205246004}
   - component: {fileID: 1382251192173981841}
   - component: {fileID: 755650360053619538}
-  - component: {fileID: 4528453112094948583}
   - component: {fileID: 8631072441888574424}
   - component: {fileID: 1016694031669907062}
   - component: {fileID: 5360648108119932449}
@@ -794,19 +793,6 @@ MonoBehaviour:
   playerCollider: {fileID: 0}
   isOneWayPlatform: 0
   TileOrBox: 0
---- !u!114 &4528453112094948583
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6930588428822796614}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7f26104cc2b9ee4ea0dc7ca76ea318c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CanvasInventory: {fileID: 0}
 --- !u!114 &8631072441888574424
 MonoBehaviour:
   m_ObjectHideFlags: 0

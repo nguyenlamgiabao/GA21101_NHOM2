@@ -36,7 +36,7 @@ public class Player : MonoBehaviour
         animator = GetComponent<Animator>();
         audioSource = GetComponent<AudioSource>();
         oldspeed = Player_Speed;
-        
+
 
     }
 
@@ -58,10 +58,10 @@ public class Player : MonoBehaviour
             PlayerMovement();
         }
     }
-    
-    void PlayerMovement()
+
+    public void PlayerMovement()
     {
-        
+
         InputX = Input.GetAxisRaw("Horizontal");
         if (isRolling || isPraying || isJumpAttack || isClimbing || isWallGrab) return;
         rb.velocity = new Vector2(InputX * Player_Speed, rb.velocity.y);
@@ -69,7 +69,7 @@ public class Player : MonoBehaviour
         if (InputX > 0 && isRight) { FLipX(); isRight = false; }
         else if (InputX < 0 && !isRight) { FLipX(); isRight = true; }
 
-        animator.SetBool("isRun", InputX != 0  && !isCrouch && !isHealing && !isRolling && !isClimbing);
+        animator.SetBool("isRun", InputX != 0 && !isCrouch && !isHealing && !isRolling && !isClimbing);
         //&& (isGrounded || isOneWayPlatform)
     }
     public int GetPlayerFace()
@@ -77,16 +77,16 @@ public class Player : MonoBehaviour
         return isRight ? -1 : 1;
     }
 
-    
+
     void FLipX()
     {
         Vector3 lo = transform.localScale;
         lo.x *= -1;
         transform.localScale = lo;
     }
-    
+
     //nguoi choi chet
- 
+
     public float GetPlayerSpeed()
     {
         return Player_Speed;

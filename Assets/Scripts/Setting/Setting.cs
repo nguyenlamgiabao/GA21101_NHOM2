@@ -19,9 +19,6 @@ public class Setting : MonoBehaviour
 
     void Update()
     {
-
-
-
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (isOpen)
@@ -38,13 +35,17 @@ public class Setting : MonoBehaviour
     public void openSetting()
     {
         isOpen = true;
-        if (isOpenSetting != null)
-        {
+
+        // Dừng game nếu không phải Menu
+        if (SceneManager.GetActiveScene().name != "Menu")
             Time.timeScale = 0f;
-            if (SceneManager.GetActiveScene().name == "Menu")
-                Time.timeScale = 1f;
-            isOpenSetting.SetActive(isOpen);
-        }
+
+        // Tắt script điều khiển player
+        Player player = FindObjectOfType<Player>();
+        if (player != null)
+            player.enabled = false;
+
+        isOpenSetting.SetActive(true);
     }
 
     public void closeSetting()
@@ -53,6 +54,10 @@ public class Setting : MonoBehaviour
         if (isOpenSetting != null)
         {
             Time.timeScale = 1f;
+            Player player = FindObjectOfType<Player>();
+            if (player != null)
+                player.enabled = true;
+
             isOpenSetting.SetActive(isOpen);
         }
     }
