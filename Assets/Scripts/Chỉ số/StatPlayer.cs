@@ -4,7 +4,7 @@ using TMPro;
 
 public class StatPlayer : MonoBehaviour
 {
-    // private static StatPlayer instance;
+    private static StatPlayer instance;
 
     [Header("UI")]
     [SerializeField] public TextMeshProUGUI healthText;
@@ -17,21 +17,21 @@ public class StatPlayer : MonoBehaviour
     public float ArmorAmount;
     private object healthIndexBar;
 
-    // private void Awake()
-    // {
-    //     if (instance == null)
-    //     {
-    //         instance = this;
-    //         DontDestroyOnLoad(gameObject);
-    //         TextMeshProUGUI healthText;
-    //         TextMeshProUGUI DefenceText;
-    //         TextMeshProUGUI DamageText;
-    //     }
-    //     else
-    //     {
-    //         Destroy(gameObject);
-    //     }
-    // }
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+            TextMeshProUGUI healthText;
+            TextMeshProUGUI DefenceText;
+            TextMeshProUGUI DamageText;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
 
     void Start()
