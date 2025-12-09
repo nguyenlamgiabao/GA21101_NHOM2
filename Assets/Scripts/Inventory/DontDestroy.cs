@@ -1,20 +1,20 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class DontDestroy : MonoBehaviour
 {
-    private static GameObject[] persistentObjects = new GameObject[10];
-    public int objectIndex;
+    private static DontDestroy instance;
 
     void Awake()
     {
-        if (persistentObjects[objectIndex] == null)
+        if (instance == null)
         {
-            persistentObjects[objectIndex] = this.gameObject;
-            DontDestroyOnLoad(this.gameObject);
+            instance = this;
+            DontDestroyOnLoad(gameObject);
         }
-        else if (persistentObjects[objectIndex] != this.gameObject)
+        else
         {
             Destroy(gameObject);
         }

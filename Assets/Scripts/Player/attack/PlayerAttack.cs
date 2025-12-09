@@ -8,8 +8,7 @@ public class PlayerAttack : MonoBehaviour
     public ChỉSốTrangBị chỉSốTrangBị;
 
     [Header("Attack")]
-    public float Crouch_Attack_CD = 1f;
-    public float Jump_Attack_CD = 1f;
+    public float Crouch_Attack_CD = 2f;
     public float currentAttackCDTime;
     public float Attack_Damage;
     public float Attack1_Damage = 10f;
@@ -56,10 +55,6 @@ public class PlayerAttack : MonoBehaviour
         isGrounded = GetComponent<PlayerJump>().GetGroundStatus();
         isCrouch = GetComponent<PlayerCrouch>().GetCrouchStatus();
         isHealing = GetComponent<PlayerHealth>().GetHealingStatus();
-        if (currentAttackCDTime > 0f)
-        {
-            currentAttackCDTime -= Time.deltaTime;
-        }
         PlayerAttackCombo();
         PlayerCrouchAttack();
         PlayerJumpAttack();
@@ -70,10 +65,10 @@ public class PlayerAttack : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0) && !isClimbing && !isCrouch && !isHealing && !isPraying && !isRolling && !isJumpAttack && !isWallGrab && !Input.GetKey(KeyCode.S))
         {
-            //if (currentAttackCDTime > 0f)
-            //{
-            //    currentAttackCDTime -= Time.deltaTime;
-            //}
+            if (currentAttackCDTime > 0f)
+            {
+                currentAttackCDTime -= Time.deltaTime;
+            }
             if (currentAttackCDTime <= 0f)
             {
                 count++;
@@ -125,10 +120,10 @@ public class PlayerAttack : MonoBehaviour
     }
     void PlayerCrouchAttack()
     {
-        //if (currentAttackCDTime > 0)
-        //{
-        //    currentAttackCDTime -= Time.deltaTime;
-        //}
+        if (currentAttackCDTime > 0)
+        {
+            currentAttackCDTime -= Time.deltaTime;
+        }
         if (isCrouch && Input.GetMouseButtonDown(0) && currentAttackCDTime <= 0 && !isClimbing)
         {
             Attack_Damage = crouch_Attack_Damage;
@@ -138,13 +133,12 @@ public class PlayerAttack : MonoBehaviour
     }
     void PlayerJumpAttack()
     {
-        if (Input.GetKey(KeyCode.S) && !isGrounded && Input.GetKey(KeyCode.Space) && !isClimbing && currentAttackCDTime <= 0f)
+        if (Input.GetKey(KeyCode.S) && !isGrounded && Input.GetKey(KeyCode.Space) && !isClimbing)
         {
             Attack_Damage = JumpAttack_Damage;
             animator.SetTrigger("jumpAttack");
             isJumpAttack = true;
             rb.AddForce(new Vector2(0f, Vector2.down.y * JumpAttack_Force), ForceMode2D.Impulse);
-            currentAttackCDTime = Jump_Attack_CD;
         }
         else if (isGrounded)
         {

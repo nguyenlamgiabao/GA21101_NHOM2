@@ -124,7 +124,6 @@ public class MoDau : MonoBehaviour
 
         elenor.enabled = false;
         elenor.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
-        elenor.GetComponent<Animator>().Play("idle");
 
         bossBar.SetActive(false);
         PlayerHealthBar.SetActive(false);

@@ -213,6 +213,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 23456576}
+  - component: {fileID: 23456575}
   m_Layer: 0
   m_Name: setCamSize
   m_TagString: Untagged
@@ -220,6 +221,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &23456575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23456574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 297e8171be246734a9c5e555a95ed419, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultOrthoSize: 2
+  confinerShape: {fileID: 553410698}
+  vCam: {fileID: 280883779}
 --- !u!4 &23456576
 Transform:
   m_ObjectHideFlags: 0
@@ -25568,7 +25584,6 @@ GameObject:
   - component: {fileID: 280883780}
   - component: {fileID: 280883779}
   - component: {fileID: 280883781}
-  - component: {fileID: 280883782}
   m_Layer: 0
   m_Name: Virtual Camera
   m_TagString: Untagged
@@ -25647,21 +25662,6 @@ MonoBehaviour:
   m_Damping: 0.5
   m_MaxWindowSize: -1
   m_Padding: 0
---- !u!114 &280883782
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 280883778}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 297e8171be246734a9c5e555a95ed419, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  defaultOrthoSize: 2
-  confinerShape: {fileID: 553410698}
-  vCam: {fileID: 280883779}
 --- !u!1 &293102513
 GameObject:
   m_ObjectHideFlags: 0
@@ -30200,7 +30200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Health: 0
-  MaxHealth: 2000
+  MaxHealth: 2500
   fillAmount: 0
   HealthBarImage: {fileID: 1032936212}
   ElectricExplosionSound: {fileID: 8300000, guid: 54393df8104a19640b33bafd8328ccb3, type: 3}

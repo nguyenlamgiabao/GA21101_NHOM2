@@ -98,25 +98,3 @@ public class PlayerStatsData : MonoBehaviour
         coins = PlayerPrefs.GetInt("coins", 0);
     }
 }
-
-// [System.Serializable]
-// public class PlayerStatsData1
-// {
-//     public static PlayerStatsData1 instance;
-
-//     public int indexHealth;
-//     public int indexDefence;
-//     public int indexDamage;
-
-//     public float health;
-//     public float armor;
-//     public float weaponDamage;
-
-//     public int costHealth;
-//     public int costDefence;
-//     public int costDamage;
-
-//     public int coins;
-
-//     public bool isNewGame;
-// }

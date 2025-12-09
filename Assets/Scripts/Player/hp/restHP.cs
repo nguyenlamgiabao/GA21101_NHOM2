@@ -31,11 +31,6 @@ public class restHP : MonoBehaviour
             health.Health += healthToHeal;
             PlayerHPBar.SetAmountFill(health.Health, health.maxHealth);
         }
-        if (Input.GetKeyDown(KeyCode.P))
-        {
-            health.Health = health.maxHealth;
-            PlayerHPBar.SetAmountFill(health.Health, health.maxHealth);
-        }
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {

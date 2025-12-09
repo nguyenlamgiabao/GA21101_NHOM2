@@ -39,8 +39,7 @@ public class MenuPlayerAnimation : MonoBehaviour
 
     void PlayRandomMenuAnim()
     {
-        //int rand = Random.Range(0, menuAnimations.Length);
-        //animator.Play(menuAnimations[rand]);
-        animator.Play("pray");
+        int rand = Random.Range(0, menuAnimations.Length);
+        animator.Play(menuAnimations[rand]);
     }
 }

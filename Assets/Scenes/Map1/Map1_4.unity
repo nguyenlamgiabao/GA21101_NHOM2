@@ -133,7 +133,6 @@ GameObject:
   - component: {fileID: 3993672}
   - component: {fileID: 3993671}
   - component: {fileID: 3993673}
-  - component: {fileID: 3993674}
   m_Layer: 0
   m_Name: Virtual Camera
   m_TagString: Untagged
@@ -212,21 +211,6 @@ MonoBehaviour:
   m_Damping: 0.5
   m_MaxWindowSize: -1
   m_Padding: 0
---- !u!114 &3993674
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3993670}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 297e8171be246734a9c5e555a95ed419, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  defaultOrthoSize: 5.28
-  confinerShape: {fileID: 402756047}
-  vCam: {fileID: 3993671}
 --- !u!1 &26104027
 GameObject:
   m_ObjectHideFlags: 0
@@ -433358,8 +433342,7 @@ PrefabInstance:
       propertyPath: defaultOrthoSize
       value: 5.28
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 1903377425353490924, guid: c3d9d02f9705e2b4581aadc065f0eda8, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

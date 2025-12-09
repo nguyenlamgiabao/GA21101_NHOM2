@@ -71,7 +71,7 @@ public class Animation_1_1 : MonoBehaviour
         // Kỵ sĩ ngồi dậy
         if (timer >= sitUpTime && !satUp)
         {
-            playerAnim.Play("crouch");
+            playerAnim.SetBool("isCrouch", true);
             satUp = true;
         }
 
@@ -79,8 +79,8 @@ public class Animation_1_1 : MonoBehaviour
         if (timer >= standTime && !stoodUp)
         {
             stoodUp = true;
+            playerAnim.SetBool("isCrouch", false);
             playerAnim.SetTrigger("jump");
-            playerAnim.Play("idle");
         }
 
         // Bắt đầu thoại
@@ -114,7 +114,7 @@ public class Animation_1_1 : MonoBehaviour
             "Elenor: Cậu tỉnh rồi à...",
             "Bạn: Cô....cô đã...",
             "Elenor: Tôi chết rồi...",
-            "Elenor: Cậu nặng thật đấy, mang cậu vào đây tốn không ít sức của tôi đâu.",
+            "Elenor: Cậu năng thật đấy, mang cậu vào đây tốn không ít sức của tôi đâu.",
             "Elenor: Giờ tôi không còn nhiều thời gian nữa.",
             "Elenor: Cậu sẽ trả thù cho tôi chứ?",
             "Bạn: Đây là việc tôi phải làm!",
