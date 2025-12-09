@@ -9,13 +9,13 @@ public class NextScene_WhenTriggerEnter : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-
+        
     }
 
     // Update is called once per frame
     void Update()
     {
-
+        
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -24,8 +24,8 @@ public class NextScene_WhenTriggerEnter : MonoBehaviour
             CoinUIManager.instance.OnLevelComplete();
             FindObjectOfType<PlayerHealth>().OnLevelComplete();
             NextSceneHolder.nextSceneName = SceneName;
-            //SceneManager.LoadScene("RestScene");
-            SceneManager.LoadScene(SceneName);
+            SceneManager.LoadScene("RestScene");
+            //SceneManager.LoadScene(SceneName);
 
         }
     }
@@ -33,6 +33,6 @@ public class NextScene_WhenTriggerEnter : MonoBehaviour
 
     public void OnSceneCompleted()
     {
-
+        
     }
 }

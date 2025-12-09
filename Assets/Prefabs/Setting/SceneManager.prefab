@@ -11,8 +11,6 @@ GameObject:
   - component: {fileID: 8433172732475292744}
   - component: {fileID: 5081982642881288211}
   - component: {fileID: 8589520014756034851}
-  - component: {fileID: 6333066402453060222}
-  - component: {fileID: 6807444365166763005}
   m_Layer: 0
   m_Name: SceneManager
   m_TagString: Untagged
@@ -47,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7539caa692f92c04080fa00f8a0eee0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SceneName: Map1_3
+  SceneName: 
 --- !u!114 &8589520014756034851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61,34 +59,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isOpenSetting: {fileID: 0}
---- !u!114 &6333066402453060222
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5992514701498638522}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c579235335af7543abb25270b587004, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isOpenIndex: {fileID: 0}
---- !u!114 &6807444365166763005
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5992514701498638522}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d6cfd4c2956091438d1197355259cc9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  healthText: {fileID: 0}
-  DefenceText: {fileID: 0}
-  DamageText: {fileID: 0}
-  HealthAmount: 0
-  WeaponDamage: 0
-  ArmorAmount: 0
