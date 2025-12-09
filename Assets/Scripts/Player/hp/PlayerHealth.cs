@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -25,43 +24,30 @@ public class PlayerHealth : MonoBehaviour
     //other
     private Animator animator;
     private Rigidbody2D rb;
-
-    private void Awake()
+    // Start is called before the first frame update
+    void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
-    }
 
-    void Start()
-    {
-        // Nếu là game mới -> đặt máu mặc định
-        if (PlayerStatsData.instance.isNewGame)
+        // 3. Load máu từ GameData
+        if (GameData.CurrentHealth < 0)
         {
-            maxHealth = 2000;
-            Health = 2000;
-
-            // lần sau vào scene khác không bị reset nữa
-            PlayerStatsData.instance.isNewGame = false;
-            PlayerStatsData.instance.Save();
+            Health = maxHealth;
+            GameData.CurrentHealth = maxHealth;
         }
         else
         {
-            // Còn lại thì load từ save
-            Health = PlayerStatsData.instance.health;
+            Health = GameData.CurrentHealth;
 
-            if (maxHealth < Health)
-                maxHealth = Health;
+            // nếu máu lưu > maxHealth mới → fix
+            if (Health > maxHealth)
+                Health = maxHealth;
         }
 
         GetComponent<PlayerHPBar>().SetAmountFill(Health, maxHealth);
     }
 
-
-    public void ApplySavedHealth(float savedHealth)
-    {
-        maxHealth = savedHealth;
-        Health = savedHealth;
-    }
 
     // Update is called once per frame
     void Update()
@@ -76,24 +62,13 @@ public class PlayerHealth : MonoBehaviour
         float DefensePercent = GetComponent<PlayerDenfence>().GetPlayerDefencePerCent();
         float Defense = DefensePercent > 100 ? 100 : DefensePercent;
         Health -= EnemyDamage - Defense * EnemyDamage / 100f;
-
         GetComponent<PlayerHPBar>().SetAmountFill(Health, maxHealth);
         animator.SetTrigger("Hurt");
-
-        if (SceneManager.GetActiveScene().name != "SceneMoDau") SaveHealth();
-
         if (Health <= 0)
         {
             Player_Death();
         }
     }
-
-    public void SaveHealth()
-    {
-        PlayerStatsData.instance.health = Health;
-        PlayerStatsData.instance.Save();
-    }
-
     void PlayerUsingHealthBottle()
     {
         animator.SetBool("isHealing", isHealing);
@@ -156,9 +131,9 @@ public class PlayerHealth : MonoBehaviour
     {
         return Health;
     }
-    public void SetHealth(float amount)
+    public void SetHealth(float health)
     {
-        Health = amount;
+        Health += health;
     }
 
     public void SetPlayerHealth(float Amount)
@@ -167,13 +142,7 @@ public class PlayerHealth : MonoBehaviour
     }
     public float GetPlayerHealth()
     {
-        return Health;
-    }
-
-    public void AddMaxHealth(float amount)
-    {
-        maxHealth += amount;
-        Health += amount; // nếu muốn hồi thêm máu khi tăng
+        return maxHealth;
     }
 
     public void SetGameDataHealth()
