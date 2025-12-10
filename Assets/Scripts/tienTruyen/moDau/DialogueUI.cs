@@ -40,7 +40,7 @@ public class DialogueUI : MonoBehaviour
         isTyping = false;
 
         // chờ người chơi bấm tiếp
-        yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0));
+        yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.Return) || Input.GetMouseButtonDown(0));
 
         panel.SetActive(false);
     }
@@ -49,7 +49,7 @@ public class DialogueUI : MonoBehaviour
     {
         // nếu đang gõ mà player bấm ⇒ skip
         if (isTyping &&
-            (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0)))
+            (Input.GetKeyDown(KeyCode.Return) || Input.GetMouseButtonDown(0)))
         {
             skip = true;
         }
