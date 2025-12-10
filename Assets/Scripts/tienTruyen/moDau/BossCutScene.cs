@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BossCutScene : MonoBehaviour
 {
@@ -38,6 +39,7 @@ public class BossCutScene : MonoBehaviour
 
     enum StateName { None, Idle, Run, Attack, Dead }
 
+    public Image imagemau;
     void Start()
     {
         currentHP = maxHP;
@@ -128,6 +130,7 @@ public class BossCutScene : MonoBehaviour
         float real = Mathf.Max(dmg - defense, 1);
         currentHP -= real;
         Debug.Log($"[Boss] Took {real} dmg, hp {currentHP}/{maxHP}");
+        imagemau.fillAmount = currentHP / maxHP;
         PlayAnimOnce("hit");
 
         if (currentHP <= 0)
@@ -283,7 +286,7 @@ public class BossCutScene : MonoBehaviour
     public void PowerUp()
     {
         maxHP = 99999;
-        currentHP = maxHP;attack = 100f;
+        currentHP = maxHP; attack = 100f;
     }
     // ---------------- Debug helpers ----------------
     void Update()
