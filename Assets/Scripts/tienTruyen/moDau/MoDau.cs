@@ -21,7 +21,7 @@ public class MoDau : MonoBehaviour
     public DialogueUI dialogue;
 
     public CinemachineVirtualCamera cam;
-    public bool isDoneTalk= false;
+    public bool isDoneTalk = false;
 
     public GameObject PlayerHealthBar;
     public GameObject bossBar;
@@ -41,7 +41,7 @@ public class MoDau : MonoBehaviour
     bool startZoom = false;
     private void Start()
     {
-        oldCamSize  = cam.m_Lens.OrthographicSize;
+        oldCamSize = cam.m_Lens.OrthographicSize;
         player = FindAnyObjectByType<Player>();
         PlayerAttack = FindAnyObjectByType<PlayerAttack>();
         playerRolling = FindAnyObjectByType<PlayerRolling>();
@@ -99,7 +99,7 @@ public class MoDau : MonoBehaviour
         cam.Follow = player.transform;
         isDoneTalk = true;
         confiner.InvalidateCache();
-        yield return dialogue.Show("Chỉ dẫn", "Ấn chuột để tấn công. A D di chuyển.");
+        yield return dialogue.Show("Hướng dẫn", "Ấn chuột trái để tấn công. A D di chuyển. Bấm 1, 2 hoặc 3 để sử dụng kĩ năng.");
 
         // Unlock controls
         UnlockAll();
