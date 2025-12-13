@@ -1182,6 +1182,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 74662937}
     - target: {fileID: 6807444365166763005, guid: 6ad2a0b153931ad4e81ebc3d84d37e65, type: 3}
+      propertyPath: MaxHealth
+      value: 2000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6807444365166763005, guid: 6ad2a0b153931ad4e81ebc3d84d37e65, type: 3}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
@@ -1197,6 +1201,10 @@ PrefabInstance:
       propertyPath: DefenceText
       value: 
       objectReference: {fileID: 430608669}
+    - target: {fileID: 6807444365166763005, guid: 6ad2a0b153931ad4e81ebc3d84d37e65, type: 3}
+      propertyPath: HealthAmount
+      value: 2000
+      objectReference: {fileID: 0}
     - target: {fileID: 8433172732475292744, guid: 6ad2a0b153931ad4e81ebc3d84d37e65, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.1775315
@@ -6521,6 +6529,14 @@ PrefabInstance:
     - target: {fileID: 1364404151643514645, guid: 7312c9bd2bf1b2c439d7dc8d8eab1d67, type: 3}
       propertyPath: m_Name
       value: IndexManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 2826782064115867191, guid: 7312c9bd2bf1b2c439d7dc8d8eab1d67, type: 3}
+      propertyPath: health
+      value: 2000
+      objectReference: {fileID: 0}
+    - target: {fileID: 2826782064115867191, guid: 7312c9bd2bf1b2c439d7dc8d8eab1d67, type: 3}
+      propertyPath: maxHealth
+      value: 2000
       objectReference: {fileID: 0}
     - target: {fileID: 5904841078154366864, guid: 7312c9bd2bf1b2c439d7dc8d8eab1d67, type: 3}
       propertyPath: m_LocalPosition.x

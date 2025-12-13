@@ -12,8 +12,10 @@ public class ReloadScene : MonoBehaviour
 
         // Reset coin của màn hiện tại
         CoinUIManager.instance.OnPlayerRetry();
+        FindAnyObjectByType<PlayerStatsData>().ResetData();
 
         // Load lại scene hiện tại
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        //SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        SceneManager.LoadScene("Map1_2");
     }
 }

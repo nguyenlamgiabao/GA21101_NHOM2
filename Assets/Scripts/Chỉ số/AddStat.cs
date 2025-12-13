@@ -48,9 +48,14 @@ public class AddStat : MonoBehaviour
         // SAVE DATA
         PlayerStatsData.instance.indexHealth = indexBarHealth.currentValue;
         PlayerStatsData.instance.health = statPlayer.HealthAmount;
+        PlayerStatsData.instance.maxHealth = statPlayer.MaxHealth;
+
         PlayerStatsData.instance.armor = statPlayer.ArmorAmount;
         PlayerStatsData.instance.costHealth = costHealth;
         PlayerStatsData.instance.coins = CoinUIManager.instance.GetTotal();
+
+        PlayerStatsData.instance.maxHealth = FindObjectOfType<PlayerHealth>().maxHealth;
+
         PlayerStatsData.instance.Save();
 
         Debug.Log("Upgrade Health thành công!");
@@ -72,9 +77,13 @@ public class AddStat : MonoBehaviour
         // SAVE DATA
         PlayerStatsData.instance.indexDefence = indexBarDefence.currentValue;
         PlayerStatsData.instance.health = statPlayer.HealthAmount;
+        PlayerStatsData.instance.maxHealth = statPlayer.MaxHealth;
+
         PlayerStatsData.instance.armor = statPlayer.ArmorAmount;
         PlayerStatsData.instance.costDefence = costDefence;
         PlayerStatsData.instance.coins = CoinUIManager.instance.GetTotal();
+        PlayerStatsData.instance.maxHealth = FindObjectOfType<PlayerHealth>().maxHealth;
+
         PlayerStatsData.instance.Save();
 
         Debug.Log("Upgrade Defence thành công!");
@@ -205,6 +214,7 @@ public class AddStat : MonoBehaviour
         indexBarDamage.Refresh();
 
         // ------- Load Stat -------
+        statPlayer.MaxHealth = data.maxHealth;
         statPlayer.HealthAmount = data.health;
         statPlayer.ArmorAmount = data.armor;
         statPlayer.WeaponDamage = data.weaponDamage;

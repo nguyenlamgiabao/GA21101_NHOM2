@@ -48,18 +48,20 @@ public class PlayerHealth : MonoBehaviour
         {
             // Còn lại thì load từ save
             Health = PlayerStatsData.instance.health;
+            maxHealth = PlayerStatsData.instance.maxHealth;
 
             if (maxHealth < Health)
-                maxHealth = Health;
+                maxHealth = PlayerStatsData.instance.maxHealth;
+
         }
 
         GetComponent<PlayerHPBar>().SetAmountFill(Health, maxHealth);
     }
 
 
-    public void ApplySavedHealth(float savedHealth)
+    public void ApplySavedHealth(float savedHealth, float SavedMaxHealth)
     {
-        maxHealth = savedHealth;
+        maxHealth = SavedMaxHealth;
         Health = savedHealth;
     }
 
@@ -90,6 +92,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void SaveHealth()
     {
+        PlayerStatsData.instance.maxHealth = maxHealth;
         PlayerStatsData.instance.health = Health;
         PlayerStatsData.instance.Save();
     }
@@ -102,6 +105,7 @@ public class PlayerHealth : MonoBehaviour
             if (Health <= maxHealth && currentHealingCD <= 0 && !GetComponent<PlayerCrouch>().GetCrouchStatus())
             {
                 Health += (maxHealth - Health < HealAmount) ? maxHealth - Health : HealAmount;
+                if (SceneManager.GetActiveScene().name != "SceneMoDau") SaveHealth();
                 isHealing = true;
                 healingTime = 0.4f;
                 currentHealingCD = HealingCD;

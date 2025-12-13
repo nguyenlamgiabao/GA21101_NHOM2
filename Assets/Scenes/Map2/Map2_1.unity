@@ -4136,6 +4136,7 @@ GameObject:
   - component: {fileID: 1297390764}
   - component: {fileID: 1297390763}
   - component: {fileID: 1297390762}
+  - component: {fileID: 1297390765}
   m_Layer: 0
   m_Name: Virtual Camera
   m_TagString: Untagged
@@ -4214,6 +4215,21 @@ Transform:
   - {fileID: 1684317845}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1297390765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1297390761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 297e8171be246734a9c5e555a95ed419, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultOrthoSize: 2
+  confinerShape: {fileID: 0}
+  vCam: {fileID: 1297390763}
 --- !u!1 &1307919751
 GameObject:
   m_ObjectHideFlags: 0
@@ -5030,7 +5046,8 @@ PrefabInstance:
       propertyPath: defaultOrthoSize
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1903377425353490924, guid: c3d9d02f9705e2b4581aadc065f0eda8, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -314814,6 +314831,10 @@ PrefabInstance:
       propertyPath: HealthBarImage
       value: 
       objectReference: {fileID: 663901674}
+    - target: {fileID: 2249217655097382846, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
+      propertyPath: Health
+      value: 2000
+      objectReference: {fileID: 0}
     - target: {fileID: 2249217655097382846, guid: 5b48c6ca7a6f3f24f8cd473071cc43f4, type: 3}
       propertyPath: GameOverUI
       value: 

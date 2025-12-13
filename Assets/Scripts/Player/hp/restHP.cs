@@ -29,6 +29,7 @@ public class restHP : MonoBehaviour
             currentHealingTime = TimeHealing1Time;
             float healthToHeal = (health.maxHealth - health.Health > hpPerHit) ? hpPerHit : health.maxHealth - health.Health;
             health.Health += healthToHeal;
+            health.SaveHealth();
             PlayerHPBar.SetAmountFill(health.Health, health.maxHealth);
         }
     }

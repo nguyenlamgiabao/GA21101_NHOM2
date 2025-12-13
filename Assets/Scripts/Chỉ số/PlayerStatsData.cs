@@ -17,6 +17,8 @@ public class PlayerStatsData : MonoBehaviour
     public float armor;
     public float weaponDamage;
 
+    public float maxHealth;
+
     [Header("Chi phí nâng cấp")]
     public int costHealth;
     public int costDefence;
@@ -49,15 +51,17 @@ public class PlayerStatsData : MonoBehaviour
         indexDefence = 0;
         indexDamage = 0;
 
-        health = 0f;
+        health = 2000f;
         weaponDamage = 0f;
         armor = 0f;
+        maxHealth = 2000f;
 
         costHealth = 20;
         costDefence = 20;
         costDamage = 20;
 
         coins = 0;
+        isNewGame = true;
 
         Save();
     }
@@ -71,6 +75,8 @@ public class PlayerStatsData : MonoBehaviour
         PlayerPrefs.SetFloat("health", health);
         PlayerPrefs.SetFloat("armor", armor);
         PlayerPrefs.SetFloat("weaponDamage", weaponDamage);
+
+        PlayerPrefs.SetFloat("maxHealth", maxHealth);
 
         PlayerPrefs.SetInt("costHealth", costHealth);
         PlayerPrefs.SetInt("costDefence", costDefence);
@@ -87,9 +93,11 @@ public class PlayerStatsData : MonoBehaviour
         indexDefence = PlayerPrefs.GetInt("indexDefence", 0);
         indexDamage = PlayerPrefs.GetInt("indexDamage", 0);
 
-        health = PlayerPrefs.GetFloat("health", 0);
+        health = PlayerPrefs.GetFloat("health", 2000);
         armor = PlayerPrefs.GetFloat("armor", 0);
         weaponDamage = PlayerPrefs.GetFloat("weaponDamage", 0);
+
+        maxHealth = PlayerPrefs.GetFloat("maxHealth", 2000);
 
         costHealth = PlayerPrefs.GetInt("costHealth", 20);
         costDefence = PlayerPrefs.GetInt("costDefence", 20);

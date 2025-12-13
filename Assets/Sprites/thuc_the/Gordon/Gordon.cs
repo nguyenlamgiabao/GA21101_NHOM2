@@ -69,6 +69,9 @@ public class Gordon : MonoBehaviour
     public AudioClip[] RopingSounds;
     public AudioClip whipSound;
     public AudioClip[] PsstSounds;
+
+
+    public bool isDead = false;
     void Start()
     {
         player = FindObjectOfType<Player>().transform;
@@ -415,8 +418,9 @@ public class Gordon : MonoBehaviour
     void Dead()
     {
         
-        if (GetComponent<AllEnemyHealth>().GetDeadStatus())
+        if (GetComponent<AllEnemyHealth>().GetDeadStatus() && !isDead)
         {
+            isDead = true;
             // Nếu Gorgon đang trong quá trình hóa đá → hủy
             petrifyPhase = PetrifyPhase.None;
             petrifyTimer = 0f;

@@ -15,18 +15,23 @@ public class StatPlayer : MonoBehaviour
     public float ArmorAmount;
     private object healthIndexBar;
 
+    public float MaxHealth;
+
+    private PlayerHealth playerHealth;
     void Start()
     {
+        playerHealth = FindAnyObjectByType<PlayerHealth>();
         var data = PlayerStatsData.instance;
 
         // Update stat từ save
         HealthAmount = data.health;
         ArmorAmount = data.armor;
         WeaponDamage = data.weaponDamage;
+        MaxHealth = data.maxHealth;
 
         // 🔥 Áp dụng lên PlayerHealth
         PlayerHealth ph = FindObjectOfType<PlayerHealth>();
-        ph.ApplySavedHealth(data.health);
+        ph.ApplySavedHealth(data.health, data.maxHealth);
     }
 
     void Update()
@@ -86,12 +91,16 @@ public class StatPlayer : MonoBehaviour
     {
         HealthAmount += 200;    // tăng chỉ số
         PlayerStatsData.instance.health = HealthAmount;
+
+        MaxHealth += 200;
+        PlayerStatsData.instance.maxHealth = MaxHealth;
         PlayerStatsData.instance.Save();
     }
 
     public void IncreaseStatDefence()
     {
         HealthAmount += 50;
+        //MaxHealth += 50;
         ArmorAmount += 30f;
     }
     public void IncreaseStatDamage()
