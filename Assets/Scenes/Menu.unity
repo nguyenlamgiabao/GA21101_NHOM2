@@ -6538,6 +6538,18 @@ PrefabInstance:
       propertyPath: maxHealth
       value: 2000
       objectReference: {fileID: 0}
+    - target: {fileID: 2826782064115867191, guid: 7312c9bd2bf1b2c439d7dc8d8eab1d67, type: 3}
+      propertyPath: costDamage
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2826782064115867191, guid: 7312c9bd2bf1b2c439d7dc8d8eab1d67, type: 3}
+      propertyPath: costHealth
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2826782064115867191, guid: 7312c9bd2bf1b2c439d7dc8d8eab1d67, type: 3}
+      propertyPath: costDefence
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 5904841078154366864, guid: 7312c9bd2bf1b2c439d7dc8d8eab1d67, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.155282

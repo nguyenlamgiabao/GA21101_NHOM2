@@ -29923,7 +29923,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afdf3d37f9a0a2a4dbc0d123f8be523e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Damage: 30
+  Damage: 90
 --- !u!61 &812749778
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -30200,7 +30200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Health: 0
-  MaxHealth: 2500
+  MaxHealth: 7000
   fillAmount: 0
   HealthBarImage: {fileID: 1032936212}
   ElectricExplosionSound: {fileID: 8300000, guid: 54393df8104a19640b33bafd8328ccb3, type: 3}
@@ -79469,7 +79469,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afdf3d37f9a0a2a4dbc0d123f8be523e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Damage: 24
+  Damage: 300
 --- !u!1 &2042262888
 GameObject:
   m_ObjectHideFlags: 0
@@ -79642,7 +79642,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afdf3d37f9a0a2a4dbc0d123f8be523e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Damage: 24
+  Damage: 300
 --- !u!1 &2075970295 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6510263633631505510, guid: 75559a2c8e2340e458b532b48ab3cfeb, type: 3}

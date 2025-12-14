@@ -19,7 +19,7 @@ public class AddStat : MonoBehaviour
     public int costDefence = 20;
     public int costDamage = 20;
 
-    public int costIncrease = 10;
+    public int costIncrease = 15;
 
     void Start()
     {

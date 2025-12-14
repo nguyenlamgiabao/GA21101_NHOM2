@@ -13,7 +13,7 @@ public class BirdTouchPlayer : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            collision.GetComponent<PlayerHealth>().PlayerTakeDamage(100f);
+            collision.GetComponent<PlayerHealth>().PlayerTakeDamage(200f);
         }
         if (collision.gameObject.CompareTag("SwordBox") || collision.gameObject.CompareTag("fireball"))
         {

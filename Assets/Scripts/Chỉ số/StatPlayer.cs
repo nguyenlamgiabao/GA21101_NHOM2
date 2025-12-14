@@ -100,7 +100,7 @@ public class StatPlayer : MonoBehaviour
     public void IncreaseStatDefence()
     {
         HealthAmount += 50;
-        //MaxHealth += 50;
+        MaxHealth += 50;
         ArmorAmount += 30f;
     }
     public void IncreaseStatDamage()

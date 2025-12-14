@@ -71,7 +71,7 @@ public class TalkBeforeCombat : MonoBehaviour
         LockAll();
 
         cam.Follow = player.transform;
-        cam.m_Lens.OrthographicSize = 0.5f;
+        //cam.m_Lens.OrthographicSize = 0.5f;
         confiner.InvalidateCache();
 
         yield return dialogue.Show("Bạn",
@@ -118,8 +118,8 @@ public class TalkBeforeCombat : MonoBehaviour
             "Tao sẽ treo xác mày cho vương quốc này xem.");
 
         // Kết thúc thoại → zoom nhẹ → mở combat
-        startZoom = true;
-        t = 0f;
+        //startZoom = true;
+        //t = 0f;
 
         UnlockAll();
 

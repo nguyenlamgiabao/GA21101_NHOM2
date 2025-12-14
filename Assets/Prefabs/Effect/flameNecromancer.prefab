@@ -75,7 +75,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -2141540655
-  m_SortingLayer: 10
+  m_SortingLayer: 17
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 8991cdda35799664f88b00118998461c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -122,7 +122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lifeTime: 2
-  CotLua_Damage: 5
+  CotLua_Damage: 20
 --- !u!61 &8214419853274669671
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -24,7 +24,7 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private float distanceToAttack = 1f;
     [SerializeField] private float distanceToGoHome = 3f;
 
-    private float Damage = 10f;
+    public float Damage = 10f;
     private void Awake()
     {
         animator = GetComponent<Animator>();

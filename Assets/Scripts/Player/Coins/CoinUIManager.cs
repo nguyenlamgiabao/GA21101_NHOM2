@@ -75,7 +75,7 @@ public class CoinUIManager : MonoBehaviour
     public void OnPlayerRetry()
     {
         currentCoins = 0;
-
+        GameData.prevCoins = 0; // nếu muốn chơi lại từ màn đầu luôn
         coinText.text = GetTotal().ToString();
     }
 

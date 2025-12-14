@@ -31530,7 +31530,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Health: 0
-  MaxHealth: 2500
+  MaxHealth: 4000
   DamageTaken: 0
   ObjectToSpawn: {fileID: 1933177874}
   isBig: 1
@@ -49936,9 +49936,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1977791484030241663, guid: 6e746fbf5ddf80c45aa58997cdb014bd, type: 3}
+      propertyPath: AttackDamage
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 2175466220045784708, guid: 6e746fbf5ddf80c45aa58997cdb014bd, type: 3}
       propertyPath: MaxHealth
-      value: 5000
+      value: 8000
       objectReference: {fileID: 0}
     - target: {fileID: 2175466220045784708, guid: 6e746fbf5ddf80c45aa58997cdb014bd, type: 3}
       propertyPath: SpawnHeight
@@ -51267,7 +51271,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c70ec43217a7d549a5222037086a029, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  NormalDamage: 20
+  NormalDamage: 40
 --- !u!1 &1984404208
 GameObject:
   m_ObjectHideFlags: 0
