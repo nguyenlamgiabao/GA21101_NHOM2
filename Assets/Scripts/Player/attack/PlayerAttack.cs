@@ -47,6 +47,11 @@ public class PlayerAttack : MonoBehaviour
     private void Update()
     {
         if (GetComponent<PlayerHealth>().GetDeadStatus()) { return; }
+
+        if (currentAttackCDTime > 0)
+        {
+            currentAttackCDTime -= Time.deltaTime;
+        }
         isRolling = GetComponent<PlayerRolling>().GetRollingStatus();
         isPraying = GetComponent<PlayerPraying>().GetPrayingStatus();
         isJumpAttack = GetComponent<PlayerAttack>().GetJumpAttackStatus();
@@ -65,10 +70,10 @@ public class PlayerAttack : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0) && !isClimbing && !isCrouch && !isHealing && !isPraying && !isRolling && !isJumpAttack && !isWallGrab && !Input.GetKey(KeyCode.S))
         {
-            if (currentAttackCDTime > 0f)
-            {
-                currentAttackCDTime -= Time.deltaTime;
-            }
+            //if (currentAttackCDTime > 0f)
+            //{
+            //    currentAttackCDTime -= Time.deltaTime;
+            //}
             if (currentAttackCDTime <= 0f)
             {
                 count++;
@@ -120,10 +125,10 @@ public class PlayerAttack : MonoBehaviour
     }
     void PlayerCrouchAttack()
     {
-        if (currentAttackCDTime > 0)
-        {
-            currentAttackCDTime -= Time.deltaTime;
-        }
+        //if (currentAttackCDTime > 0)
+        //{
+        //    currentAttackCDTime -= Time.deltaTime;
+        //}
         if (isCrouch && Input.GetMouseButtonDown(0) && currentAttackCDTime <= 0 && !isClimbing)
         {
             Attack_Damage = crouch_Attack_Damage;
@@ -133,8 +138,9 @@ public class PlayerAttack : MonoBehaviour
     }
     void PlayerJumpAttack()
     {
-        if (Input.GetKey(KeyCode.S) && !isGrounded && Input.GetKey(KeyCode.Space) && !isClimbing)
+        if (Input.GetKey(KeyCode.S) && !isGrounded && Input.GetKey(KeyCode.Space) && !isClimbing && currentAttackCDTime <= 0f)
         {
+            currentAttackCDTime = Crouch_Attack_CD;
             Attack_Damage = JumpAttack_Damage;
             animator.SetTrigger("jumpAttack");
             isJumpAttack = true;
