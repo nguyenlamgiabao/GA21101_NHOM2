@@ -66,18 +66,18 @@ public class playerJustMoveAttack : MonoBehaviour
         if (isInWater)
         {
             // swimming movement
-            rb.velocity = new Vector2(horizontal * waterMoveSpeed, vertical * waterMoveSpeed);
+            rb.linearVelocity = new Vector2(horizontal * waterMoveSpeed, vertical * waterMoveSpeed);
         }
         else
         {
             // normal movement
-            rb.velocity = new Vector2(horizontal * moveSpeed, rb.velocity.y);
+            rb.linearVelocity = new Vector2(horizontal * moveSpeed, rb.linearVelocity.y);
         }
     }
 
     void Jump()
     {
-        rb.velocity = new Vector2(rb.velocity.x, 0);
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0);
         rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         animator.Play("Jump");
     }

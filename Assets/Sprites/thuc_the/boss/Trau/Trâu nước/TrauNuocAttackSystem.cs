@@ -103,7 +103,7 @@ public class TrauNuocAttackSystem : MonoBehaviour
         GameObject WindSlash = Instantiate(skill1Prefab, firePoint.position, Quaternion.Euler(0, 0, angle));
         Rigidbody2D WindRB = WindSlash.GetComponent<Rigidbody2D>();
         if (WindRB != null)
-            WindRB.velocity = dir * WaterBallSpeed;
+            WindRB.linearVelocity = dir * WaterBallSpeed;
         skill1Timer = skill1Cooldown;
         attackTimer = attackCooldown;
     }
@@ -118,7 +118,7 @@ public class TrauNuocAttackSystem : MonoBehaviour
         GameObject WATERBALL = Instantiate(skill2Prefab, firePoint.position, Quaternion.Euler(0, 0, angle));
         Rigidbody2D waterBallRB = WATERBALL.GetComponent<Rigidbody2D>();
         if (waterBallRB != null)
-            waterBallRB.velocity = dir * WaterBallSpeed;
+            waterBallRB.linearVelocity = dir * WaterBallSpeed;
         skill2Timer = skill2Cooldown;
         attackTimer = attackCooldown;
     }
@@ -133,7 +133,7 @@ public class TrauNuocAttackSystem : MonoBehaviour
         GameObject WaterBlast = Instantiate(skill3Prefab, firePoint.position, firePoint.rotation);
         Rigidbody2D WaterBlastRB = WaterBlast.GetComponent<Rigidbody2D>();
         if (WaterBlastRB != null)
-            WaterBlastRB.velocity = dir * WaterBlastSpeed;
+            WaterBlastRB.linearVelocity = dir * WaterBlastSpeed;
         skill3Timer = skill3Cooldown;
         attackTimer = attackCooldown;
     }

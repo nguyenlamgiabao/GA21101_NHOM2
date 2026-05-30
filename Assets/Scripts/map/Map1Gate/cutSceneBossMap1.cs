@@ -43,7 +43,7 @@ public class cutSceneBossMap1 : MonoBehaviour
         {
             triggered = true;
 
-            collision.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
+            collision.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             collision.GetComponent<Animator>().SetBool("isRun", false);
 
             StartCoroutine(Cutscene(collision.gameObject));

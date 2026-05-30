@@ -42,7 +42,7 @@ public class AllEnemyHealth : MonoBehaviour
     }
     void Dead()
     {
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         Destroy(gameObject, DeadTime);
         if (isDeadHappen == 0)
         {

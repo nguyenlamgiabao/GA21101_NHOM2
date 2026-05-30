@@ -100,7 +100,7 @@ public class PlayerHealth : MonoBehaviour
     void PlayerUsingHealthBottle()
     {
         animator.SetBool("isHealing", isHealing);
-        if (Input.GetKeyDown(KeyCode.F) && rb.velocity == Vector2.zero && !GetComponent<PlayerClimbing>().GetClimbStatus())
+        if (Input.GetKeyDown(KeyCode.F) && rb.linearVelocity == Vector2.zero && !GetComponent<PlayerClimbing>().GetClimbStatus())
         {
             if (Health <= maxHealth && currentHealingCD <= 0 && !GetComponent<PlayerCrouch>().GetCrouchStatus())
             {
@@ -139,7 +139,7 @@ public class PlayerHealth : MonoBehaviour
         }
         FindObjectOfType<Audio_Management>().Play_VFX_Sound(DeadSound, 1);
 
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
 
         //gameObject.SetActive(false);
 

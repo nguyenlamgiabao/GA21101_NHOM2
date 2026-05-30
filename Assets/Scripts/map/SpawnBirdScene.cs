@@ -54,7 +54,7 @@ public class SpawnBirdScene : MonoBehaviour
         }
 
         // bay sang trái
-        rb.velocity = new Vector2(-moveSpeed, 0);
+        rb.linearVelocity = new Vector2(-moveSpeed, 0);
 
     }
 

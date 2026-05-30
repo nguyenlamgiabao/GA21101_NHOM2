@@ -116,14 +116,14 @@ public class MoDau : MonoBehaviour
         PlayerAttack.enabled = false;
         PlayerJump.enabled = false;
         PlayerHealth.enabled = false;
-        player.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
+        player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         player.GetComponent<Animator>().SetBool("isRun", false);
 
         boss.enabled = false;
         boss.EnableAI(false);
 
         elenor.enabled = false;
-        elenor.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
+        elenor.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         elenor.GetComponent<Animator>().Play("idle");
 
         bossBar.SetActive(false);
@@ -171,7 +171,7 @@ public class MoDau : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
 
         // Elenor chết
-        elenor.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
+        elenor.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         elenor.GetComponent<Animator>().Play("dead");
         elenor.enabled = false;
 

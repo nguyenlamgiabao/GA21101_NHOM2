@@ -64,7 +64,7 @@ public class EvilWizard : MonoBehaviour
         else
             animator.SetTrigger("Attack2");
 
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
 
         // Summon prefab gan
         if (Random.value < summonChance)
@@ -78,7 +78,7 @@ public class EvilWizard : MonoBehaviour
         attackAnimTimer -= Time.deltaTime;
 
         // đứng yên khi tấn công
-        rb.velocity = new Vector2(0, rb.velocity.y);
+        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
 
         if (attackAnimTimer <= 0)
         {
@@ -103,7 +103,7 @@ public class EvilWizard : MonoBehaviour
             }
             else
             {
-                rb.velocity = new Vector2(0, rb.velocity.y);
+                rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
                 animator.SetBool("isRun", false);
             }
             return;
@@ -118,7 +118,7 @@ public class EvilWizard : MonoBehaviour
         else
         {
             // --- Tới gần thì đứng lại ---
-            rb.velocity = new Vector2(0, rb.velocity.y);
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             animator.SetBool("isRun", false);
 
             // --- Attack ---
@@ -135,7 +135,7 @@ public class EvilWizard : MonoBehaviour
     void MoveTowards(Vector3 target)
     {
         Vector2 dir = (target - transform.position).normalized;
-        rb.velocity = new Vector2(dir.x * moveSpeed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(dir.x * moveSpeed, rb.linearVelocity.y);
 
         // flip hướng nhìn
         if (dir.x != 0)

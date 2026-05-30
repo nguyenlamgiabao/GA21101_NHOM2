@@ -54,19 +54,19 @@ public class Trau_Nuoc_Controlleer : MonoBehaviour
             ReturnHome();
         }
 
-        anim.SetBool("isRun", rb.velocity != Vector2.zero);
+        anim.SetBool("isRun", rb.linearVelocity != Vector2.zero);
     }
 
     void MoveTowards(Vector2 target)
     {
         Vector2 direction = (target - (Vector2)transform.position).normalized;
-        rb.velocity = new Vector2(direction.x * moveSpeed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(direction.x * moveSpeed, rb.linearVelocity.y);
         Flip(direction.x);
     }
 
     void StopMoving()
     {
-        rb.velocity = new Vector2(0, rb.velocity.y);
+        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
     }
 
     void ReturnHome()

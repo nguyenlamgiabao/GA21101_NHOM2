@@ -50,7 +50,7 @@ public class bossPhase1Script : MonoBehaviour
         //--- Trong tầm attack ---
         if (distance <= attackRange)
         {
-            rb.velocity = new Vector2(0, rb.velocity.y);
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             state = State.Attack;
             anim.Play("attack");
             return;
@@ -62,7 +62,7 @@ public class bossPhase1Script : MonoBehaviour
 
         // Hướng về player
         Vector2 dir = (player.position - transform.position).normalized;
-        rb.velocity = new Vector2(dir.x * moveSpeed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(dir.x * moveSpeed, rb.linearVelocity.y);
 
         if ((dir.x > 0 && transform.localScale.x  < 0) || (dir.x < 0 && transform.localScale.x > 0))
         {
@@ -87,7 +87,7 @@ public class bossPhase1Script : MonoBehaviour
         state = State.Dash;
         anim.Play("dash");
 
-        rb.velocity = new Vector2(dir.x * dashSpeed, 0);
+        rb.linearVelocity = new Vector2(dir.x * dashSpeed, 0);
     }
 
     void DashLogic()
@@ -97,7 +97,7 @@ public class bossPhase1Script : MonoBehaviour
         if (dashTimer <= 0)
         {
             isDashing = false;
-            rb.velocity = new Vector2(0, rb.velocity.y);
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             state = State.Idle;
         }
     }

@@ -18,7 +18,7 @@ public class DestroyWhenTouchTrap : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Trap"))
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             if (isTouchTrap == 0)
             {
                 isTouchTrap = 1;

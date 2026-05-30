@@ -135,7 +135,7 @@ public class Gordon : MonoBehaviour
 
         if (distToPlayer <= attackRange)
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             if (attackCooldown <= 0f)
             {
                 StartNormalAttack();
@@ -167,7 +167,7 @@ public class Gordon : MonoBehaviour
     {
         petrifyPhase = PetrifyPhase.Warning;
         petrifyTimer = 1f; // warning time
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         PlayAnim("special");
 
         petrifyWarningObj = Instantiate(petrifyWarningPrefab,
@@ -234,7 +234,7 @@ public class Gordon : MonoBehaviour
 
             if (dist <= attackRange)
             {
-                rb.velocity = Vector2.zero;
+                rb.linearVelocity = Vector2.zero;
                 if (freezeAttackTimer <= 0f)
                 {
                     PerformFreezeAttack();
@@ -245,7 +245,7 @@ public class Gordon : MonoBehaviour
             {
                 PlayAnim("run");
                 Vector2 dir = (player.position - transform.position).normalized;
-                rb.velocity = new Vector2(dir.x * moveSpeedRun, rb.velocity.y);
+                rb.linearVelocity = new Vector2(dir.x * moveSpeedRun, rb.linearVelocity.y);
             }
 
             if (petrifyTimer <= 0f)
@@ -281,7 +281,7 @@ public class Gordon : MonoBehaviour
         attackPhase = AttackPhase.Playing;
         attackTimer = GetAnimationLength(currentAttackAnim);
 
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         PlayAnim(currentAttackAnim);
     }
 
@@ -331,7 +331,7 @@ public class Gordon : MonoBehaviour
 
     void IdleState()
     {
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         idleTimer += Time.deltaTime;
         if (idleTimer >= idleChangeTime)
         {
@@ -344,7 +344,7 @@ public class Gordon : MonoBehaviour
     void MoveTowards(Vector2 target, float speed)
     {
         Vector2 dir = (target - (Vector2)transform.position).normalized;
-        rb.velocity = new Vector2(dir.x * speed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(dir.x * speed, rb.linearVelocity.y);
     }
 
     void ReturnHome()
@@ -387,7 +387,7 @@ public class Gordon : MonoBehaviour
             originalPlayerConstraints = playerRB.constraints;
             originalPlayerColor = PlayerSpriteRenderer.color;
 
-            playerRB.velocity = new Vector2(0f, playerRB.velocity.y);
+            playerRB.linearVelocity = new Vector2(0f, playerRB.linearVelocity.y);
             playerRB.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
 
             PlayerSpriteRenderer.color = Color.gray;
@@ -433,7 +433,7 @@ public class Gordon : MonoBehaviour
             {
                 FreezePlayer(false);
             }
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
         }
       
     }

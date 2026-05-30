@@ -38,7 +38,7 @@ public class PlayerPraying : MonoBehaviour
         float dmgwithoutBlessing = 1f;
         if (Input.GetKeyDown(KeyCode.P) && currentPrayCD <= 0 && !GetComponent<PlayerClimbing>().GetClimbStatus() && !GetComponent<WallJump>().GetWallJumpStatus())
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             animator.SetBool("isRun", false);
             animator.SetTrigger("pray");
 

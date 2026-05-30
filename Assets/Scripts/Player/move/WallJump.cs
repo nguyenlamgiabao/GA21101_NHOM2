@@ -76,7 +76,7 @@ public class WallJump : MonoBehaviour
         {
             isWallGrab = true;
             rb.gravityScale = 0f;
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
         }
         else
         {
@@ -97,7 +97,7 @@ public class WallJump : MonoBehaviour
             float dir = transform.localScale.x > 0 ? -1 : 1;
 
             rb.gravityScale = 1f;
-            rb.velocity = Vector2.zero; // Fix lúc nào cũng reset
+            rb.linearVelocity = Vector2.zero; // Fix lúc nào cũng reset
 
             rb.AddForce(new Vector2(
                 dir * (wallJumpHorizontal + wallPushStrength),

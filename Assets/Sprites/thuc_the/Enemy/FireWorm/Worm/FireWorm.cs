@@ -46,7 +46,7 @@ public class FireWorm : MonoBehaviour
 
         if (isAttacking)
         {
-            rb.velocity = new Vector2(0, rb.velocity.y);
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             return; // lock movement during attack
         }
 
@@ -90,7 +90,7 @@ public class FireWorm : MonoBehaviour
     IEnumerator AttackCoroutine()
     {
         isAttacking = true;
-        rb.velocity = new Vector2(0, rb.velocity.y);
+        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
 
         FlipTowardsPlayer();
 
@@ -117,7 +117,7 @@ public class FireWorm : MonoBehaviour
         {
             // Lùi ra
             Vector2 dir = (transform.position - player.position).normalized;
-            rb.velocity = new Vector2(dir.x * moveSpeed, rb.velocity.y);
+            rb.linearVelocity = new Vector2(dir.x * moveSpeed, rb.linearVelocity.y);
             animator.SetBool("walk", true);
 
             FlipByVelocity();
@@ -126,7 +126,7 @@ public class FireWorm : MonoBehaviour
         {
             // Tiến vào
             Vector2 dir = (player.position - transform.position).normalized;
-            rb.velocity = new Vector2(dir.x * moveSpeed, rb.velocity.y);
+            rb.linearVelocity = new Vector2(dir.x * moveSpeed, rb.linearVelocity.y);
             animator.SetBool("walk", true);
 
             FlipByVelocity();
@@ -134,7 +134,7 @@ public class FireWorm : MonoBehaviour
         else
         {
             // Idle và quay mặt player
-            rb.velocity = new Vector2(0, rb.velocity.y);
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             animator.SetBool("walk", false);
 
             FlipTowardsPlayer();
@@ -147,7 +147,7 @@ public class FireWorm : MonoBehaviour
         animator.SetBool("walk", true);
 
         Vector2 dir = (player.position - transform.position).normalized;
-        rb.velocity = new Vector2(dir.x * moveSpeed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(dir.x * moveSpeed, rb.linearVelocity.y);
 
         FlipByVelocity();
     }
@@ -158,7 +158,7 @@ public class FireWorm : MonoBehaviour
 
         if (dist <= 0.2f)
         {
-            rb.velocity = new Vector2(0, rb.velocity.y);
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             animator.SetBool("walk", false);
             FlipTowardsPlayer();
             return;
@@ -167,7 +167,7 @@ public class FireWorm : MonoBehaviour
         animator.SetBool("walk", true);
 
         Vector2 dir = (homePos - transform.position).normalized;
-        rb.velocity = new Vector2(dir.x * moveSpeed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(dir.x * moveSpeed, rb.linearVelocity.y);
 
         FlipByVelocity();
     }
@@ -179,7 +179,7 @@ public class FireWorm : MonoBehaviour
 
         Vector2 dir = (player.position - firePoint.position).normalized;
         Rigidbody2D rbb = ball.GetComponent<Rigidbody2D>();
-        rbb.velocity = dir * fireballSpeed;
+        rbb.linearVelocity = dir * fireballSpeed;
 
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         ball.transform.rotation = Quaternion.Euler(0, 0, angle);
@@ -188,9 +188,9 @@ public class FireWorm : MonoBehaviour
     // ------------ FLIP UTILS ------------
     void FlipByVelocity()
     {
-        if (rb.velocity.x > 0.05f && !isFacingRight)
+        if (rb.linearVelocity.x > 0.05f && !isFacingRight)
             FlipCharacter();
-        else if (rb.velocity.x < -0.05f && isFacingRight)
+        else if (rb.linearVelocity.x < -0.05f && isFacingRight)
             FlipCharacter();
     }
 

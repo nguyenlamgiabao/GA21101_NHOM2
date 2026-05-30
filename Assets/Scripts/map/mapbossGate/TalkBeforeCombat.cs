@@ -129,7 +129,7 @@ public class TalkBeforeCombat : MonoBehaviour
     {
         player.GetComponent<Animator>().Play("isIdle");
         boss.GetComponent<Animator>().Play("idle");
-        boss.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
+        boss.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
 
         player.enabled = false;
         playerRolling.enabled = false;
@@ -137,7 +137,7 @@ public class TalkBeforeCombat : MonoBehaviour
         playerJump.enabled = false;
         playerHealth.enabled = false;
 
-        player.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
+        player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         player.GetComponent<Animator>().SetBool("isRun", false);
 
         boss.enabled = false;

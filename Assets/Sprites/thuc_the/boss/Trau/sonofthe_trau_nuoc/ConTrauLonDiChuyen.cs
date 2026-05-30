@@ -45,7 +45,7 @@ public class ConTrauLonDiChuyen : MonoBehaviour
         if (currentAttackCoolDown > 0f)
         {
             currentAttackCoolDown -= Time.deltaTime;
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
 
         }
 
@@ -62,7 +62,7 @@ public class ConTrauLonDiChuyen : MonoBehaviour
             Vector2 direction = (player.position - transform.position).normalized;
             if (currentAttackCoolDown <= 0f)
             {
-                rb.velocity = new Vector2(direction.x * moveSpeed, rb.velocity.y);
+                rb.linearVelocity = new Vector2(direction.x * moveSpeed, rb.linearVelocity.y);
             }
 
             // Flip sprite
@@ -72,14 +72,14 @@ public class ConTrauLonDiChuyen : MonoBehaviour
             // Vào tầm đánh → tấn công
             if (distanceToPlayer <= attackRange)
             {
-                rb.velocity = Vector2.zero; // dừng lại
+                rb.linearVelocity = Vector2.zero; // dừng lại
                 if (canAttack)
                     StartCoroutine(Attack());
             }
             else
             {
                 // Đang đuổi nhưng chưa tới tầm đánh
-                anim.SetBool("isRun", rb.velocity != Vector2.zero);
+                anim.SetBool("isRun", rb.linearVelocity != Vector2.zero);
             }
         }
         // 2. Player ra khỏi tầm → về nhà
@@ -88,7 +88,7 @@ public class ConTrauLonDiChuyen : MonoBehaviour
             if (!returningHome)
             {
                 returningHome = true;
-                anim.SetBool("isRun", rb.velocity != Vector2.zero);
+                anim.SetBool("isRun", rb.linearVelocity != Vector2.zero);
             }
 
             ReturnToStartPosition();
@@ -102,7 +102,7 @@ public class ConTrauLonDiChuyen : MonoBehaviour
 
         if (distanceToHome > 0.2f)
         {
-            rb.velocity = new Vector2(direction.x * moveSpeed, rb.velocity.y);
+            rb.linearVelocity = new Vector2(direction.x * moveSpeed, rb.linearVelocity.y);
 
             if (direction.x > 0 && !isFacingRight) Flip();
             if (direction.x < 0 && isFacingRight) Flip();
@@ -111,8 +111,8 @@ public class ConTrauLonDiChuyen : MonoBehaviour
         {
             // Đã về tới nơi
             transform.position = startPosition;
-            rb.velocity = Vector2.zero;
-            anim.SetBool("isRun", rb.velocity != Vector2.zero);
+            rb.linearVelocity = Vector2.zero;
+            anim.SetBool("isRun", rb.linearVelocity != Vector2.zero);
             returningHome = false;
         }
     }
@@ -121,7 +121,7 @@ public class ConTrauLonDiChuyen : MonoBehaviour
     {
         canAttack = false;
         anim.SetTrigger("attack");
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
 
         currentAttackCoolDown = attackCooldown;
         yield return new WaitForSeconds(attackCooldown);

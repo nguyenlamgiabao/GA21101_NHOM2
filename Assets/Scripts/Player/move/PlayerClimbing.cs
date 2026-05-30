@@ -26,7 +26,7 @@ public class PlayerClimbing : MonoBehaviour
         if (isClimbing)
         {
             Vector2 inputVector = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
-            rb.velocity = inputVector * ClimbSpeed;
+            rb.linearVelocity = inputVector * ClimbSpeed;
             animator.SetBool("isRun", false);
             animator.SetBool("isJump", false);
             if (inputVector == Vector2.zero)
@@ -50,7 +50,7 @@ public class PlayerClimbing : MonoBehaviour
         {
             isClimbing = true;
             rb.gravityScale = 0f;
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
         }
     }
     private void OnTriggerExit2D(Collider2D collision)

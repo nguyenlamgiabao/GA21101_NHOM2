@@ -85,7 +85,7 @@ public class bossMapController : MonoBehaviour
                 Attack();
             else
             {
-                rb.velocity = Vector2.zero;
+                rb.linearVelocity = Vector2.zero;
                 anim.SetBool("isRun", false);
             }
         }
@@ -100,7 +100,7 @@ public class bossMapController : MonoBehaviour
         if (isAttacking) return;
 
         Vector2 dir = (player.position - transform.position).normalized;
-        rb.velocity = new Vector2(dir.x * moveSpeed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(dir.x * moveSpeed, rb.linearVelocity.y);
 
         // Lật mặt boss theo hướng di chuyển
         if (dir.x > 0f && isRight)
@@ -126,7 +126,7 @@ public class bossMapController : MonoBehaviour
     void Attack()
     {
         isAttacking = true;
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         anim.SetTrigger("bonk");
 
         // Reset thời gian giữa các đòn đánh
@@ -155,7 +155,7 @@ public class bossMapController : MonoBehaviour
         isStunned = true;
         stunTimer = time;
         
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
     }
     public void PlaySwordSound()
     {
@@ -176,13 +176,13 @@ public class bossMapController : MonoBehaviour
         Rigidbody2D rbBall = ball.GetComponent<Rigidbody2D>();
 
         if (rbBall != null)
-            rbBall.velocity = dir * fireBallSpeed;
+            rbBall.linearVelocity = dir * fireBallSpeed;
 
     }
     IEnumerator PrepareAndShoot()
     {
         isPreparingShoot = true;
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         anim.SetBool("isRun", false);
         anim.SetBool("idle", true); // nếu có animation idle
 

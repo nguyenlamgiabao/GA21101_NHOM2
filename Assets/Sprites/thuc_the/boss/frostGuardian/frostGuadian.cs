@@ -55,7 +55,7 @@ public class frostGuadian : MonoBehaviour
     {
         if (player == null) return;
 
-        animator.SetBool("isRun", rb.velocity != Vector2.zero);
+        animator.SetBool("isRun", rb.linearVelocity != Vector2.zero);
 
         float dist = Vector2.Distance(transform.position, player.position);
         FlipTowards(player.position.x);
@@ -66,7 +66,7 @@ public class frostGuadian : MonoBehaviour
 
         if (isUsingSkill)
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             HandleSkillCast();
             return;
         }
@@ -104,7 +104,7 @@ public class frostGuadian : MonoBehaviour
         Vector2 move = dir.normalized * moveSpeed;
         if (Mathf.Abs(dir.x) <= stopDistance) move.x = 0;
 
-        rb.velocity = new Vector2(move.x, rb.velocity.y);
+        rb.linearVelocity = new Vector2(move.x, rb.linearVelocity.y);
     }
 
     void ReturnHome()
@@ -116,18 +116,18 @@ public class frostGuadian : MonoBehaviour
 
         if (dir.magnitude < 0.05f)
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             return;
         }
 
         Vector2 move = dir.normalized * returnSpeed;
-        rb.velocity = new Vector2(move.x, rb.velocity.y);
+        rb.linearVelocity = new Vector2(move.x, rb.linearVelocity.y);
     }
 
     void DoMelee()
     {
         canMove = false;
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         animator.SetTrigger("attack");
 
         meleeTimer = meleeCooldown;
@@ -148,7 +148,7 @@ public class frostGuadian : MonoBehaviour
 
     void StartWarning()
     {
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         canMove = false;
 
         if (currentWarning) Destroy(currentWarning);

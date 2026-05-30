@@ -69,14 +69,14 @@ public class BossCutScene : MonoBehaviour
             // move
             Vector2 dir = (player.position - transform.position).normalized;
             float targetVX = dir.x * moveSpeed;
-            rb.velocity = new Vector2(targetVX, rb.velocity.y);
+            rb.linearVelocity = new Vector2(targetVX, rb.linearVelocity.y);
             Flip(dir.x);
             PlayAnimOnce("run");
         }
         else
         {
             // attack
-            rb.velocity = new Vector2(0, rb.velocity.y);
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             TryAttack();
         }
     }
@@ -118,7 +118,7 @@ public class BossCutScene : MonoBehaviour
         canAI = enable;
         if (!enable)
         {
-            if (moveMode == Mode.Physics && rb != null) rb.velocity = Vector2.zero;
+            if (moveMode == Mode.Physics && rb != null) rb.linearVelocity = Vector2.zero;
             PlayAnimOnce("idle");
         }
         Debug.Log($"[Boss] AI {(enable ? "enabled" : "disabled")}");

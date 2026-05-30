@@ -72,14 +72,14 @@ public class ElenorController : MonoBehaviour
         if (dist > stopDistance)
         {
             float dir = Mathf.Sign(boss.position.x - transform.position.x);
-            rb.velocity = new Vector2(runSpeed * dir, rb.velocity.y);
+            rb.linearVelocity = new Vector2(runSpeed * dir, rb.linearVelocity.y);
 
             if (!IsCurrentAnim("run"))
                 anim.Play("run");
         }
         else
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             EnterAttack();
         }
     }
@@ -123,7 +123,7 @@ public class ElenorController : MonoBehaviour
         if (!IsCurrentAnim("idle"))
             anim.Play("idle");
 
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
     }
 
     void Update_Wait(float dt)
@@ -146,7 +146,7 @@ public class ElenorController : MonoBehaviour
         dashTimer = dashCooldown;
 
         float dir = Mathf.Sign(boss.position.x - transform.position.x);
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         rb.AddForce(Vector2.right * dir * dashForce, ForceMode2D.Impulse);
     }
 
@@ -190,7 +190,7 @@ public class ElenorController : MonoBehaviour
     // -------------------------------------------------------------
     public void TakeFatalHit()
     {
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         anim.Play("dead");
         enabled = false;    // khóa AI
     }

@@ -142,7 +142,7 @@ public class finalBossPhase2 : MonoBehaviour
             // Cho đạn bay
             Rigidbody2D rb = b.GetComponent<Rigidbody2D>();
             if (rb != null)
-                rb.velocity = dir * bulletSpeed;
+                rb.linearVelocity = dir * bulletSpeed;
         }
     }
 

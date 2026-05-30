@@ -57,7 +57,7 @@ public class EnemyAI : MonoBehaviour
     {
         animator.SetBool("IsWalk", true);
         int dir = movingRight ? 1 : -1;
-        rb.velocity = new Vector2(dir * Speed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(dir * Speed, rb.linearVelocity.y);
 
         if (movingRight && transform.position.x >= PosEnd)
         {
@@ -82,12 +82,12 @@ public class EnemyAI : MonoBehaviour
 
         if (distance > distanceToAttack)
         {
-            rb.velocity = new Vector2(dirToPlayer * Speed, rb.velocity.y);
+            rb.linearVelocity = new Vector2(dirToPlayer * Speed, rb.linearVelocity.y);
             animator.SetBool("IsWalk", true);
         }
         else
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             animator.SetBool("IsWalk", false);
             animator.SetTrigger("Attack1");
         }
@@ -109,7 +109,7 @@ public class EnemyAI : MonoBehaviour
         if (distance > 0.1f)
         {
             dir = Mathf.Sign(dir);
-            rb.velocity = new Vector2(dir * Speed, rb.velocity.y);
+            rb.linearVelocity = new Vector2(dir * Speed, rb.linearVelocity.y);
             animator.SetBool("IsWalk", true);
 
             if ((movingRight && dir < 0) || (!movingRight && dir > 0))
@@ -120,7 +120,7 @@ public class EnemyAI : MonoBehaviour
         }
         else
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             animator.SetBool("IsWalk", false);
             // Quay về hướng ban đầu để tuần tra
             movingRight = true;

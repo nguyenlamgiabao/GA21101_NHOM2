@@ -31,7 +31,7 @@ public class FrostSkill : MonoBehaviour
     {
         if (skillTouchPlayer && playerRB != null)
         {
-            playerRB.velocity = Vector2.zero;
+            playerRB.linearVelocity = Vector2.zero;
         }
     }
 }

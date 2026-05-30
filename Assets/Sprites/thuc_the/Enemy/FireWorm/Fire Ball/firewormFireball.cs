@@ -23,18 +23,18 @@ public class firewormFireball : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             collision.GetComponent<PlayerHealth>().PlayerTakeDamage(Damage);
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             Destroy(gameObject, 0.1f);
             animator.SetTrigger("Explosion");
         }
         if (collision.gameObject.CompareTag("SwordBox"))
         {
-            Vector2 reverseVel = -rb.velocity.normalized * rb.velocity.magnitude;
+            Vector2 reverseVel = -rb.linearVelocity.normalized * rb.linearVelocity.magnitude;
 
             // lực bật lại gâp 1.2 lần 
             reverseVel *= 1.2f; 
 
-            rb.velocity = reverseVel;
+            rb.linearVelocity = reverseVel;
             isPlayerAttackThis = true;
         }
         if (collision.gameObject.CompareTag("Enemy") && isPlayerAttackThis)

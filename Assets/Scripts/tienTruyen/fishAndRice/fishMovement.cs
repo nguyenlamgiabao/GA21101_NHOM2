@@ -48,7 +48,7 @@ public class fishMovement : MonoBehaviour
         // hướng bơi theo target
         float dir = Mathf.Sign(targetPoint.x - transform.position.x);
 
-        rb.velocity = new Vector2(dir * moveSpeed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(dir * moveSpeed, rb.linearVelocity.y);
 
         // đổi hướng tại 2 điểm
         if (Mathf.Abs(transform.position.x - pointA) < 0.1f)
@@ -63,7 +63,7 @@ public class fishMovement : MonoBehaviour
         // chạy ngược lại player
         float dir = Mathf.Sign(transform.position.x - player.position.x);
 
-        rb.velocity = new Vector2(dir * fleeSpeed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(dir * fleeSpeed, rb.linearVelocity.y);
     }
 
     void FlipDirection()

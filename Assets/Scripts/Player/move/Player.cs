@@ -64,7 +64,7 @@ public class Player : MonoBehaviour
         
         InputX = Input.GetAxisRaw("Horizontal");
         if (isRolling || isPraying || isJumpAttack || isClimbing || isWallGrab) return;
-        rb.velocity = new Vector2(InputX * Player_Speed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(InputX * Player_Speed, rb.linearVelocity.y);
 
         if (InputX > 0 && isRight) { FLipX(); isRight = false; }
         else if (InputX < 0 && !isRight) { FLipX(); isRight = true; }

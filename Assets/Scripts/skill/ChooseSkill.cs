@@ -99,7 +99,7 @@ public class Chouse : MonoBehaviour
 
         int dir = FindAnyObjectByType<Player>().GetPlayerFace();
         arrow.transform.localScale = new Vector3(Mathf.Abs(arrow.transform.localScale.x) * dir, arrow.transform.localScale.y, arrow.transform.localScale.z);
-        rb.velocity = new Vector2(dir * fireBallSpeed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(dir * fireBallSpeed, rb.linearVelocity.y);
         
     }
 
@@ -148,7 +148,7 @@ public class Chouse : MonoBehaviour
         if (rb == null) rb = obj.AddComponent<Rigidbody2D>();
 
         rb.gravityScale = 0f;
-        rb.velocity = new Vector2(dir * 10f, 0); // chỉnh tốc độ tuỳ bạn
+        rb.linearVelocity = new Vector2(dir * 10f, 0); // chỉnh tốc độ tuỳ bạn
 
         // lật object theo hướng
         obj.transform.localScale = new Vector3(
